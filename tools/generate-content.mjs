@@ -2,8 +2,15 @@ import {installTracking} from './install-tracking.mjs';
 // Generate readable HTML detail pages from the verified fallback content in script.js?v=20261007-motion2.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import vm from 'node:vm';
-const source=readFileSync('script.js','utf8');
-const data=vm.runInNewContext('('+source.split('const fallback=')[1].split('\n  let data=')[0].replace(/;\s*$/,'')+')',{window:{HLPB_GROUPS:[]}});
+// 讀取正式站載入的版本，避免舊資料覆蓋近期文章。
+const source=readFileSync('script-20261030.js','utf8');
+const data=vm.runInNewContext('('+source.split('const fallback=')[1].split('\n// 套用已核准')[0].split('\n  let data=')[0].replace(/;\s*$/,'')+')',{window:{HLPB_GROUPS:[]}});
+// 合併核准文章，重新產生時同步保留近期發布內容。
+const releaseContext={window:{}};
+vm.runInNewContext(readFileSync('article-release-20261114.js','utf8'),releaseContext);
+const releases=releaseContext.window.HLPB_ARTICLE_RELEASE||[];
+const releasedSlugs=new Set(releases.map(article=>article.slug));
+data.articles=[...releases,...data.articles.filter(article=>!releasedSlugs.has(article.slug))];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=u=>{if(/^(https?:\/\/|(?:\.\.\/)?[a-z-]+\.html(?:\?slug=[a-z0-9-]+)?$)/i.test(u)){if(u.startsWith('http'))return u;const m=u.match(/^(?:\.\.\/)?(articles|news)\.html\?slug=([a-z0-9-]+)$/);return m?`../${m[1]}/${m[2]}.html`:`../${u.replace(/^\.\.\//,'')}`;}return '#'};
 const inline=s=>String(s).split(/(\[[^\]]+\]\([^)]+\))/g).map(part=>{const match=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);if(match)return `<a href="${esc(link(match[2]))}"${match[2].startsWith('http')?' target="_blank" rel="noopener noreferrer"':''}>${esc(match[1])}</a>`;return esc(part).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}).join('');
