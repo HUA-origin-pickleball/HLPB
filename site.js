@@ -16,8 +16,7 @@
     const node = make('div', message, 'ux-toast'); node.setAttribute('role','status'); document.body.append(node); setTimeout(() => node.remove(), 3500);
   }
   // 原生 dialog 提供焦點限制及 Escape 關閉，結束後把焦點還給原按鈕。
-  function dialog(title) {
-    const previous = document.activeElement;
+  function dialog(title, previous = document.activeElement) {
     const d = make('dialog', null, 'ux-dialog');
     const head = make('div', null, 'ux-dialog-head');
     const heading = make('h2', title); heading.id = 'ux-dialog-title'; d.setAttribute('aria-labelledby', heading.id);
@@ -28,8 +27,8 @@
   const savedKey = 'hlpb-saved-v1';
   let saved = [];
   try { const value = JSON.parse(localStorage.getItem(savedKey) || '[]'); if (Array.isArray(value)) saved = value.filter(x => x && /^\/(articles|news|events|courts)\/[a-z0-9-]+\.html$/.test(x.url)); } catch { /* 無法使用儲存空間時，其他功能仍可使用。 */ }
-  function showSaved() {
-    const d = dialog('我的收藏'); d.append(make('p','收藏保存在這台裝置，不需要登入。清除瀏覽資料後會移除。','ux-search-help'));
+  function showSaved(previous) {
+    const d = dialog('我的收藏', previous); d.append(make('p','收藏保存在這台裝置，不需要登入。清除瀏覽資料後會移除。','ux-search-help'));
     const list = make('ul',null,'ux-search-results'); d.append(list);
     function render() {
       list.replaceChildren();
@@ -41,12 +40,60 @@
     }
     render();
   }
+  // 依使用情境排列導覽，子面板關閉後回到原本的入口。
   $$('[data-open-more]').forEach(button => button.onclick = () => {
-    const d = dialog('更多功能'); const grid = make('div',null,'ux-more-grid');
-    [['新手入門','/beginners.html'],['規則速查','/beginners.html#basic-rules'],['球具指南','/gear.html'],['找球友','/groups.html'],['最新消息','/news.html'],['關於 HLPB','/about.html'],['網站導覽','/directory.html'],['更新紀錄','/updates.html']].forEach(([text,href]) => { const a = make('a',text+' ↗'); a.href = href; grid.append(a); });
-    const collection = make('button','我的收藏 ☆'); collection.type = 'button'; collection.onclick = () => { d.close(); showSaved(); };
-    const install = make('button','加入主畫面 ＋'); install.type = 'button'; install.onclick = () => { d.close(); const help = dialog('加入手機主畫面'); help.append(make('p','iPhone：使用 Safari 開啟本站，點「分享」，再選「加入主畫面」。'),make('p','Android：使用 Chrome 開啟本站，點右上選單，再選「加入主畫面」。'),make('p','從 LINE、Facebook 或其他 App 開啟時，請先選擇「在外部瀏覽器開啟」。','ux-search-help')); };
-    grid.append(collection,install); d.append(grid);
+    const d = dialog('更多');
+    d.classList.add('ux-directory-sheet');
+    const menu = make('nav', null, 'ux-directory-menu');
+    menu.setAttribute('aria-label', '更多功能');
+    const sections = [
+      ['開始打球', [
+        ['新手入門', '/beginners.html', '第一次上場與程度測驗'],
+        ['規則速查', '/beginners.html#basic-rules', '發球、計分與非截擊區'],
+        ['球具指南', '/gear.html'],
+        ['找球友', '/groups.html'],
+      ]],
+      ['站內資訊', [
+        ['最新消息', '/news.html'],
+        ['關於 HLPB', '/about.html'],
+        ['網站導覽', '/directory.html'],
+        ['更新紀錄', '/updates.html'],
+      ]],
+      ['我的工具', [
+        ['我的收藏', () => showSaved(button)],
+        ['加入主畫面', () => {
+          const help = dialog('加入手機主畫面', button);
+          help.append(make('p','iPhone：在 Safari 點「分享」，再選「加入主畫面」。'),
+            make('p','Android：在 Chrome 點右上選單，再選「加入主畫面」。'),
+            make('p','從 LINE、Facebook 或其他 App 開啟時，請先選擇「在外部瀏覽器開啟」。','ux-search-help'));
+        }],
+      ]],
+    ];
+    sections.forEach(([title, items]) => {
+      const section = make('section', null, 'ux-directory-section');
+      const list = make('ul');
+      section.append(make('h3', title), list);
+      items.forEach(([label, target, description]) => {
+        const row = make('li');
+        const link = make(typeof target === 'string' ? 'a' : 'button');
+        if (typeof target === 'string') {
+          link.href = target;
+          if (location.pathname + location.hash === target) link.setAttribute('aria-current', 'page');
+        } else {
+          link.type = 'button';
+          link.addEventListener('click', () => { d.close(); target(); });
+        }
+        const title = make('span', label);
+        if (description) title.append(make('small', description));
+        const arrow = make('span', '›', 'ux-directory-chevron');
+        arrow.setAttribute('aria-hidden', 'true');
+        link.append(title, arrow);
+        row.append(link);
+        list.append(row);
+      });
+      menu.append(section);
+    });
+    d.append(menu);
   });
   // 全文索引只在搜尋開啟時下載，失敗時可直接重試。
   let indexPromise;

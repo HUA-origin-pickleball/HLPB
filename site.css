@@ -209,3 +209,108 @@ html body main dl.facts dd { min-width: 0; overflow-wrap: anywhere; }
   html body dialog.ux-dialog { border-radius: 18px 18px 0 0; }
   .ux-dialog .ux-dialog-head { margin-bottom: 10px; }
 }
+
+/* 球場列表先呈現場地，再用清楚的資料列提供到場前需要的資訊。 */
+html body main .ux-court:not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+  border-color: #d3ddd6 !important;
+}
+.ux-court-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 8;
+  margin: 0;
+  overflow: hidden;
+  background: #dce9e4;
+}
+html body main .ux-court-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+.ux-court-media > figcaption,
+.ux-court-no-photo > span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 9px;
+  color: #fff;
+  background: #163447;
+  border-radius: 6px;
+  font-size: .72rem;
+  font-weight: 700;
+}
+.ux-court-no-photo {
+  aspect-ratio: auto;
+  min-height: 60px;
+  background: repeating-linear-gradient(145deg, #e5efe9 0 22px, #dbeae2 22px 24px);
+}
+.ux-court-no-photo > span { color: var(--ux-ink); background: #fffdf6; }
+.ux-venue-detail .ux-court-media { margin: 18px 0; border-radius: 12px; }
+html body main .ux-venue-detail .ux-court-media > img { object-fit: contain; }
+html body main .ux-court .card-body { flex: 1; display: flex; flex-direction: column; }
+html body main .ux-court .ux-actions { margin-top: auto; }
+html body main .ux-court .facts { margin-block: 3px 16px; }
+
+/* 更多選單採分組清單，整列可點，手機安全區由抽屜保留。 */
+.ux-directory-sheet { max-width: 520px; }
+.ux-directory-menu { display: grid; gap: 14px; }
+.ux-directory-section h3 {
+  margin: 0 0 5px;
+  color: var(--ux-green);
+  font-size: .78rem;
+  letter-spacing: .08em;
+}
+.ux-directory-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--ux-line);
+  border-radius: 11px;
+  background: #fff;
+}
+.ux-directory-section li + li { border-top: 1px solid var(--ux-line); }
+.ux-directory-section :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 6px;
+  border: 0;
+  color: var(--ux-ink);
+  background: transparent;
+  font-size: .91rem;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: none;
+}
+.ux-directory-section :is(a, button):hover,
+.ux-directory-section a[aria-current="page"] { color: var(--ux-green); background: var(--ux-soft); }
+.ux-directory-section small { display: block; color: var(--ux-muted); font-size: .72rem; font-weight: 400; }
+.ux-directory-chevron { font-size: 1.25rem; line-height: 1; color: var(--ux-green); }
+@media (max-width: 900px) {
+  html body dialog.ux-directory-sheet { padding: 17px 16px calc(16px + env(safe-area-inset-bottom)); }
+}
+
+/* 次頁共用排版，標題、篩選、卡片及詳細內容維持一致的對齊方式。 */
+.page-hero > .page-title h1 { text-wrap: balance; }
+.page-hero > .page-title > p { text-wrap: pretty; }
+html body main label.search.listing-search > input:focus-visible,
+.ux-court-controls select:focus-visible { outline: 2px solid var(--ux-green); outline-offset: 2px; }
+html body main .ux-story { border-color: #d3ddd6 !important; }
+html body main .ux-story-link > div { min-width: 0; }
+html body main .ux-story h2 { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  main > .content,
+  main > .section,
+  .page-hero > .page-title { width: calc(100% - 32px); }
+  main .page-title h1 { margin-bottom: 8px; }
+  .page-hero > .page-title > p { font-size: .9rem; }
+  .ux-court-controls { padding: 12px; border: 1px solid var(--ux-line); border-radius: 12px; background: #fff; }
+  .ux-court-controls select { font-size: 1rem; }
+  .site-footer .footer-main-clean { row-gap: 16px; }
+}
