@@ -45,3 +45,8 @@ html body main a.text-link{box-shadow:none!important}
 html body main .text-link::after{content:none!important}
 @media(max-width:900px){html body main .ux-story>a.ux-story-link{display:grid!important;grid-template-columns:116px minmax(0,1fr)!important;height:auto!important;align-items:start!important}html body main .ux-story-link>img{grid-column:1!important;grid-row:1!important}html body main .ux-story-link>div{grid-column:2!important;grid-row:1!important}}
 @media(max-width:370px){html body main .ux-story>a.ux-story-link{grid-template-columns:94px minmax(0,1fr)!important}}
+/* 整張文章連結不可繼承舊版圖片連結的 16:9 比例，避免摘要遭裁切。 */
+html body main .ux-story>a.ux-story-link{aspect-ratio:auto!important;grid-template-rows:auto!important}
+html body .site-header.ux-header .brand{flex:1 1 auto!important;max-width:none!important}
+html body .site-header.ux-header .brand b{flex:initial!important;width:auto!important;max-width:none!important}
+html body .site-header.ux-header .ux-header-actions{margin-left:auto!important}
