@@ -55,9 +55,13 @@
     const d = dialog('搜尋 HLPB');
     const label = make('label','輸入場地、規則或技術關鍵字'); label.htmlFor = 'ux-site-search';
     const field = make('input'); field.id = 'ux-site-search'; field.type = 'search'; field.placeholder = '例如：大陳、非截擊區、第三拍'; field.autocomplete = 'off';
-    const types = make('select'); types.setAttribute('aria-label','搜尋內容類型'); ['全部','場地','文章','賽事','消息','頁面'].forEach(text => { const o = make('option',text); types.append(o); });
+    const types = make('select'); types.id = 'ux-search-type'; ['全部','場地','文章','賽事','消息','頁面'].forEach(text => { const o = make('option',text); types.append(o); });
     const status = make('p','正在載入搜尋資料…','ux-dialog-status'); status.setAttribute('role','status');
-    const list = make('ul',null,'ux-search-results'); d.append(label,field,make('label','內容類型'),types,status,list); field.focus();
+    const typeLabel = make('label','搜尋類型'); typeLabel.htmlFor = types.id;
+    const filters = make('div', null, 'ux-search-filters'); filters.append(typeLabel, types);
+    const list = make('ul',null,'ux-search-results'); d.append(label,field,filters,status,list);
+    // 手機先顯示搜尋面板，點輸入欄後才開啟鍵盤。
+    if (matchMedia('(pointer: fine)').matches) field.focus();
     async function load() {
       try {
         const rows = await getIndex(); if (!d.open) return;

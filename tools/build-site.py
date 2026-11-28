@@ -34,7 +34,12 @@ def event_card(x):
     state='已結束' if ended else ('已截止' if re.search('額滿|截止',x.get('status','')) else '即將舉行')
     action=f'<a class="button outline" href="/{esc(x["detailUrl"])}">查看活動內容</a>' if x.get('detailUrl') else ''
     if x.get('url'): action+=f'<a class="text-link" href="{esc(x["url"],quote=True)}" target="_blank" rel="noopener noreferrer">查看原始公告 ↗</a>'
-    poster=image(x.get('imageUrl'),x['name']+'活動海報','event-cover')
+    # 直式海報保留原始比例，點擊可查看原圖。
+    poster = ''
+    if x.get('imageUrl'):
+        path = '/' + esc(x['imageUrl'].lstrip('/'), quote=True)
+        name = esc(x['name'], quote=True)
+        poster = f'<a class="ux-event-poster" href="{path}"><img src="{path}" alt="開啟{name}完整海報" loading="lazy" decoding="async"></a>'
     return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}">{poster}<div><span class="tag status-{state}">{state}</span><time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
 def court_access(x): return x.get('access') or ('須先洽校方或租借團體' if re.search('校園|學校',x.get('indoor','')) else '預約制' if x.get('bookingUrl') else '請依現場使用規範')
 def facts(x,full=False):
@@ -156,15 +161,11 @@ for file in sorted(ROOT.rglob('*.html')):
         if not footer.select_one('[data-site-version]'):
             stamp=doc.new_tag('p');stamp['data-site-version']='20261128';stamp.string='HLPB 由原點匹克球整理維護 · 場地與活動依管理單位公告為準。';footer.append(stamp)
     if path=='index.html':
-        hero=doc.select_one('.hero')
-        if hero:
-            hero.replace_with(fragment('<section class="ux-home-hero"><div><span class="ux-eyebrow">HLPB · 花蓮匹克球資訊站</span><h1>在花蓮打匹克球，<br>從這裡開始。</h1><p>找球場、學規則、看活動。<br>先找到你現在需要的資訊。</p><div class="ux-actions"><a class="button primary" href="/courts.html">找適合的球場 ↗</a><a class="button outline" href="/beginners.html">第一次打球</a></div></div><div class="ux-home-mark"><img src="/assets/hlpb-logo.png" width="360" height="360" alt="HLPB 花蓮匹克球資訊站" fetchpriority="high"></div></section>'))
-        for inline in main.select(':scope > style'):inline.decompose()
-        quick=doc.select_one('section.intro')
-        if quick:quick.replace_with(fragment('<section class="section ux-task-section"><div class="section-heading"><h2>你現在想做什麼？</h2></div><div class="ux-task-grid">'+''.join(f'<a href="/{href}"><span class="ux-task-number">0{i+1}</span><strong>{title}</strong><span>{description}</span><b aria-hidden="true">↗</b></a>' for i,(href,title,description) in enumerate([('courts.html','找球場','地區、照明與進場方式'),('beginners.html','學怎麼打','上場準備與規則速查'),('groups.html','找球友','公開球局與社群入口'),('gear.html','選球具','依需求比較規格')]))+'</div></section>'))
-        recent=doc.select_one('.latest-reading')
-        if recent:
-            recent.replace_with(fragment('<section class="section ux-recent"><div class="section-heading"><h2>近期文章</h2><a class="text-link" href="/articles.html">全部文章 ↗</a></div><div class="article-list ux-home-stories">'+''.join(article_card(x) for x in ARTICLES[:3])+'</div></section>'))
+        # 首頁品牌首屏、功能入口與文章區沿用 index.html，建置時刷新近期活動。
+        stories=doc.select_one('.ux-home-stories')
+        if stories:
+            stories.clear()
+            stories.append(fragment(''.join(article_card(x) for x in ARTICLES[:3])))
         for old in doc.select('.ux-upcoming-home'):old.decompose()
         upcoming=sorted([x for x in DATA['events'] if (x.get('endDate') or x['date'])>=TODAY],key=lambda x:x['date'])[:2]
         tasks=doc.select_one('.ux-task-section')
