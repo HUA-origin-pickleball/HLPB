@@ -8,7 +8,8 @@ class Metadata(HTMLParser):
   if tag=='meta' and values.get('name')=='description':self.description=values.get('content','')
   if tag=='link' and values.get('rel')=='canonical':self.canonical=values.get('href','')
 r=Path(__file__).resolve().parents[1]
-s=(r/'script.js').read_text(); data=json.JSONDecoder().raw_decode(s.split('const fallback=',1)[1])[0]
+# 使用正式核准來源，避免歷史版 JS 漏掉新文章。
+data=json.loads((r/'site-data.json').read_text())
 rows=[]
 for folder,kind in [('articles','文章'),('news','消息'),('events','賽事')]:
  for p in sorted((r/folder).glob('*.html')):

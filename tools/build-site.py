@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""HLPB 共用版型建置。只使用 site-data.json 已發布資料，不讀取遠端試算表。
+執行前安裝 tools/requirements.txt；從 repository 根目錄執行 python tools/build-site.py。
+文章內文與既有封面保留，新增文章仍須完成人工審核。
+"""
+from pathlib import Path
+from bs4 import BeautifulSoup
+from html import escape as esc
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import json, re, hashlib, subprocess
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+TODAY = datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()
+BASE = 'https://hlpb.com.tw'
+DATA = json.loads((ROOT / 'site-data.json').read_text())
+TOPICS = ['在地推廣','場地知識','戰術觀念','找球友','技術練習','新手教學','新手規則','比賽心態','球具入門','認識匹克球','雙打配合']
+GROUPS = {'新手':['新手教學','認識匹克球'], '技術':['技術練習','戰術觀念','雙打配合','比賽心態'], '規則':['新手規則'], '球具':['球具入門'], '花蓮在地':['在地推廣','場地知識','找球友']}
+# 既有識別碼沒有覆蓋全部球場，以固定 slug 保持網址穩定。
+COURT_SLUGS = ['taichang','linjie-park','zhongshan-park','dachen','pickjin','mingchi','zhongyuan','zhonghua','ndhu-primary','hualien-agricultural']
+for x, slug in zip(DATA['courts'], COURT_SLUGS): x['detailUrl'] = f'courts/{slug}.html'
+ARTICLES = sorted(DATA['articles'], key=lambda x:x.get('date',''), reverse=True)
+def soup(text): return BeautifulSoup(text, 'html.parser')
+def fragment(text): return soup(text)
+def url(path): return BASE + '/' + path.lstrip('/')
+def image(path, alt, cls=''):
+    return f'<img class="{cls}" src="/{esc(path.lstrip("/"),quote=True)}" alt="{esc(alt,quote=True)}" width="1600" height="900" loading="lazy" decoding="async">' if path else ''
+def article_card(x, kind='articles'):
+    cover=x.get('coverImageUrl') or x.get('imageUrl'); title=x['title']; href='/'+x.get('detailUrl',f'{kind}/{x["slug"]}.html')
+    return f'<article class="guide-card article-card ux-story"><a class="ux-story-link" href="{href}">{image(cover,x.get("coverImageAlt",title))}<div><div class="ux-meta"><span class="tag">{esc(x.get("category","消息"))}</span><time datetime="{esc(x.get("updatedDate") or x.get("date",""))}">{esc(x.get("updatedDate") or x.get("date",""))}</time></div><h2>{esc(title)}</h2><p>{esc(x.get("summary",""))}</p><span class="text-link">閱讀全文 <span aria-hidden="true">↗</span></span></div></a></article>'
+def event_card(x):
+    ended=(x.get('endDate') or x['date'])<TODAY
+    state='已結束' if ended else ('已截止' if re.search('額滿|截止',x.get('status','')) else '即將舉行')
+    action=f'<a class="button outline" href="/{esc(x["detailUrl"])}">查看活動內容</a>' if x.get('detailUrl') else ''
+    if x.get('url'): action+=f'<a class="text-link" href="{esc(x["url"],quote=True)}" target="_blank" rel="noopener noreferrer">查看原始公告 ↗</a>'
+    poster=image(x.get('imageUrl'),x['name']+'活動海報','event-cover')
+    return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}">{poster}<div><span class="tag status-{state}">{state}</span><time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
+def court_access(x): return x.get('access') or ('須先洽校方或租借團體' if re.search('校園|學校',x.get('indoor','')) else '預約制' if x.get('bookingUrl') else '請依現場使用規範')
+def facts(x,full=False):
+    fields=[('使用方式',court_access(x)),('球網',x.get('net') or '待確認'),('照明',x.get('lighting') or '待確認')]
+    if full: fields += [('使用時間',x.get('hours') or '待確認'),('場地數',str(x.get('courts','待確認'))+' 面' if x.get('courts') else '待確認'),('費用',x.get('fee') or '待確認')]
+    return '<dl class="facts">'+''.join(f'<div><dt>{a}</dt><dd>{esc(b)}</dd></div>' for a,b in fields)+'</dl>'
+def court_card(x):
+    return f'<article class="card ux-court" data-area="{esc(x["area"])}" data-kind="{esc(x.get("indoor",""))}" data-lighting="{esc(x.get("lighting",""))}" data-net="{esc(x.get("net",""))}" data-access="{esc(court_access(x))}"><div class="card-body"><div class="tags"><span class="tag">{esc(x["area"])}</span><span class="tag">{esc(x.get("indoor",""))}</span></div><h2><a href="/{x["detailUrl"]}">{esc(x["name"])}</a></h2><p class="court-address">{esc(x.get("address",x["area"]))}</p>{facts(x)}<div class="ux-actions"><a class="button primary" href="{esc(x["mapUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">開啟地圖 ↗</a><a class="button outline" href="/{x["detailUrl"]}">使用詳情</a></div><small>原資料更新：{esc(x.get("updatedDate","待確認"))}</small></div></article>'
+def replace_inner(doc,selector,html):
+    el=doc.select_one(selector)
+    if el: el.clear();el.append(fragment(html))
+def jsonld(doc,value,marker):
+    old=doc.select_one(f'script[data-ux-schema="{marker}"]')
+    if old:old.decompose()
+    tag=doc.new_tag('script',type='application/ld+json');tag['data-ux-schema']=marker;tag.string=json.dumps(value,ensure_ascii=False,separators=(',',':'));doc.head.append(tag)
+def meta(doc,key,value):
+    attr='property' if key.startswith('og:') else 'name';t=doc.find('meta',attrs={attr:key})
+    if not t:t=doc.new_tag('meta');t[attr]=key;doc.head.append(t)
+    t['content']=value
+
+def set_metadata(doc,path,title,description,preview=None):
+    doc.title.string=title
+    canonical=doc.select_one('link[rel="canonical"]')
+    if canonical:canonical['href']=url('' if path=='index.html' else path)
+    else:doc.head.append(doc.new_tag('link',rel='canonical',href=url(path)))
+    for key,value in [('description',description),('og:title',title),('og:description',description),('og:url',url('' if path=='index.html' else path)),('twitter:title',title),('twitter:description',description)]:meta(doc,key,value)
+    if preview:
+        for key in ['og:image','og:image:secure_url','twitter:image']:meta(doc,key,url(preview))
+        meta(doc,'og:image:width','1600');meta(doc,'og:image:height','900');meta(doc,'og:image:type','image/jpeg' if preview.endswith('.jpg') else 'image/webp')
+        meta(doc,'og:image:alt',title);meta(doc,'twitter:image:alt',title)
+
+def header(path):
+    current='courts' if path.startswith('courts') else 'articles' if path.startswith('articles') else 'events' if path.startswith('events') else 'index' if path=='index.html' else 'more'
+    def link(key,text,target):return f'<a href="/{target}"'+(' aria-current="page"' if key==current else '')+f'>{text}</a>'
+    nav=''.join(link(k,t,p) for k,t,p in [('index','首頁','index.html'),('courts','找球場','courts.html'),('events','活動賽事','events.html'),('articles','看文章','articles.html')])
+    return f'<header class="site-header ux-header"><a class="brand" href="/" aria-label="HLPB 花蓮匹克球資訊站首頁"><img src="/assets/hlpb-logo.png" alt="" width="64" height="64"><b>花蓮匹克球資訊站<small>HUALIEN PICKLEBALL</small></b></a><nav class="ux-desktop-nav" aria-label="主要導覽">{nav}<button type="button" data-open-more>更多</button></nav><div class="ux-header-actions"><button type="button" class="ux-search-button" data-open-search aria-label="搜尋全站"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><span>搜尋</span></button><button type="button" class="ux-mobile-more" data-open-more aria-label="開啟更多功能">☰</button></div></header>'
+ICONS=['<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>','<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/>','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>','<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>']
+def bottom_nav(path):
+    current=0 if path=='index.html' else 1 if path.startswith('courts') else 2 if path.startswith('events') else 3 if path.startswith('articles') else 4
+    parts=[]
+    for i,(text,target) in enumerate([('首頁','/'),('球場','/courts.html'),('活動','/events.html'),('文章','/articles.html'),('更多',None)]):
+        tag='a' if target else 'button';attrs=f'href="{target}"' if target else 'type="button" data-open-more'
+        parts.append(f'<{tag} {attrs}'+(' aria-current="page"' if i==current else '')+f'><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg><span>{text}</span></{tag}>')
+    return '<nav class="ux-bottom-nav" aria-label="手機主要導覽">'+''.join(parts)+'</nav>'
+
+# 統一來源只輸出卡片需要的欄位，全文搜尋索引按需載入，文章詳頁無須載入資料集。
+catalog={k:DATA[k] for k in ['courts','events']}
+catalog['articles']=[{k:v for k,v in x.items() if k in ['slug','title','category','summary','date','updatedDate','coverImageUrl','coverImageAlt']} for x in ARTICLES]
+catalog['news']=[{k:v for k,v in x.items() if k in ['slug','title','category','summary','date','updatedDate','imageUrl','coverImageAlt','eventDate','detailUrl']} for x in DATA['news']]
+(ROOT/'site-catalog.js').write_text('// 已核准的公開卡片資料，由 tools/build-site.py 產生，請修改 site-data.json。\nwindow.HLPB_CATALOG='+json.dumps(catalog,ensure_ascii=False,separators=(',',':'))+';\n')
+
+# 以既有頁面骨架建立球場詳細頁，設備確認日期維持原值。
+base_doc=soup((ROOT/'about.html').read_text())
+(ROOT/'courts').mkdir(exist_ok=True)
+for x in DATA['courts']:
+    target=ROOT/x['detailUrl']
+    if target.exists():continue
+    doc=soup(str(base_doc));main=doc.select_one('main');main.clear()
+    note=re.sub(r'【[^】]+】','',x.get('note','')).replace('｜',' ')
+    source=f'<a href="{esc(x["sourceUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">{esc(x.get("sourceLabel","資料來源"))} ↗</a>' if x.get('sourceUrl') else 'HLPB 既有場地資料，設備與開放狀況請向管理單位確認。'
+    booking=f'<a class="button primary" href="{esc(x["bookingUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">前往場館預約 ↗</a>' if x.get('bookingUrl') else ''
+    main.append(fragment(f'<section class="page-hero"><div class="page-title"><a class="detail-back" href="/courts.html">← 全部花蓮球場</a><span class="tag">{esc(x["area"])}</span><h1>{esc(x["name"])}</h1><p>{esc(x.get("address",x["area"]))} · {esc(x.get("indoor",""))}</p></div></section><article class="content ux-venue-detail"><h2>到場前先確認</h2><p class="ux-answer">{esc(court_access(x))}。{esc(x.get("net") or "球網設備待確認")}。</p>{image(x.get("imageUrl"),x["name"]+"場地示意或照片","ux-venue-photo")}{facts(x,True)}<h2>使用提醒</h2><p>{esc(note) if note else "請尊重場地優先使用方式，出發前確認開放時間、費用與器材。"}</p><div class="ux-actions"><a class="button primary" href="{esc(x["mapUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">開啟地圖 ↗</a>{booking}</div><h2>資料來源與日期</h2><p>{source}</p><p>原資料更新：{esc(x.get("updatedDate","待確認"))}。頁面整理：{TODAY}。未確認的欄位保留「待確認」，出發前請以管理單位公告為準。</p><p><a href="/articles/hualien-pickleball-courts-guide.html">花蓮球場使用指南</a> · <a href="/groups.html">找球友與球局入口</a></p></article>'))
+    set_metadata(doc,x['detailUrl'],x['name']+'｜使用方式、設備與地圖｜HLPB',x['name']+'位於'+x['area']+'，整理球網、照明、使用限制與地圖。'+court_access(x), 'assets/share/courts-20261013.jpg')
+    for node in doc.select('script[type="application/ld+json"]'):node.decompose()
+    entity={'@type':'Place','@id':url(x['detailUrl'])+'#place','name':x['name'],'url':url(x['detailUrl']),'hasMap':x['mapUrl'],'address':{'@type':'PostalAddress','addressCountry':'TW','addressRegion':'花蓮縣','addressLocality':'吉安鄉' if '吉安' in x['area'] else '花蓮市'}}
+    if x.get('address'):entity['address']['streetAddress']=x['address']
+    jsonld(doc,{'@context':'https://schema.org','@graph':[entity]},'venue')
+    target.write_text(str(doc))
+
+# 保存 sitemap 舊日期，僅內容有實質改動的頁面更新 lastmod。
+namespace={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+old_dates={}
+try:
+    for item in ET.parse(ROOT/'sitemap.xml').getroot():
+        loc=item.find('s:loc',namespace);mod=item.find('s:lastmod',namespace)
+        if loc is not None:old_dates[loc.text]=mod.text if mod is not None else None
+except (ET.ParseError,FileNotFoundError):pass
+modified=set()
+# manifest 紀錄完成版 HTML 的指紋，避免重建時把日期改成建置當天。
+manifest_path=ROOT/'site-build.json'
+manifest=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+next_manifest={}
+resource_hash=hashlib.sha256(((ROOT/'site.css').read_text()+(ROOT/'site.js').read_text()).encode()).hexdigest()
+
+
+for file in sorted(ROOT.rglob('*.html')):
+    if any(part.startswith('.') for part in file.relative_to(ROOT).parts):continue
+    path=file.relative_to(ROOT).as_posix();original=file.read_text();doc=soup(original)
+    if not doc.head or not doc.select_one('main'):continue
+    # 歷史版程式、遠端資料與 intro 全部撤出實際載入路徑，避免二次重繪或覆蓋。
+    for tag in doc.select('script[src]'):
+        src=tag['src']
+        if re.search(r'(?:^|/)(?:config(?:-\d+)?|script(?:-\d+)?|article-release-\d+|court-photos|card-layout[^/]*|reader-layout|features[^/]*)\.js|assets/intro\.js|/site(?:-catalog)?\.js',src):tag.decompose()
+    for tag in doc.select('script:not([src]):not([type="application/ld+json"])'):
+        if any(term in tag.get_text() for term in ['hlpb-intro','HLPB_LISTING_DEFAULTS','const known=','const routes=']):tag.decompose()
+    for node in doc.select('.hlpb-intro, .ux-bottom-nav, .ux-skip, link[data-ux-styles]'):node.decompose()
+    doc.html['class']=[x for x in doc.html.get('class',[]) if x!='hlpb-intro-active']
+    # 同一路徑的全站導覽採用絕對站內連結，詳細頁也不會指到錯誤層級。
+    old_header=doc.select_one('.site-header')
+    if old_header:old_header.replace_with(fragment(header(path)))
+    skip=doc.new_tag('a',href='#main-content');skip['class']='ux-skip';skip.string='跳至主要內容';doc.body.insert(0,skip)
+    main=doc.select_one('main');main['id']='main-content';main['tabindex']='-1'
+    doc.body.append(fragment(bottom_nav(path)))
+    css=doc.new_tag('link',rel='stylesheet',href='/site.css?v=20261128');css['data-ux-styles']='true';doc.head.append(css)
+    footer=doc.select_one('.site-footer')
+    if footer:
+        for old in footer.select('.hlpb-site-status,.hlpb-visit-footer'):old.decompose()
+        if not footer.select_one('[data-site-version]'):
+            stamp=doc.new_tag('p');stamp['data-site-version']='20261128';stamp.string='HLPB 由原點匹克球整理維護 · 場地與活動依管理單位公告為準。';footer.append(stamp)
+    if path=='index.html':
+        hero=doc.select_one('.hero')
+        if hero:
+            hero.replace_with(fragment('<section class="ux-home-hero"><div><span class="ux-eyebrow">HLPB · 花蓮匹克球資訊站</span><h1>在花蓮打匹克球，<br>從這裡開始。</h1><p>找球場、學規則、看活動。<br>先找到你現在需要的資訊。</p><div class="ux-actions"><a class="button primary" href="/courts.html">找適合的球場 ↗</a><a class="button outline" href="/beginners.html">第一次打球</a></div></div><div class="ux-home-mark"><img src="/assets/hlpb-logo.png" width="360" height="360" alt="HLPB 花蓮匹克球資訊站" fetchpriority="high"></div></section>'))
+        for inline in main.select(':scope > style'):inline.decompose()
+        quick=doc.select_one('section.intro')
+        if quick:quick.replace_with(fragment('<section class="section ux-task-section"><div class="section-heading"><h2>你現在想做什麼？</h2></div><div class="ux-task-grid">'+''.join(f'<a href="/{href}"><span class="ux-task-number">0{i+1}</span><strong>{title}</strong><span>{description}</span><b aria-hidden="true">↗</b></a>' for i,(href,title,description) in enumerate([('courts.html','找球場','地區、照明與進場方式'),('beginners.html','學怎麼打','上場準備與規則速查'),('groups.html','找球友','公開球局與社群入口'),('gear.html','選球具','依需求比較規格')]))+'</div></section>'))
+        recent=doc.select_one('.latest-reading')
+        if recent:
+            recent.replace_with(fragment('<section class="section ux-recent"><div class="section-heading"><h2>近期文章</h2><a class="text-link" href="/articles.html">全部文章 ↗</a></div><div class="article-list ux-home-stories">'+''.join(article_card(x) for x in ARTICLES[:3])+'</div></section>'))
+        for old in doc.select('.ux-upcoming-home'):old.decompose()
+        upcoming=sorted([x for x in DATA['events'] if (x.get('endDate') or x['date'])>=TODAY],key=lambda x:x['date'])[:2]
+        tasks=doc.select_one('.ux-task-section')
+        if tasks and upcoming:tasks.insert_after(fragment('<section class="section ux-upcoming-home"><div class="section-heading"><h2>接下來的活動</h2><a class="text-link" href="/events.html">全部活動 ↗</a></div><div class="event-list">'+''.join(event_card(x) for x in upcoming)+'</div></section>'))
+    if re.fullmatch(r'articles(?:-page-\d+|-topic-\d+(?:-page-\d+)?)?\.html',path):
+        match=re.search(r'topic-(\d+)',path);category=TOPICS[int(match[1])-1] if match else ''
+        page_match=re.search(r'page-(\d+)',path);page=int(page_match[1]) if page_match else 1
+        rows=[x for x in ARTICLES if not category or x.get('category')==category];total=max(1,(len(rows)+9)//10)
+        main['data-list-kind']='articles';main['data-category']=category;main['data-page']=str(page)
+        replace_inner(doc,'#article-list',''.join(article_card(x) for x in rows[(page-1)*10:page*10]));replace_inner(doc,'#article-detail','')
+        filters=doc.select_one('#article-filters')
+        if filters:filters.replace_with(fragment('<nav class="news-filters ux-filter-tabs" id="article-filters" aria-label="文章大類">'+''.join(f'<a href="/articles.html{("?group="+group) if group else ""}" data-article-group="{group}">{group or "全部"}</a>' for group in ['',*GROUPS])+'</nav>'))
+        # 細分類保留可被搜尋引擎追蹤的主題網址，不把所有文章連結重複展開。
+        directory=doc.select_one('.article-topic-directory')
+        if directory:directory.decompose()
+        content=doc.select_one('#article-list').parent if doc.select_one('#article-list') else main
+        for old in doc.select('.ux-topic-links'):old.decompose()
+        if filters:
+            filters=doc.select_one('#article-filters');filters.insert_after(fragment('<details class="ux-topic-links"><summary>依細分類查找'+(' · '+category if category else '')+'</summary><div>'+''.join(f'<a href="/articles-topic-{i+1}.html">{name}</a>' for i,name in enumerate(TOPICS))+'</div></details>'))
+        pager=doc.select_one('#article-pagination')
+        def page_url(n):return '/articles'+(f'-topic-{TOPICS.index(category)+1}' if category else '')+(f'-page-{n}' if n>1 else '')+'.html'
+        if pager:
+            pager.attrs.pop('hidden',None);pager.clear();pager.append(fragment(''.join(f'<a href="{page_url(n)}"'+(' aria-current="page"' if n==page else '')+f'>{n}</a>' for n in range(1,total+1))))
+        title=(category+'文章' if category else '花蓮匹克球文章')+(f'｜第 {page} 頁' if page>1 else '')+'｜HLPB'
+        description='本頁收錄：'+'、'.join(x['title'] for x in rows[(page-1)*10:page*10][:3])+'。'
+        set_metadata(doc,path,title,description)
+        heading=doc.select_one('#articles-title') or doc.select_one('main h1')
+        if heading:heading.string=title.replace('｜HLPB','')
+    if path=='news.html' or re.fullmatch(r'news-page-\d+\.html',path):
+        main['data-list-kind']='news';m=re.search(r'page-(\d+)',path);p=int(m[1]) if m else 1;main['data-page']=str(p)
+        rows=sorted(DATA['news'],key=lambda x:x.get('date',''),reverse=True)
+        replace_inner(doc,'#news-page-list',''.join(article_card(x,'news') for x in rows[(p-1)*10:p*10]))
+        pager=doc.select_one('#news-pagination')
+        if pager:
+            pager.attrs.pop('hidden',None);replace_inner(doc,'#news-pagination',''.join(f'<a href="/news'+(f'-page-{n}' if n>1 else '')+f'.html">{n}</a>' for n in range(1,(len(rows)+9)//10+1)))
+    if path=='courts.html':
+        replace_inner(doc,'#court-list',''.join(court_card(x) for x in DATA['courts']))
+        old=doc.select_one('.court-filters')
+        controls='<div class="ux-court-controls"><label>地區<select id="court-area"><option value="">全部地區</option><option>花蓮市</option><option>吉安鄉</option></select></label><label>環境<select id="court-kind"><option value="">全部環境</option><option value="indoor">室內</option><option value="outdoor">戶外及半戶外</option><option value="school">校園場地</option></select></label><label>進場方式<select id="court-access"><option value="">全部方式</option><option value="school">須洽學校</option><option value="booking">預約制</option></select></label><label class="ux-check"><input id="court-light" type="checkbox">有照明</label><label class="ux-check"><input id="court-net" type="checkbox">固定球網</label><button type="button" class="button outline" id="court-clear">清除條件</button></div>'
+        if old:old.replace_with(fragment(controls))
+        for count in doc.select('#court-count'):count['role']='status';count['aria-live']='polite';count.string=f'顯示 {len(DATA["courts"])} 處場地'
+    if path=='events.html':
+        future=sorted([x for x in DATA['events'] if (x.get('endDate') or x['date'])>=TODAY],key=lambda x:x['date'])
+        past=sorted([x for x in DATA['events'] if (x.get('endDate') or x['date'])<TODAY],key=lambda x:x['date'],reverse=True)
+        replace_inner(doc,'#event-list','<div class="ux-future-events">'+(''.join(event_card(x) for x in future) or '<p class="empty">目前沒有已確認的近期活動。</p>')+'</div><details class="past-events"><summary>已結束活動 · '+str(len(past))+' 場</summary><div>'+''.join(event_card(x) for x in past)+'</div></details>')
+        listing=doc.select_one('#event-list')
+        if listing:listing['data-list-events']='true'
+    if path=='updates.html' and not doc.select_one('[data-update-20261128]'):
+        area=doc.select_one('main .content') or main
+        area.insert(0,fragment('<section data-update-20261128="true" class="ux-update-entry"><time datetime="2026-11-28">2026/11/28</time><h2>手機導覽與資訊查找改版</h2><p>加入手機底部功能列，整理首頁入口、文章列表與分類、場地篩選及使用詳情。活動依日期歸檔，搜尋與收藏集中在共用導覽。統一正式資料來源、分享標記與 sitemap，頁尾改為顯示各頁實際更新日期。</p></section>'))
+    if path=='beginners.html':
+        redundant=doc.select_one('.hlpb-reading-path')
+        if redundant:redundant.decompose()
+        # 已套用的收合區塊只保留一層，重建不會越包越深。
+        for section in doc.select('.beginner-section'):
+            existing=section.select_one(':scope > details.ux-learning-disclosure')
+            if existing:
+                for nested in list(existing.select('details.ux-learning-disclosure')):
+                    summary=nested.find('summary',recursive=False)
+                    if summary:summary.decompose()
+                    nested.unwrap()
+                continue
+            if section.get('id') in ['basic-rules']:continue
+            if section.find_parent('details'):continue
+            h=section.select_one('h2')
+            if h and not section.select_one('.reader-disclosure') and section.get('id') not in ['first-steps']:
+                # 導覽錨點仍在原 section，連結會自動展開內容。
+                details=doc.new_tag('details');details['class']='ux-learning-disclosure';summary=doc.new_tag('summary');summary.string=h.get_text(' ',strip=True);details.append(summary)
+                for child in list(section.contents):details.append(child.extract())
+                section.append(details)
+    # 詳頁保留內文，只加入可索引的麵包屑、相關文章及讀者工具容器。
+    detail=doc.select_one('main .article-detail, main .ux-venue-detail')
+    if detail:
+        kind=path.split('/')[0];labels={'articles':'文章','news':'消息','events':'活動','courts':'球場'}
+        if kind in labels:
+            for old in doc.select('.ux-breadcrumb'):old.decompose()
+            h1=doc.select_one('main h1');title=h1.get_text(' ',strip=True) if h1 else doc.title.get_text()
+            crumb=f'<nav class="ux-breadcrumb" aria-label="麵包屑"><a href="/">首頁</a><span aria-hidden="true">／</span><a href="/{kind}.html">{labels[kind]}</a><span aria-hidden="true">／</span><span aria-current="page">{esc(title)}</span></nav>'
+            main.insert(0,fragment(crumb))
+            jsonld(doc,{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'首頁','item':BASE+'/'},{'@type':'ListItem','position':2,'name':labels[kind],'item':url(kind+'.html')},{'@type':'ListItem','position':3,'name':title,'item':url(path)}]},'breadcrumb')
+        article=next((x for x in ARTICLES if path==f'articles/{x["slug"]}.html'),None)
+        if article:
+            for old in doc.select('.ux-related'):old.decompose()
+            related=[x for x in ARTICLES if x['slug']!=article['slug'] and x.get('category')==article.get('category')][:3]
+            if related:detail.append(fragment('<section class="ux-related"><h2>接著讀</h2><ul>'+''.join(f'<li><a href="/articles/{x["slug"]}.html">{esc(x["title"])}</a></li>' for x in related)+'</ul></section>'))
+            # 文章來源與查證日期維持原編輯紀錄，不把版型調整當成重新查證。
+            if not detail.select_one('[data-editor-credit]'):
+                credit=doc.new_tag('p');credit['data-editor-credit']='true';credit['class']='ux-credit';credit.append(fragment('<a href="/about.html">HLPB 編輯整理 · 原點匹克球</a>'));detail.append(credit)
+    # 作者列固定在相關文章前方，完整重建與局部重建產出相同順序。
+    if detail:
+        credit=detail.select_one('[data-editor-credit]')
+        related=detail.select_one('.ux-related')
+        if credit and related:related.insert_before(credit.extract())
+    # 球場頁由根目錄模板建立，將模板內的相對資源與頁尾網址轉為根路徑。
+    if path.startswith('courts/'):
+        venue=next((x for x in DATA['courts'] if x['detailUrl']==path),None)
+        previews={'linjie-park':'assets/articles/hualien-pickleball-courts-guide.webp','dachen':'assets/articles/dachen-pickleball-court-etiquette-20261114.jpg','pickjin':'assets/articles/hualien-covered-outdoor-courts.webp','mingchi':'assets/articles/hualien-school-pickleball-access.webp','zhonghua':'assets/articles/hualien-school-court-rental-checklist.webp','ndhu-primary':'assets/articles/first-pickleball-checklist-v2.webp','hualien-agricultural':'assets/articles/hualien-night-pickleball-court-access.webp'}
+        slug=Path(path).stem
+        preview=previews.get(slug) or (venue.get('imageUrl') if venue else None)
+        if preview and not preview.endswith('.svg'):
+            for key in ['og:image','og:image:secure_url','twitter:image']:meta(doc,key,url(preview))
+            meta(doc,'og:image:type','image/jpeg' if preview.endswith('.jpg') else 'image/webp')
+        for node in doc.select('[href],[src]'):
+            for attr in ['href','src']:
+                value=node.get(attr,'')
+                if value and not value.startswith(('/', '#', 'http:', 'https:', 'mailto:', 'tel:', 'data:')):
+                    node[attr]='/'+value
+    # 圖片預留尺寸。首張文章封面優先讀取，其餘延後載入。
+    for img in doc.select('main img'):
+        img['decoding']='async'
+        if not img.get('width'):img['width']='1600';img['height']='900'
+        if 'article-cover' in img.get('class',[]):img['loading']='eager';img['fetchpriority']='high'
+        elif not img.get('loading'):img['loading']='lazy'
+    if path in ['index.html','courts.html','events.html'] or main.get('data-list-kind'):
+        tag=doc.new_tag('script',src='/site-catalog.js?v=20261128');tag['defer']='';doc.head.append(tag)
+    tag=doc.new_tag('script',src='/site.js?v=20261128');tag['defer']='';doc.head.append(tag)
+    # 建置時移除重複 canonical，分享圖改為 HTTPS 站內路徑。
+    canonicals=doc.select('link[rel="canonical"]')
+    for c in canonicals[1:]:c.decompose()
+    # 分享標記補齊，沿用已授權封面，無額外生成文章圖片。
+    og_image=doc.select_one('meta[property="og:image"]')
+    if og_image and not doc.select_one('meta[name="twitter:image"]'):meta(doc,'twitter:image',og_image['content'])
+    stamp=doc.select_one('[data-site-version]')
+    if stamp:stamp.clear()
+    # 日期本身不納入指紋，改動共用 CSS/JS 同樣算頁面介面更新。
+    fingerprint=hashlib.sha256((str(doc)+resource_hash).encode()).hexdigest()
+    previous=manifest.get(path,{})
+    changed=previous.get('sha')!=fingerprint
+    page_date=TODAY if changed else previous.get('date',TODAY)
+    next_manifest[path]={'sha':fingerprint,'date':page_date}
+    if stamp:
+        stamp.append('HLPB 由原點匹克球整理維護 · 頁面更新：')
+        date_tag=doc.new_tag('time',datetime=page_date);date_tag.string=page_date.replace('-','/');stamp.append(date_tag)
+    output=str(doc)
+    if changed:modified.add(path)
+    if output!=original:file.write_text(output)
+
+
+# 搜尋資料由正式 HTML 生成，排除導覽、頁尾、重複分類頁與 noindex 頁。
+rows=[]
+for file in sorted(ROOT.rglob('*.html')):
+    path=file.relative_to(ROOT).as_posix();doc=soup(file.read_text());main=doc.select_one('main');title=doc.select_one('main h1');canonical=doc.select_one('link[rel="canonical"]')
+    if not main or not title or not canonical:continue
+    if canonical['href']!=url('' if path=='index.html' else path):continue
+    if re.search(r'(?:articles|news)-(?:page|topic)-',path):continue
+    if doc.select_one('meta[name="robots"][content*="noindex"]'):continue
+    for node in main.select('nav,script,style,.ux-related'):node.decompose()
+    kind={'articles':'文章','news':'消息','events':'賽事','courts':'場地'}.get(path.split('/')[0],'頁面')
+    description=doc.select_one('meta[name="description"]')
+    rows.append({'title':title.get_text(' ',strip=True),'summary':description.get('content','') if description else '', 'text':main.get_text(' ',strip=True),'url':'/' if path=='index.html' else '/'+path,'type':kind})
+(ROOT/'search-index.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n')
+# sitemap 全部收錄可索引的自我 canonical 頁，保留未改頁面的原修改日期。
+entries=[]
+for file in sorted(ROOT.rglob('*.html')):
+    path=file.relative_to(ROOT).as_posix();doc=soup(file.read_text());canonical=doc.select_one('link[rel="canonical"]');robots=doc.select_one('meta[name="robots"]')
+    expected=url('' if path=='index.html' else path)
+    if not canonical or canonical['href']!=expected or (robots and 'noindex' in robots.get('content','')):continue
+    date=next_manifest.get(path,{}).get('date') or old_dates.get(expected) or TODAY
+    entries.append('<url><loc>'+esc(expected)+'</loc><lastmod>'+date+'</lastmod></url>')
+(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(entries)+'\n</urlset>\n')
+manifest_path.write_text(json.dumps(next_manifest,ensure_ascii=False,indent=2)+'\n')
+print(f'Built {len(modified)} pages; indexed {len(rows)} documents; sitemap {len(entries)} URLs.')

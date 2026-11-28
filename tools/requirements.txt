@@ -1,0 +1,2 @@
+# HTML 版型建置與檢查，Python 3.9 以上。
+beautifulsoup4>=4.12,<5
