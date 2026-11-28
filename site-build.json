@@ -1,742 +1,742 @@
 {
   "about.html": {
-    "sha": "c75b306a00b7d1a0667dbc5a55e32d9ce523e5420adad3dc7cf169ec15de29ff",
+    "sha": "ee8bcc223bad45dc08bb8444f125b849374dbfe228ca2c30166f353695e929ff",
     "date": "2026-11-28"
   },
   "articles/dachen-pickleball-court-etiquette.html": {
-    "sha": "e7f0d86fa4f22268f38582205a0d018fb6df0f970f5d5b0507c889b32c71bd27",
+    "sha": "3dfb23d6b5d1df8a7b40fab61d70a5d1b3c1d4ceeffe3f681e1ff51afd2762b1",
     "date": "2026-11-28"
   },
   "articles/doubles-score-guide.html": {
-    "sha": "494ec06e654f3abc45f2ce0a480ed9e7ce1542bf554711296ff3892ca4555ea3",
+    "sha": "d9a330b6393be427a4055b6872a9a8164030299c4cbe665e83b95155516d5add",
     "date": "2026-11-28"
   },
   "articles/drop-serve-guide.html": {
-    "sha": "6a4d3eb6f7681f46f458426e7faa8b6a3614b9b7a6146998c5bde3bfb00b966a",
+    "sha": "8dbabef7d59f16cc8697dc492122a18041c60d3e5a553c7a3e7e8c8093a82c99",
     "date": "2026-11-28"
   },
   "articles/dupr-rating-hualien-guide.html": {
-    "sha": "ab410db866c1316be37bc1c0d5ed589cca52f11edf1bb0f082c200bb6b71d047",
+    "sha": "40251829b4d76b4bc59ef36d251ad8688d147abe6de6270829f0ee041f86eaf0",
     "date": "2026-11-28"
   },
   "articles/find-hualien-pickleball-friends.html": {
-    "sha": "534afc20a89c4d345ed12db686b2931fdfde9f23a990c0738fb6e24b9cafdd41",
+    "sha": "6413b0374f69af33e791ae80cff76fc292d157cdfee3e5d34c71a0edb596c0e1",
     "date": "2026-11-28"
   },
   "articles/first-pickleball-checklist.html": {
-    "sha": "6f85a2f34f924c803b6359754dabfc8e967bb7c58bab19f24c79774c65ae5e81",
+    "sha": "9da9389b2dc6520d2e9b7fd5410cd31b041bd386273e7c255ce9dd57159457b6",
     "date": "2026-11-28"
   },
   "articles/first-pickleball-class-preparation.html": {
-    "sha": "7d42c48cdcd089915053adfa63584f7bc112b4c754a2c978fe50da60a8fb578e",
+    "sha": "548274bd895b7fac9bd0fb3e11ded2cce0239e12782bc3571b8f63d7a447e912",
     "date": "2026-11-28"
   },
   "articles/hualien-covered-outdoor-courts.html": {
-    "sha": "99fd2c75c78f6f8f8350f45f32ba9f4826099001dc270c0099f5f91bd62d9d44",
+    "sha": "e3c695cd215ee9ce69edecb7d888d85885b8df3654cbc8ecc9407155b95dc2d9",
     "date": "2026-11-28"
   },
   "articles/hualien-night-pickleball-court-access.html": {
-    "sha": "fbaa585c570b474e4e81da11c2d5b802b84be268b4cccd4c9b153d5abbfd03a1",
+    "sha": "01b76084c32873eec5bea5f41779d186252d5739936955d8239b3cdea72136e7",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-association-promotion.html": {
-    "sha": "252ac2f9f6d36ea82f9b30d828127210e18d41c76bf22f5e3c9d000f5bd5f2c5",
+    "sha": "2cec91e8e710ccb1ede2e8a79bcf12d7b499127fdd1359c7a1cf37e24f1b30f6",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-borrow-paddle.html": {
-    "sha": "a88df8b53b0cc6a1ff2cb0f1b15024111c793c91184285ad1ed04118042d2b81",
+    "sha": "0668d14f451630450fbfb4d669576bc4a0d87dc6cbfd977554022b99d5a5cedf",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-course-types.html": {
-    "sha": "0c02843ff00d5c0ea3b7a754609da4e8578071116171aebc73e5e7e1167d21cc",
+    "sha": "122b2f1a5bc3bffcfd380eb51b3d2d23a89adb6b8376337ca70941b56fb2abd1",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-courts-guide.html": {
-    "sha": "52e09b7b5687a949360b99b69b0b37b5f8119b68f91f65bca3d50367e8c4804d",
+    "sha": "a2a8f67808fd168517f35299459748b7677a9e0f8129d3f447e369edcf0fe1b9",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-find-coach.html": {
-    "sha": "03928947d08d6e4e1adc0bfac079121563b9ced9bf2bb48e10d81fbfc9746acd",
+    "sha": "99dd87e2b4f50e6c634651dc74bf3c6f73ca8f46bceff37b4252e1709ca6389b",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-friends-without-app.html": {
-    "sha": "0291051fae1137242fb0b49d97041b6c3264896ba4131ce5f124125748ddc3e3",
+    "sha": "aa9e1d2d094d60c18524aaf1eb7a8dac6347df6f1bfb04020394b8febc073384",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-group-information.html": {
-    "sha": "a75e90ae3f82d79fde63f3c2e2dea9f2a9a077a88cba4dbfba66bbcebc53dad7",
+    "sha": "db282de35293c86a2f63a666063064d19fa7fb419922685a4079d76cdb045cd7",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-rain-probability.html": {
-    "sha": "1c56a9a417a99577587cabcf1d5864ac1a54e0d0a57efdbc889312fb73cc1373",
+    "sha": "6f40fab551072289592096288ae7fd0f29b25908b840ff9e2715bbe695f6e307",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-registration-confirmation.html": {
-    "sha": "853142d7c7ff14eeff302914d04f36669af862b1e1a05644e2e20f378a50d086",
+    "sha": "a3c8d4c39e2ab489988ccda79be4d139d72b8e5129f2421e2dc557c3dc503b61",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-scoring-before-play.html": {
-    "sha": "49518d6e4576fccffbfb71054fbb062c6fd0dde9fa622b40f00e928b333b18dd",
+    "sha": "b3a9f0b2c098796b6ed0210ddcc9c874a8fc67fdeaa6f0b726c29867bef8c908",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-tournament-regulations.html": {
-    "sha": "e48abf8be52ad96a4a2deda31b3c960466860e04a1b5107c16f5387ddeaf9d9f",
+    "sha": "70057080c18e109331f7a4f5cc195138654c1b05fdeaddd28d053b14caf76af2",
     "date": "2026-11-28"
   },
   "articles/hualien-pickleball-waitlist-guide.html": {
-    "sha": "00d193ecbf403a595a8e4dd664d6328c77ab85dd1b425be0ecccdcd8d289e593",
+    "sha": "6e5c1a105bdd856d2a38cf1873fa28594eee43d13aa44d6e37fcf1aae367aeac",
     "date": "2026-11-28"
   },
   "articles/hualien-rainy-day-indoor-pickleball.html": {
-    "sha": "aecaedb597d63c4dcc96ecb9ef87d450cd56f3091e1bf92577c720cce64a43f6",
+    "sha": "3424bc824024a360d56d0591e286ec8ba332d2da9cdc6da7e3ac13868a213572",
     "date": "2026-11-28"
   },
   "articles/hualien-school-court-rental-checklist.html": {
-    "sha": "b14068e059b616f5b586b3000cbf0690b6168b0d2b4c7a7dafad80a141268729",
+    "sha": "27c98e84bb256d24b1fec2b69d23a0c68d7fc66b738f0d29538a6af13d4a9b23",
     "date": "2026-11-28"
   },
   "articles/hualien-school-pickleball-access.html": {
-    "sha": "00204715ef6a03c1cf0aa014bc02a72c2f246b29b58c3db19720e2e1a2a9af5a",
+    "sha": "7b1abb88da28fcedd6cea13baeddf9e9582d029c4175f8b4b290eef5c30d7f27",
     "date": "2026-11-28"
   },
   "articles/indoor-outdoor-pickleballs.html": {
-    "sha": "7a44a3132f6d8fc0f5ec666780ec9f2d0729c440dd3b8d9df04a028382736438",
+    "sha": "9f2ab07fa126848f65bd2928a3891c0151738f6ba7fa046f6ab6b4e1128c996f",
     "date": "2026-11-28"
   },
   "articles/kitchen-zone-rule.html": {
-    "sha": "3ff07a5961c4adf3ec0fa71663d950a790b17ee90e1c437ac23815b748c89cd9",
+    "sha": "05db3c6d688c93f60bec5ffda3607deab1267db32333c51b241813391c233342",
     "date": "2026-11-28"
   },
   "articles/origin-first-shot-guangfu.html": {
-    "sha": "bea081467895f0303c07b00fda51e4fa3251e567fb5c479b493eb67fb05696cc",
+    "sha": "18f83eed411ed29b01c7962312d649698adfd4b72a120d0f5a4fb18879f28a1e",
     "date": "2026-11-28"
   },
   "articles/origin-pickleball-hualien-promotion.html": {
-    "sha": "ca2edc730fe840ae4a0fef327e66610eaa3712647af2e894c4f8e787e3ef38f9",
+    "sha": "a4045c1a5856bc1ead2057b3f62a24aee0871cd2c2be999fac71ec662988c55c",
     "date": "2026-11-28"
   },
   "articles/pickleball-after-error-mindset.html": {
-    "sha": "52b845dc87c5985b8458dad27895cd3aabf1889e5ec7384b9fa18082ff718d96",
+    "sha": "640cfe0c64cbbd208912ebdf1011726019f9785d665f55ab72f96c1dc894fa20",
     "date": "2026-11-28"
   },
   "articles/pickleball-around-post-atp.html": {
-    "sha": "670f0572d2b0a61d1bd753e2979b59e6896083bc2cbbbde266efe361db0078da",
+    "sha": "114e5743e29459d613b931b7c520d4a75bce8f62d0eaddcaf0de1ec874d3b9f3",
     "date": "2026-11-28"
   },
   "articles/pickleball-attack-defense-decisions.html": {
-    "sha": "0a6542f5a742a62e63c20067a64d949bdb71132022b7c1888bca959b7fc4ffe7",
+    "sha": "7b4431c5090717e5c339186ce3b08e098e5fe49fb0b8209d0c3f5080f6a0c234",
     "date": "2026-11-28"
   },
   "articles/pickleball-backhand-guide.html": {
-    "sha": "edb40a3fa61e44ffc19ea1141b6e958f6cc6b6bc026c6ac849d9bf99cb979d2f",
+    "sha": "302512e4eeb74317cf61d7890a2cb38816509ed20d18e25957f15ad0827560a4",
     "date": "2026-11-28"
   },
   "articles/pickleball-ball-hits-clothing.html": {
-    "sha": "ddb03e702f749aaa48b7ede0382e97bb230ae7af57599f146d74fcd18d3a9669",
+    "sha": "f85c27d6fac0764d3f96d0d0d3ad4e3284548a79dad84e6ea26648ec2172feca",
     "date": "2026-11-28"
   },
   "articles/pickleball-ball-hits-paddle-hand.html": {
-    "sha": "dcbec2c5a6abb7dd8225364c69eaeeed799a803a90904e73f8a7b7aa61182ca3",
+    "sha": "1ebffed56cc620897339fbe0d83854a955c6ac42ae14e9a59b722dfe3d134e36",
     "date": "2026-11-28"
   },
   "articles/pickleball-ball-introduction.html": {
-    "sha": "c8cf116a9b89f32a8824ea54f7d6d9e9c82969a7ef07af0ef9e68c9bf0dbbdc3",
+    "sha": "981d20278cf188e16a179da3fb8204e00c037cf9fae219aba2d4ec929abac15a",
     "date": "2026-11-28"
   },
   "articles/pickleball-ball-replacement-check.html": {
-    "sha": "dbfe4dfef3c7870dd7db655edc5b75d57575ac634f8616665aade43957286c1c",
+    "sha": "5c278ebcdb299e8ea78817e334220ada813910e5bc4fff8d5e5661723e3a93ff",
     "date": "2026-11-28"
   },
   "articles/pickleball-block-volley-guide.html": {
-    "sha": "d93331656bd92ced110b8b6a4462071e9f14ff3ca1a17d34450ee234ea771913",
+    "sha": "293c3e27c6f8b30f29e175c1eb1d26220632aa2c7bdbfd3f6af27bdcab13d35b",
     "date": "2026-11-28"
   },
   "articles/pickleball-court-dimensions.html": {
-    "sha": "6fbf6a713da00db8dba445af39b8e639c6015dd8b5de1125f70829533d5a3e99",
+    "sha": "2ab653c0bd4b609d5ea83e4451b886a39eb6936255b0b031e19df619d2bc6300",
     "date": "2026-11-28"
   },
   "articles/pickleball-court-positioning-guide.html": {
-    "sha": "a9642b57fef370efffc22c17524523fca69173d5fc21e66e344b30c37242a90a",
+    "sha": "d9798161113e7a2a4e4e59511a9af2a6f942f3fb59b1895b3e524345e53da474",
     "date": "2026-11-28"
   },
   "articles/pickleball-court-safety.html": {
-    "sha": "69d5a44e44a663a8c4af8afbebebdb0c151359665dfa088bb84b98975cce694c",
+    "sha": "d5b707cdfd22ee6d1eaf19037b09b1d25fabd68b7530e6f6647341735d259c1f",
     "date": "2026-11-28"
   },
   "articles/pickleball-cracked-ball-replay.html": {
-    "sha": "2601d2ad70a158ba5a3762e1174e6e38e1e5661c20af49cc0631a03efae88b81",
+    "sha": "88172556c10f9cd0bc41b65b52106bad00e0078eff50eb4e0505dc971e8fa3c8",
     "date": "2026-11-28"
   },
   "articles/pickleball-defend-balls-at-feet.html": {
-    "sha": "047c36a12a6ec7ad666c407b95e0b682ab5012ee44592fd2931f9aeb9449b552",
+    "sha": "4f05318572597273f43c2cd3193ba667ab6a751e5ed50057026379f590d22196",
     "date": "2026-11-28"
   },
   "articles/pickleball-dink-beginners.html": {
-    "sha": "2ce32fc62dce05baab144caf6e5d8af76668d400df053c62b56f491f893e0035",
+    "sha": "7e4b5006e751a10c8607b422750e6e938d0cc8378cf06cc7c7547beedd96f688",
     "date": "2026-11-28"
   },
   "articles/pickleball-dink-target-drill.html": {
-    "sha": "a08e0c2e1ea93eff1afdec41e3cad300ffeb4ce0495e1bc2f6f5aa6027bd979a",
+    "sha": "704cf1617a7828da60edf1332b8d7b83789c2b6eca2fb9c9cb6b74a766e126f9",
     "date": "2026-11-28"
   },
   "articles/pickleball-double-hit-rule.html": {
-    "sha": "0bafb8d9cb03c35e5cc1f3632c2f11f138d8ad7640dfbdef010aaf9b99bfe77f",
+    "sha": "219c601685f92cb2a02c24732d202ad048cbe957ac8c1ebab2fbf2ab06d6e1fa",
     "date": "2026-11-28"
   },
   "articles/pickleball-doubles-coordination-guide.html": {
-    "sha": "1f6df0dcf0299f56bf72f7f1061a936836de219489b72a928ad3c2671253fc0a",
+    "sha": "29ed2ec087e878df354b0ebcdbafdcf0e9b7110336b077cc62c252c9419d5447",
     "date": "2026-11-28"
   },
   "articles/pickleball-doubles-switching-sides.html": {
-    "sha": "78ad5004182fbfcd0672204343a18939f777668cdb53cb7b6745050b0b45c9a9",
+    "sha": "137e27ec581c9ae98c6cfd6d3e2aaddf71cd5d85bfb45d0f44c0165c44d17bc1",
     "date": "2026-11-28"
   },
   "articles/pickleball-first-equipment.html": {
-    "sha": "5696e4b722db4e671295d8e4855e2a5fc4fc4e5df1b14aa8c7505479f776199e",
+    "sha": "a3b497d8420b6d60205f779915f808ffbd111a89be36eff14df9e74631ceb489",
     "date": "2026-11-28"
   },
   "articles/pickleball-first-paddle-tryout.html": {
-    "sha": "b369c659e03c93e1f1d762fe8fd80757e3cc45c38acb92fe85758a70c3d8ee4d",
+    "sha": "d02fc307b46e3814475d6f1e7e6b493543b5a6297a15c592a7e7e2cbef8dd713",
     "date": "2026-11-28"
   },
   "articles/pickleball-forehand-guide.html": {
-    "sha": "3332cf54d16f0d201940d246d800c34bae2cafc15c63e4da81936ca0e249c4ad",
+    "sha": "5348c4fba658bffd4bd354cf84405e56fc22dbb4fbb32fe90fc074b340d1400c",
     "date": "2026-11-28"
   },
   "articles/pickleball-history-1965.html": {
-    "sha": "c85526ddebedffb9ba82ac9631b59770dd40c2c45cb1b5ef48a60a612a8033ab",
+    "sha": "854c941af9dd89c6ff85e8293864b028819b1c22bd08366b8748bf639eb6ae9f",
     "date": "2026-11-28"
   },
   "articles/pickleball-hitting-out-control.html": {
-    "sha": "cbd78615df72890e523f832bd218f81d57e89e2c1d3e536526ae8c47b5b1d927",
+    "sha": "a26dee4a2d26d12d3bb2adafe1d6e5659183688e6a792649f087ad8f9b12655b",
     "date": "2026-11-28"
   },
   "articles/pickleball-kitchen-name-guide.html": {
-    "sha": "0fde6ffdc2525fbf4166229b0b0c50a335e1fc48506417d38dee8259e08d53d9",
+    "sha": "3517b1fc36454631c5a5b3bb4b2ed5ea675720d0b956dc1a787c57a3368ed631",
     "date": "2026-11-28"
   },
   "articles/pickleball-kotc-format.html": {
-    "sha": "deb82c44ad4a2e9c13419b0a6b49157433ab2a0e74c37567ac5eb0bf2a47e0a6",
+    "sha": "d747e83f5097d1c73cea8e74cdd4c6f037541c35eb4efecdcf4598d80b7dd060",
     "date": "2026-11-28"
   },
   "articles/pickleball-line-calls.html": {
-    "sha": "079966a4c686ef238cac23b1fa9a13294c14fdf7bd7c3d1bbf7e5a550b7f3dfd",
+    "sha": "65d3a541dc0383ee0172f549795d794a14b904196a145efcbde33af4ba69d0b2",
     "date": "2026-11-28"
   },
   "articles/pickleball-middle-ball-partner-drill.html": {
-    "sha": "f2f873be34652b2403ba6d9079cfc35edc41e8a63b16a97008ffecbefee7eec7",
+    "sha": "df9adc0a36f49e3ea9f9b452a914fd4b3f07305aa5e96df41056c7680b00fe9d",
     "date": "2026-11-28"
   },
   "articles/pickleball-milp-team-format.html": {
-    "sha": "13e7ddfdf7e4979e4915957427e5aa9061ce88b2bd3bf2f8e7c4e97e17e5e832",
+    "sha": "e0af868f12b4fc0ebc3fe4cb76ad7083a250cfa303896ee65a618ff2604d4254",
     "date": "2026-11-28"
   },
   "articles/pickleball-name-origin.html": {
-    "sha": "3efb91f7b59de95db9903667510a00479cb4e75f070f6a15e0ef2cddcdaaa966",
+    "sha": "b547c1a5c0ff61b232fc965632a5ca3f68dc55413ddb52a5cadf950197f52768",
     "date": "2026-11-28"
   },
   "articles/pickleball-net-contact-guide.html": {
-    "sha": "baa07f7096bb11b7cfebd5b3d3bcc664bea2da075de6b362631d86b9a3e03e0f",
+    "sha": "770046b8f632c6ad15739c15849dda3ecb663c8087602055841c482564e8ba02",
     "date": "2026-11-28"
   },
   "articles/pickleball-new-partner-communication.html": {
-    "sha": "bae26d2b16f91989c521eb78eafdffe63420115f7d3c8b129c4f27b0168b326a",
+    "sha": "3cab6ba9206bac8f75405733f0fb19480f77391d9c46a90dae91461913dd99d8",
     "date": "2026-11-28"
   },
   "articles/pickleball-new-rule-effective-date.html": {
-    "sha": "bbc073fe5cecafd30409dd237b03d34561ef33b2bc9c980c8b3f7f919363ae80",
+    "sha": "91dde19330ab41ddda9db10380729dfe8e8208fa42c5b4737a3b6f1cfe7fcf04",
     "date": "2026-11-28"
   },
   "articles/pickleball-official-purchase-channel.html": {
-    "sha": "6de2b47bccfc30c721bf1af35f4c5479c4d7a608b2cc84a9f895ef03f176a013",
+    "sha": "7e4dda8df175a5ed9e3f8f297e8e57c6a795f11552618dad7f8a4c78d7e191a8",
     "date": "2026-11-28"
   },
   "articles/pickleball-overhead-guide.html": {
-    "sha": "90491ce354dd194c86043b3d0b101b6ea3bb612dc672267b074060eb8a607375",
+    "sha": "a68d4fd00d1bbf8653dbd40994563d8448d996f118cfd83548218cac56ae4879",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-accessories-guide.html": {
-    "sha": "c6af2a87f76d19b07ed3d073b4a2f59bd194656f39459cefbf7c29c4e1bff541",
+    "sha": "b11427d864557a66301944deb4e845c5f040c940e6ca8dac309e77b86c78eb5b",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-added-weight-guide.html": {
-    "sha": "68464e619955a2fedb728735263cbc6626bc44c1c0cda663ac0c5b9d3cbef0d9",
+    "sha": "71f68c86bfa9802c3397fa10c61cb778751b8a1343db7e1a735b199bead2f5b1",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-approval-check.html": {
-    "sha": "8a30a19f098324b65939408c9c0d1d2deb058c8d0635508f6e3bce7ecb333076",
+    "sha": "c94273470c06c2f4d65d3b9e11df66738326549508ee5c759772991a7db9e695",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-car-storage.html": {
-    "sha": "eb3f1d9ecef51a5958d7d4c70a37897fe6ea10d39b211ad627d4daa63e5099b0",
+    "sha": "def819f213edbbbf13bbd8a296ad25dc26a00cd0ace6dbda4c8a0018580f180e",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-cleaning.html": {
-    "sha": "31abfe895bb3e53cfff9c565cc5e840c0a0e81c8c9a2b21c410aee36f147e655",
+    "sha": "53e5a8c52e1af29643a8bd55b9da499cf99b2e0be3f39055683469e98a7d0a69",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-grip-guide.html": {
-    "sha": "dd6c6ac092b9898255c02de51b19b3f011f1bcfec8b28aef672fc89a5875ecc7",
+    "sha": "01c5f0e9adbdaf44c8b4a778a461b10bf94ba5339fff28623e37f1fce35a5936",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-length-vs-handle.html": {
-    "sha": "9549a40d2896cfb188918705f175382d2c32d6c562d866d5b28d6bc041913339",
+    "sha": "380160e4ff56979e9d10eac614d8c4e4c381fd8969fc36b16c0dcc50319080eb",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-material-thickness-guide.html": {
-    "sha": "fea52b68cd4becc434cddd8022559fe43b5ede0152f2fafc6112b3fe2487dc30",
+    "sha": "b67ec56799b96d90c901325ce1827e70b5177a1bf51885bc86792dde99ba2bc0",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-price-differences.html": {
-    "sha": "d974e53e523b223e3a59f1446c8b9591d1763b7a55f1656c185660c93621c995",
+    "sha": "f63afca136e79ef3b3c4a7f28457889b235a00a21f7d28fc852609f5d0605c6e",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-shape-guide.html": {
-    "sha": "ee94cac5e726bf785dcf1da5ede9bb82520548fffac064a73b08b59572fe3f78",
+    "sha": "d4773b96c7e4640dbe6b3981cfffb7b37bfad342593c2733612786cb350fac71",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-table-tennis-badminton-tennis.html": {
-    "sha": "d5e4b23a5aaa933ab43b7001302b0fd9a62b373f700d2eaec3b0c0992e7111c9",
+    "sha": "2d63f2d17e6d4e5b8c50977d2b5c9fcd812085870a594595f22770ddf48ca818",
     "date": "2026-11-28"
   },
   "articles/pickleball-paddle-weight-guide.html": {
-    "sha": "9bb4ffc915ac529a621410ed69c90a4f5c0041944d2195f8bc5bd82c624c4f6c",
+    "sha": "7e3a563caf11a3522f6ab1cf0e6416d6404a78940f9acb86a9b2c47054d36d8c",
     "date": "2026-11-28"
   },
   "articles/pickleball-protective-eyewear.html": {
-    "sha": "14060c3fb132c8d9032e6d8121ddd015f04a618783b9476f3eabd7ab8bc5e899",
+    "sha": "6052fc3e8597b04b801d7dee9cdd02ba3a44e0079958341959f15570a187886c",
     "date": "2026-11-28"
   },
   "articles/pickleball-read-court-tactics.html": {
-    "sha": "8c9c82372d52f6585a01b5b9ab84117d7a790926fa1eac225d535f332ddc5f75",
+    "sha": "f7b4fc993198396cf2691ebdf11035e9e396ec43664bb238f30131b625445df9",
     "date": "2026-11-28"
   },
   "articles/pickleball-replace-overgrip.html": {
-    "sha": "d389ba90e5011a43ca0d0baa4c9147bd41990e925434742984e2660aea4bf8ae",
+    "sha": "9ec088a5db32bfd5375549580e8c398243b44ad1313a4b6d5b69bf8dff878218",
     "date": "2026-11-28"
   },
   "articles/pickleball-reset-shot-guide.html": {
-    "sha": "fcd2e35855ce2bd1ca65cf72a7dd2915d09156109659b8b2ea073145b0d4d85d",
+    "sha": "bd77940dd8a18758c1167333e807b4749a56ccbe2c31c6db5ed7251d484032d3",
     "date": "2026-11-28"
   },
   "articles/pickleball-return-of-serve-guide.html": {
-    "sha": "b112225c1e5782851d3aec1a7405a0275ec99c7b8bef24329c67fda78b9f1fdc",
+    "sha": "632f5c6176c67e5573623f8d9fb8dc7097d7608d1c413e7b87f5343c7c87e0f4",
     "date": "2026-11-28"
   },
   "articles/pickleball-round-robin-knockout.html": {
-    "sha": "8039d9fb32fe368e922ab5d9ffb1a105a9c8122ed98ebc11f63780808a067b5f",
+    "sha": "93c03f8603242db231e5f216db9decbe9b4ed8331b13281717e750df01b642c4",
     "date": "2026-11-28"
   },
   "articles/pickleball-round-robin-tiebreakers.html": {
-    "sha": "f76a3137db3fec878f2e5e50bef7000235d9e3674949065924ebbe58efdb3c4d",
+    "sha": "78458802563078602758d9dae481ab7c4e1c67c7106019cf7122415d56f1918a",
     "date": "2026-11-28"
   },
   "articles/pickleball-rule-understanding-guide.html": {
-    "sha": "8703ceabe3aca0331cae8ebf4de66e4534d4653cf1776c3645225f18bc5b6e80",
+    "sha": "56ea9f54dae4e33cf86ba0bdbf44d0b7df9384e805edaefa2982986be6c3524f",
     "date": "2026-11-28"
   },
   "articles/pickleball-serve-net-contact.html": {
-    "sha": "c4159542df98936f8d4c88c9d6a09579b897ba5345d80b9416c0026823157654",
+    "sha": "8b7421762882b5dd93a2aa1f9c3494cfe892911fcef344807bef33ba355948ab",
     "date": "2026-11-28"
   },
   "articles/pickleball-serve-position-guide.html": {
-    "sha": "92087e60f567a97a97096154903d98e87770eb900ba6f60491de5c0b897b1b66",
+    "sha": "4bc41d6699a581f1ded670d4e658a732c98ff1043852b33d172b899db0dbf823",
     "date": "2026-11-28"
   },
   "articles/pickleball-shot-placement-guide.html": {
-    "sha": "0045c8d84bc987a90ce3f61e65498eb4fc5c260a0bfbe129d9cac4741eaa3e76",
+    "sha": "101ee8971f69ba274994134620a0dea05b02fed1c278d0809ce39cfc6d74102a",
     "date": "2026-11-28"
   },
   "articles/pickleball-singles-doubles-difference.html": {
-    "sha": "9c325fccae9eaf044ecf9b963185e0ae214401de4f606513e143765b5e331a72",
+    "sha": "691c450934aef5001ad18730758ec5a087cfe13bdaaaf61ec2ed378fcc8ff2ff",
     "date": "2026-11-28"
   },
   "articles/pickleball-skill-level-guide.html": {
-    "sha": "9fedbd108af16360a73c913fdd5642e8a1a5fc2adbbf174934cb486e76dee562",
+    "sha": "43338348c99cc02dedc03d7a7c911361ee52c51a91d284f3a347ffd901aad9bb",
     "date": "2026-11-28"
   },
   "articles/pickleball-split-step-timing.html": {
-    "sha": "13c376ffa8804b8f2443951175844b6c2010f2173e112df280b202f56818ad81",
+    "sha": "93249dd6b1c2a0403f22280b9ad5533c60aeae98de17214b9294f428f96ece05",
     "date": "2026-11-28"
   },
   "articles/pickleball-stray-ball-etiquette.html": {
-    "sha": "867bf04d36d218ca9fae8c36cef0ddcea27aae6f6a0ea3b78ba15a1557a555b1",
+    "sha": "e0b1dfb98a17b0e6462ab947f8c996293909810cf1e18e5f3aeb287793243a88",
     "date": "2026-11-28"
   },
   "articles/pickleball-swing-twist-weight-guide.html": {
-    "sha": "3b472d1a6227d45425545e0900f49c29057e434e909f74d3da6e42f088fcddde",
+    "sha": "18add6ce8efbadb8c996d6f5398b6bdb5c9d474864649cda8b0238b2ae9af24a",
     "date": "2026-11-28"
   },
   "articles/pickleball-team-communication-guide.html": {
-    "sha": "c14b561f80b33af8439e42fe137145ad2741047f949499dc65106848d63db8ee",
+    "sha": "a0972248e9b78925cc6ba8a600207d39aab9625132260cb01726c1cf74eb88ec",
     "date": "2026-11-28"
   },
   "articles/pickleball-tempo-control-guide.html": {
-    "sha": "885b4179af5af5fccf356dfaf22f299b82193db2550e6bd5c16e1dfe23eb21ee",
+    "sha": "7016a6700358d4e1b3f2114097f64ebfc8a985487b66ae0abe97ca45ea0662e1",
     "date": "2026-11-28"
   },
   "articles/pickleball-third-shot-drive-guide.html": {
-    "sha": "62fcaa5bcf9061a6e79f33d431964728b5132f032ddab7a380ab8ca3200b6735",
+    "sha": "ad85ac92184803d005a70aee58f25d2d811332806bedbbcd2b01f282b9031e4f",
     "date": "2026-11-28"
   },
   "articles/pickleball-third-shot-drop-drive.html": {
-    "sha": "18e4ffe11255f4ae84a8a3d71d4ca0c16d4959ec71b64e476f9d323cb60193c7",
+    "sha": "9e199f4f80a2f60b68ce4340ed5d3f60cb3637316e3d3b2170d6a47019f88550",
     "date": "2026-11-28"
   },
   "articles/pickleball-third-shot-drop-guide.html": {
-    "sha": "f9ccde93a083b7eb469a7a964ff6230eb710d01c1a7c7de84bf0d265693f5eaf",
+    "sha": "a3ac93fe3b0fb81251ad044b5c10881ae89ec60f8f845eb919f67ae457e714bd",
     "date": "2026-11-28"
   },
   "articles/pickleball-timeout-guide.html": {
-    "sha": "bea709c3f12b6aa6809e12a7827906290b0dbf233140e51d2508d71330b5afd0",
+    "sha": "9626dee5a95d14dce87decc918d23d4fd6b0f6d5ca9fbd597eb1ec7503658aea",
     "date": "2026-11-28"
   },
   "articles/pickleball-tournament-after-check-in.html": {
-    "sha": "6f04c6c7aaff9a4025934fc13d5eb18fdd3e17f43fd28fc745efb5753beab15f",
+    "sha": "9a57cf0b29390daab23a64e222b89811fcefc5d294f6d49bb1ff4782f3cc5fa1",
     "date": "2026-11-28"
   },
   "articles/pickleball-tournament-ball-selection.html": {
-    "sha": "ff790964cf5115a29bf0b55d24b592bbb66c5a07c6a5c447fecbc1219660fd48",
+    "sha": "f2da7a8690e98d0743203fa1fb7359943bc3f0d83720502baf5c0aa4f5877085",
     "date": "2026-11-28"
   },
   "articles/pickleball-uncertain-line-call.html": {
-    "sha": "0c5b680ce18fc6506a6a74cf3e81fb01a082ee4d94f4327acc57c1a70e16d67a",
+    "sha": "fa0f663f06e8b0def00584c31fe0ed3b163cb2363f89ae2997315f8662488842",
     "date": "2026-11-28"
   },
   "articles/pickleball-used-paddle-buying-checklist.html": {
-    "sha": "11715b9cc09d5f98147ba0518aac83b987e21ca540ef48ad9d74dbe645a9248c",
+    "sha": "dbecca48cc389967367ab5f10b023ed0fbabc3ad9802aa91659d4dbde5b35dc8",
     "date": "2026-11-28"
   },
   "articles/pickleball-volley-guide.html": {
-    "sha": "76ac1045d4bd3c6ce54c87cffb4205278ee4fb96730796328aa56fbb9f45cd75",
+    "sha": "84291cd31414e1e68dc8445e185c6bcf171e40c3206007735c3943994a78395e",
     "date": "2026-11-28"
   },
   "articles/pickleball-warm-up-cool-down.html": {
-    "sha": "ebe4b6ae074103912eae7984d1a85fa5649ce8840df4ca4160399449ec7ef94a",
+    "sha": "1bbe625ffdfe87ae3e6a97058a0c3a1e40528f9e06f6070ab95adbe04fb4b2e7",
     "date": "2026-11-28"
   },
   "articles/pickleball-windy-court-serve.html": {
-    "sha": "38fd3369a1fc4accea7ecd89aacddb51c1530490a627bf176e66ecd0ccd66ae6",
+    "sha": "16830f1e80a34d1139756cc3314077445031b90d15013af8a369d7e96a3d9352",
     "date": "2026-11-28"
   },
   "articles/singles-serving-sides.html": {
-    "sha": "97dd05600c8b69a7482c35af725b43ef66a17991dc61e53ab99d4d90bd75a791",
+    "sha": "60fe15d4378ccc663f8f6a245551296b5cd171dd31b96a3669f4f98b27aebffa",
     "date": "2026-11-28"
   },
   "articles/taichang-community-pickleball-promotion.html": {
-    "sha": "b9467eaf114fb5ec6bd4de4d3461cad321c126f044167d3600e2c9ea3b77ba1f",
+    "sha": "15efe49135c72b900c0553a39fe0704c13cf8d39bd34e75586dc7890d6b6c6eb",
     "date": "2026-11-28"
   },
   "articles/taiwan-pickleball-tournaments-introduction.html": {
-    "sha": "5b0d62c19e96b495d4fd61089d85cb2214f3566aea59597c07d669365e3b347c",
+    "sha": "5550ba6d5198ebaa5ffcb2a26110487a5820b87b0997d0ece6af9ff57410a482",
     "date": "2026-11-28"
   },
   "articles/two-bounce-rule.html": {
-    "sha": "a54cf2b6ac9537e7a4c049ca3efee9d656a43ab46aac95d679e653b012c72766",
+    "sha": "d79ef1f03a8a9d2771ecc98720386ce41c348649958f09a730868f0810f6bfd1",
     "date": "2026-11-28"
   },
   "articles/what-is-pickleball-hualien-beginners.html": {
-    "sha": "fc180cd01980a28cbc9365d1edaa8ae54df45ee394f2556a7587083fddeca84b",
+    "sha": "d15ec696f377637beab3e14c1d0dc68b8fbbf2b4483dc343fc659bb570c2d847",
     "date": "2026-11-28"
   },
   "articles-page-10.html": {
-    "sha": "8cb4fb77bcb06e2a06f882a30c140f7cd088b43ce00b966ceeb7d41e95f675d2",
+    "sha": "1cbce2a946472cf52563475933465fc536a010d9e13d2c791aa795f98dca3fe3",
     "date": "2026-11-28"
   },
   "articles-page-11.html": {
-    "sha": "09f5b2b2416e00cef72a7c44abb388bcebe539c3a78e0abd2c08e5c91dbe0d50",
+    "sha": "17682733f1ab8ca987b2ed3f8d710e6f17038ef478e4c6406656cc193dd8b38e",
     "date": "2026-11-28"
   },
   "articles-page-2.html": {
-    "sha": "0afb87129ebbd111a67079e762b455307deaaa17530b084c4ee740130a6a48fa",
+    "sha": "bfb5e6560af41328d06bb5fbb1e41fc378174361700361baf810eb70dd0f73f4",
     "date": "2026-11-28"
   },
   "articles-page-3.html": {
-    "sha": "318d8ff68ae64dd11a1f7eec841f6baa958cb6361c0cfee5a34b30761fa5799d",
+    "sha": "64c525c8f58273c17fa19f8f5d4b7a9d5bdc08f61b2539ba2cb3d97c2d07f62c",
     "date": "2026-11-28"
   },
   "articles-page-4.html": {
-    "sha": "998c3058a9569fdec057c89f8891c2a56d8b7e1403176bd9ae75b47b7a17a6f3",
+    "sha": "500cb9992fd724cc5be7b5a40674e8e78054da1476c39a0aff9673e2eaa853ef",
     "date": "2026-11-28"
   },
   "articles-page-5.html": {
-    "sha": "eac41f1574e3b431d72e3297cb5c2d82e1070293614626a7da06a2c54ddd54fc",
+    "sha": "e6483bb08303095b302021ca6742da6224473199fd2a83b932830aa1a664db26",
     "date": "2026-11-28"
   },
   "articles-page-6.html": {
-    "sha": "ee1b954764dd3aa0a2a40580e5cca5cd2235580638aa4df5b0f9eec3d7305c47",
+    "sha": "3d732575645d1c91f5a175104123bc7a0f765a477203233e550a42993729572e",
     "date": "2026-11-28"
   },
   "articles-page-7.html": {
-    "sha": "c9929eec225f7fd4657aa68327278c873eb493dd9a0db5e58ed43a2874ff5f4c",
+    "sha": "00e9be461e21b5ae4c1d487b2dac56409a5f518fc29e157e6ded61d49eb04ac9",
     "date": "2026-11-28"
   },
   "articles-page-8.html": {
-    "sha": "c9dfa172956ca5089902a13ac6026c68a860c43400b897cb154691527af7c565",
+    "sha": "6d181e64ae4e6dffaa2ee5200a68511cf6cdd288a085690bffb15b381b81f7f6",
     "date": "2026-11-28"
   },
   "articles-page-9.html": {
-    "sha": "be9be53283157f22f50268f1b27f10281821a428f25c0f07ea96c9d26fffea07",
+    "sha": "c281a3e39b6d92cbc034b78e6cb5d65d66449987e51c4b8decb8a81ac73abc4b",
     "date": "2026-11-28"
   },
   "articles-topic-1.html": {
-    "sha": "7ba7ebc980756a1ee938749a4c8378613ca90fa4c3d3a23311ce3f5de033d0cf",
+    "sha": "8b314cc08f7a7019477299884215353a7773f232062d6dd4b89ffe124f9aa533",
     "date": "2026-11-28"
   },
   "articles-topic-10-page-2.html": {
-    "sha": "7f9894574b6ccc939537d84de3b50af7ec25615622e3beea13f93789b8c83802",
+    "sha": "cb83a1c292b8904c8b17738187fdb157c96c0fe765673c971fa01967c6158464",
     "date": "2026-11-28"
   },
   "articles-topic-10.html": {
-    "sha": "9dbd6109f53e0b337c87835ceae8dc0edd5e8b52538912afb5ff5e068ad7c835",
+    "sha": "69d969b21dfdd4fab72b886ab322a6a702e90c07eedde8f34383ca2838314f9d",
     "date": "2026-11-28"
   },
   "articles-topic-11.html": {
-    "sha": "4e987f5827cee116fef6fb0a4090596195ef90fa8cdf2491db3f7cbade3a202f",
+    "sha": "ba41d8ec8863c4df74d4c85fcf11c882c25bf566c9caaefbd75587c759f79747",
     "date": "2026-11-28"
   },
   "articles-topic-2.html": {
-    "sha": "427700a4fe03aa4cbaf640941eca7f1d74be11e00d97223f7757838f04e75da8",
+    "sha": "8093ff64a71884cb5f6111c4ed288f228042a5b2469dc1d02f7074deeca554e3",
     "date": "2026-11-28"
   },
   "articles-topic-3.html": {
-    "sha": "6ca0146df40afd014f6ed2c7dfffd48a186a4008a0c2f43f229ed6cfaf8d27b7",
+    "sha": "6921c4a0aba47c98fe246fe0b5226088532cb382ac12e635ef85b7ed39f2cba5",
     "date": "2026-11-28"
   },
   "articles-topic-4.html": {
-    "sha": "404f94f97749f1de0beea10ca6347289405941ffb994f3b617f0bc1ec49e774f",
+    "sha": "c1effabdfb2e63ee52d2f7259dc0e52f3b92f92c2e30b70061e30a894578f77e",
     "date": "2026-11-28"
   },
   "articles-topic-5-page-2.html": {
-    "sha": "93b5fc4113ca96fd1aca7a15c096b797cf032b31fa31405fc2d91e9310c13df9",
+    "sha": "f858c5939c565bb48b5c4f79a71bce3eb70a1cfc15dfe754c92c2f7b939a1e19",
     "date": "2026-11-28"
   },
   "articles-topic-5.html": {
-    "sha": "174fba8752915933099495af29f7782c4b6227db4175dfdd54b5ae65cc4a2825",
+    "sha": "f30bd75dc5bcfca29f8c5dd0870045f305f5aacea5ad557f055719c63ba96416",
     "date": "2026-11-28"
   },
   "articles-topic-6.html": {
-    "sha": "dad12f9b5a86ee358f475333703d780c40f57df3ff91a79d03b5e0a4bb395588",
+    "sha": "1933fe74febad37f66525a6141799e4f15f23402ad1abb26529e1e95f866d18a",
     "date": "2026-11-28"
   },
   "articles-topic-7-page-2.html": {
-    "sha": "fcd19f3c930e12cfdbdfe5e4654c65b55537e40032154ab120c2baae0be612b7",
+    "sha": "38d4195329b3af955304d9ddfcb838b4fd76f85d0e1a381a8e38019b66c6c60f",
     "date": "2026-11-28"
   },
   "articles-topic-7-page-3.html": {
-    "sha": "51ea2ac43d0ddc78275cbded4add5ff9173f88406a00a710f3cdaa763c488a11",
+    "sha": "95e36406a052d63dd42e1dfffe29953720b3f44592d6d04e0cb99893bc04f595",
     "date": "2026-11-28"
   },
   "articles-topic-7.html": {
-    "sha": "c5d5baad35709b089961e82ac38960612d1804778dc50b9a47932e423e87a1fc",
+    "sha": "d53a33d2b80b84702d299adf4c980ba1b8374a36995dd90593e107152fe0cf0a",
     "date": "2026-11-28"
   },
   "articles-topic-8.html": {
-    "sha": "8431f661cff911d7738b48bd612a2bff2c05749682247bf4001dd73cd1752f6c",
+    "sha": "eb8d424715aa14dac31d597bf067eca60061f96daa8b8f82508c837037d3b927",
     "date": "2026-11-28"
   },
   "articles-topic-9-page-2.html": {
-    "sha": "7ae3c9e06ae5aaa9030446944d3cb7d3cbdd0eb8cdfb9b9f74a5aaecd2df1f52",
+    "sha": "7cd9c99b54bbaf1d9bdb7551ce53fcd4af5388f94a7defaeac6c2396e61c88fb",
     "date": "2026-11-28"
   },
   "articles-topic-9-page-3.html": {
-    "sha": "975b647269b724b7ffab32744940bffa2a7af991ba19c91567b081a875f38b38",
+    "sha": "46abc779dbd26a991a49fb9157d73d5b05f828825f525f0b68bcab5dd5eb5136",
     "date": "2026-11-28"
   },
   "articles-topic-9.html": {
-    "sha": "b49d142df83c84949df219c9d47f9dcd823e661f82fa4799c4a0fb820a65fa37",
+    "sha": "486dbd39b2e40a412322bc13256fb11fdb4b995d75dd60e37bd6aa49114fe8fd",
     "date": "2026-11-28"
   },
   "articles.html": {
-    "sha": "3d5326a229df4d8eb0f10ba1d75a8fd08d56058a566638d536eb314e9ecb0404",
+    "sha": "383dc39d90f474dd3b7d4a294500360227a1855d3e260a6811b389b8578eacb2",
     "date": "2026-11-28"
   },
   "beginners.html": {
-    "sha": "bb5875cc99fc2c19dead9f03144d04d26331cdfa42cc12593eb8857ae82a762f",
+    "sha": "33a3b659d41217353dae1bc30cdf29339e63a3da9e5f99fd82d3f5b936a7abdc",
     "date": "2026-11-28"
   },
   "courts/dachen.html": {
-    "sha": "e4fc7db080190cec46277ecd8a84c113bc1c2f119a46d9f5f42015d22dc2daff",
+    "sha": "135a8e2eaf874babbbe07bd21d9e01e2ea5d851093b80e6f2ddd15dbae9a9619",
     "date": "2026-11-28"
   },
   "courts/hualien-agricultural.html": {
-    "sha": "9dcfaf2a870f2e787eb389ed84848a215421e8d5a1939d6f9e1f254bfc6e9816",
+    "sha": "fb913ff75530fdcc577824c13d85998b37990657adb1420f09128919b3c1ed66",
     "date": "2026-11-28"
   },
   "courts/linjie-park.html": {
-    "sha": "121bbffa18ce248e23f041a5a75f86388f68bca6c306001d83cb73fc2ecb4acb",
+    "sha": "61717286a7bbfc82457bf4e361bb241fa5852247f4f49e50dab3f0d8c07ddadb",
     "date": "2026-11-28"
   },
   "courts/mingchi.html": {
-    "sha": "a2d849ffadecbc11e5b845b7959e1e27efd8fe43b5ce63574848bb12e396346f",
+    "sha": "e2e50a4a532c50d860468824289d50cb0cc570c817bdfb874b96c3768d5600bf",
     "date": "2026-11-28"
   },
   "courts/ndhu-primary.html": {
-    "sha": "5bd99a7ddaacb9075cb201044051450e10f113254c12eb7079e9e6a5146fa294",
+    "sha": "8256da6aacb0d6089da8bf03fa6c99a53df7069c3b83b24ef9e4a0b183c3e056",
     "date": "2026-11-28"
   },
   "courts/pickjin.html": {
-    "sha": "2aa864a5878d42354d4dc1cc7dd15c5e151493ddba827f6337d1569c7bae2384",
+    "sha": "1e43b90d8b6e7a31238d510131b7c7b0cea4ef979db6e64cc39cbd21acd0d793",
     "date": "2026-11-28"
   },
   "courts/taichang.html": {
-    "sha": "914fe9ad542eb1de80bbda9b7118e6d9240946fd414e3f4ea8a260e3caa2b6ce",
+    "sha": "d5fc94955094a5f6aec7d8c48684a6d0f4c323e443a34818cc1f3b0f66adc7ef",
     "date": "2026-11-28"
   },
   "courts/zhonghua.html": {
-    "sha": "035515d6a53e06a8bb0cec698557737af24eb4c09ff97f0105edd35660f17e2b",
+    "sha": "4eb83f445799d29d34ec3b6b1a7a7b9a8074ff3a15f75404f683cc36123f2c34",
     "date": "2026-11-28"
   },
   "courts/zhongshan-park.html": {
-    "sha": "d8a53208cc9d6a2f3f2646002a0b5fc2350ac0cef29ea548fdce1246b886a0d3",
+    "sha": "e523e0f8860f2b2edde700d6338eced527662b9c081ca2a2cf79536e8ae63909",
     "date": "2026-11-28"
   },
   "courts/zhongyuan.html": {
-    "sha": "df8798238f81dd4a7ea5c1df6b431eac5d7aafa6662d566a74ba87d04fd04750",
+    "sha": "70e5ff759af13643438ded03ffeb1b8e8c10f0d744cc771f59b4527755114351",
     "date": "2026-11-28"
   },
   "courts.html": {
-    "sha": "76ace33bef2aac793baedfd39afcbe3ed9344819409826be57b54debcec03fe1",
+    "sha": "4c62748ef9dae4dc4f76c10be6cb5061bcd3b2a8b26e9c7776d77787383dfd76",
     "date": "2026-11-28"
   },
   "directory.html": {
-    "sha": "11f33e0429fc49f1a535389eda8b06f07a190fc6555bd6dbc9c2ba45dbf3403b",
+    "sha": "7353121dc33c4a42dfe25b1a4410390f7db2603955ecb3fbe8101cd7faa27f6e",
     "date": "2026-11-28"
   },
   "events/guangfu-pickleball-experience-2026.html": {
-    "sha": "7f9520b9d3d2d9c1050d038a5417d1a5222848213bd87a4f939f92088e00e7f3",
+    "sha": "cc2a4afcb8e52e039aec8c1e6fbb8e938eef30ea0d8408a0895de445bcaf7f62",
     "date": "2026-11-28"
   },
   "events/hualien-chairman-cup-pickleball-2026.html": {
-    "sha": "40287eb20f81cd533ca9cddec289db8ad4dceeaec6ef8bf1071480d893b14585",
+    "sha": "1a434d13494063537dae3bfe84f32ee6e9cbcc8bdcf547bb50f138ff575d2bf0",
     "date": "2026-11-28"
   },
   "events/hualien-governor-cup-pickleball-2026.html": {
-    "sha": "38c95cda8ef4e913bdff204261ddb1fecced26fae490f5d5e796f3461a8c3883",
+    "sha": "73099ae97bec52e2a3bb17991de53898340b7a9c1c4a84dc7445839bdd8c45fb",
     "date": "2026-11-28"
   },
   "events/hualien-mayor-cup-pickleball-2026.html": {
-    "sha": "752c05b9b9ab822ed21af4b52b835b2275c9e8332d3faacd9080a4ab04f17192",
+    "sha": "c8cb0dd3ffe7c450f3893642cc21f5f41d1fa86a01e1f95f2af59e787e3ae226",
     "date": "2026-11-28"
   },
   "events/hualien-qilai-cup-pickleball-2025.html": {
-    "sha": "8b95e425ad0f6ee80963b13cafe682166a2ed4050023847e9b2076252cca4258",
+    "sha": "6d7586d1b15e014016d7e6404ced6478324e6346c95ee2eb0083be2a82a65920",
     "date": "2026-11-28"
   },
   "events/hualien-qilai-cup-pickleball-2026.html": {
-    "sha": "ac662a1bb59f44d01cf155f367ae8c928bb0efdd6d158bba8ce153b28385403f",
+    "sha": "46e2b24549feb7f9706b4e38a864be85a1b4c4e1fb4b51dcaffc2c1a276e94a0",
     "date": "2026-11-28"
   },
   "events/hualien-rapid-cup-pickleball-2026.html": {
-    "sha": "080585b8e0e361f4717c17388472a65f906e9fd9f00e895ecd05dba692758619",
+    "sha": "9b9f90530894e19b865b7828a2765bfebab6578914f75f56da2aa322726a03d2",
     "date": "2026-11-28"
   },
   "events/jian-township-cup-pickleball-2025.html": {
-    "sha": "9b129111349ce12f1a5210ff6795c2515c0e3326eed9519167070e39d626c129",
+    "sha": "4aa43c6694e52704f1e3cdf3bda7668d54f1abceb080e2db5f94454a367911bd",
     "date": "2026-11-28"
   },
   "events/jian-township-cup-pickleball-2026.html": {
-    "sha": "e95d64a34d3a67f1420a008edb717657d20180161aceee969dd1bb2a978b9089",
+    "sha": "781fcc19e2fd1f53e096ae3b3e8ae7e4ef2cec3c6cf486a65b76a19b6289a4a2",
     "date": "2026-11-28"
   },
   "events.html": {
-    "sha": "2fc6e4514b29a934b5578454687b618a4791a65fd7607debf7a296fed83ddbbf",
+    "sha": "7a3a5d78e1eae7eb5f43c69aaaf2f387a52dace24713ddb563b4dbc7ad07b6c6",
     "date": "2026-11-28"
   },
   "gear.html": {
-    "sha": "3bb9efa6c33acb669f6e8981c55c9cd34b8a20520983bd5f2fa845da1c1e996e",
+    "sha": "d76f35719b19db59cf6ad32786ea59224d116dd87780be5e0eb04c74ba2a6abd",
     "date": "2026-11-28"
   },
   "groups.html": {
-    "sha": "2284ab4bc6bf64441559d1e971344e7aa888d4c2b709e866c109dfe93d3bd03e",
+    "sha": "3e9c3bd22b86e81324ce87d8f272883018a4f094cd2bcb4c595268a73bf64ebc",
     "date": "2026-11-28"
   },
   "index.html": {
-    "sha": "94257e725df7e966c3532b4d4b96bae7e7cd67d001eaf14c8538289c035cce43",
+    "sha": "25d42c38aa263f615815ff501dfe78e38077aa3aabd0737350c080a3b3c019b3",
     "date": "2026-11-28"
   },
   "news/dachen-pickleball-court-development-2026.html": {
-    "sha": "01337aa86d132704394d7c3d8ad5d49a25690002c7b7894d91ded5d600a63e99",
+    "sha": "6452a280f3f4d8028aed2d0f3f3c7ba155d36e3e486e6c2dbadeb273d79e5c7f",
     "date": "2026-11-28"
   },
   "news/dachen-pickleball-fence-udn-2026.html": {
-    "sha": "cca034f051d43ed9a945ecec9b57a6fbc7e23cde0a8f97150b6185ea1c81e98f",
+    "sha": "ba15e5d111b940756b4aedfefbe398242238e7d83e437c6197b99d401d9702b8",
     "date": "2026-11-28"
   },
   "news/hlpb-launch.html": {
-    "sha": "b230fd3e4376bba66ae75d12e725b4e59e47d6f3ad68fce7dcae47b41ab313f0",
+    "sha": "03ca9f6d00001994409a76d2f34b9c5ff37c8cb2f182d1dce638c409b0f7c1fd",
     "date": "2026-11-28"
   },
   "news/hualien-chairman-cup-pickleball-2026.html": {
-    "sha": "c1e7b31e3b063fec473b212cba7ef65ee28b45cc7ae2489456d7d2d5d4c52cfb",
+    "sha": "b60bb155b114ae71f7cd8e61f5946afa7353c8455ed7ff862772445bdc374ed4",
     "date": "2026-11-28"
   },
   "news/hualien-city-pickleball-promotion-2026.html": {
-    "sha": "920cbd3d694af8f1a8c432b370ab00e0d448001a2629c27bfde48abcce373d26",
+    "sha": "1bbbf327beb38421e77e0b89054b2048558b321fbf88a5e2342f460939415542",
     "date": "2026-11-28"
   },
   "news/hualien-journalists-pickleball-2026.html": {
-    "sha": "33b0a6be0026ab9ecd634e8fcfc1ccb8f2a54f07f524d4f25f91f51456f5dd96",
+    "sha": "21446633a5605d2694a6b82b8154fcedad923de76deb49c642746de0789a74a8",
     "date": "2026-11-28"
   },
   "news/hualien-new-resident-pickleball-2026.html": {
-    "sha": "9c75b36ad680b4a239425ada3ec3026ccee00ced9430ffc3c4353c9ea3796fbe",
+    "sha": "74e503468538ec36e1735046dfd3e83e347e2e492f9adb61cff54a578d35bd17",
     "date": "2026-11-28"
   },
   "news/hualien-pickle-boat-children-2026.html": {
-    "sha": "c66146174fbf2750e73fa6db85053e07df3c10a681ba4c318fba8c6d943adaa6",
+    "sha": "541040e80c2c7b89420f71b3f88874b3adf73a81f7cd4218f3f29ca3327b2afd",
     "date": "2026-11-28"
   },
   "news/hualien-pickleball-oct-3-events.html": {
-    "sha": "196aa5a8f7fa13a93efb9a4cbaa5133f4cb2554ec8e0f2736ada7e24947ebf45",
+    "sha": "a85c30f42515aa73e541d6b7b7d6f33fec0e3476b6300661d9cb41af83157013",
     "date": "2026-11-28"
   },
   "news/hualien-qilai-cup-news-2025.html": {
-    "sha": "8c069d9697803fc1ffeede2221afaa1c39dcc8f3211fcf2e3fd94dbab9e56c5d",
+    "sha": "03065fbccf6d4aa1969d28e02ca1600df73ea58d6a836d4d3993aa9d851aeec4",
     "date": "2026-11-28"
   },
   "news/hualien-summer-pickleball-camp-2026.html": {
-    "sha": "8d809200cf55b89722fde30d66412d9c4b35202c2f2cd94446b5a8cbd12b7953",
+    "sha": "1f3274eb2203b556addbed771e64bd06d6c4d0f9a7670b60df79d946595bb1c8",
     "date": "2026-11-28"
   },
   "news/hualien-xinzhi-pickleball-family-2025.html": {
-    "sha": "b8e1a547a31e492e5d54a6ed1f38de7c634dcaf703b1afc210b86b8238dbaeb6",
+    "sha": "25df70d3d2ab6e5e8ecd57e9957dd5a0ed59aed303d53603add9a335196d2487",
     "date": "2026-11-28"
   },
   "news/hualien-yuli-quick-cup-news-2026.html": {
-    "sha": "fac69d86c7831b9caf8ffe46a6076854611bca94dcbf7821a6d0e4e24c213127",
+    "sha": "84176b51fb651ac7ccc186d290227beaf00eeda6882177cc499dd2c345aeb64e",
     "date": "2026-11-28"
   },
   "news/huilan-cup-pickleball-2026.html": {
-    "sha": "6815caf7f0bd0d804c8eb53564443f9807dcf7d1ce3b60c67d7c50c2ee2446ca",
+    "sha": "539e0eebfec045a84456790dc89ac4536d7903f78599fa597f4924751dcb9251",
     "date": "2026-11-28"
   },
   "news/jian-township-cup-news-2025.html": {
-    "sha": "d835afe217be8022c8d500fc4904f9d5cf7230779dd3aa79736a7ee3fe14944d",
+    "sha": "b1309ee7b32a035b830ca16548673366aef4d11756cc3c8c25e79cbe3e9478c8",
     "date": "2026-11-28"
   },
   "news/ruisui-castle-pickleball-news-2026.html": {
-    "sha": "5da292a9b8d18afd77fe3b4ddf872da28cbd46210d8d0ac62b5443f5eef0d888",
+    "sha": "fa2fda862d3abe19b4e41d2c3718beaefe1f329ea9c7f6926ffef7783b69bff8",
     "date": "2026-11-28"
   },
   "news/xincheng-police-pickleball-training-2026.html": {
-    "sha": "f90ef343c662c07d349dddaf7ed49e72ff4585d192b007d18d36bdaca2fd1412",
+    "sha": "8f842c8ea5ab3fc0bfcfd70efbe73b7d2b86e5df066a2fadaf9904d810f7d117",
     "date": "2026-11-28"
   },
   "news/zhongyuan-pickleball-experience-20261119.html": {
-    "sha": "bf50d4fe2c477f1cf2dc0a54688a1a6d1838d7ff41a188e00bfb37b1c17e066b",
+    "sha": "84aea565b3b3082f2889e0caa746a152f0563486fae5e8eecac73857ae82e292",
     "date": "2026-11-28"
   },
   "news-page-2.html": {
-    "sha": "e433fbeef8e0a30816ae0726bc0c26f4a6d2171cb1881401e40fae2644fee6cb",
+    "sha": "e3915f98bf871c72c5a214079bd8eb76367c6acf3489bec273e6a4a377f05155",
     "date": "2026-11-28"
   },
   "news.html": {
-    "sha": "44bac275c3fa820c176e238a37d9e184ae601721d20ed1c75ef3732173d90440",
+    "sha": "f244a21b696d420eabf8835baf93227c2045f843d07cc1125661991dc19d34f3",
     "date": "2026-11-28"
   },
   "updates.html": {
-    "sha": "a2b0b43e4f8c048d4c4cecf36dfe55578b6b90f13e42c273fe644a0e0586b5ac",
+    "sha": "d8b3a7df8bc3d0a161b38047bad5ea9d7e97531062dd6731beda57b7c21ce574",
     "date": "2026-11-28"
   }
 }

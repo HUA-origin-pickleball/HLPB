@@ -80,6 +80,17 @@
   let saveButton;
   function refreshSave() { if (saveButton) { const active = saved.some(x => x.url === location.pathname); saveButton.textContent = active ? '已收藏 ★' : '收藏這篇 ☆'; saveButton.setAttribute('aria-pressed',String(active)); } }
   const detail = $('main .article-detail, main .ux-venue-detail');
+  // 詳頁的返回連結也保留上一份清單條件，手機不必重新篩選。
+  if(detail) {
+    const kind=location.pathname.split('/')[1];
+    if(['articles','news','courts'].includes(kind)) {
+      try {
+        const previous=sessionStorage.getItem('hlpb-last-listing-'+kind);
+        const allowed=new RegExp('^/'+kind+'(?:-(?:page|topic)-[0-9]+(?:-page-[0-9]+)?)?\\.html(?:\\?[^#]*)?$');
+        if(previous&&allowed.test(previous))$$('a.detail-back',main).forEach(a=>a.href=previous);
+      } catch { /* 儲存空間受限時仍可返回預設清單。 */ }
+    }
+  }
   if (detail) {
     const toolbar = make('div',null,'ux-article-tools'); saveButton = make('button'); saveButton.type = 'button'; refreshSave();
     saveButton.onclick = () => { const row = {url:location.pathname,title:$('main h1')?.textContent.trim() || document.title}; const next = saved.some(x => x.url === row.url) ? saved.filter(x => x.url !== row.url) : [...saved,row];
@@ -116,6 +127,10 @@
     const cover = x.coverImageUrl || x.imageUrl;
     return `<article class="guide-card article-card ux-story"><a class="ux-story-link" href="/${escape(x.detailUrl || kind+'/'+x.slug+'.html')}">${cover ? `<img src="/${escape(cover)}" alt="${escape(x.coverImageAlt || x.title)}" width="1600" height="900" loading="lazy" decoding="async">` : ''}<div><div class="ux-meta"><span class="tag">${escape(x.category || '消息')}</span><time datetime="${escape(x.updatedDate || x.date)}">${escape(x.updatedDate || x.date)}</time></div><h2>${escape(x.title)}</h2><p>${escape(x.summary)}</p><span class="text-link">閱讀全文 ↗</span></div></a></article>`;
   }
+  if (!catalog && main.dataset.listKind) {
+    const input=$('#article-search,#news-search');if(input){input.disabled=true;input.placeholder='搜尋資料暫時未載入，請重新整理';}
+    toast('清單資料未載入，先顯示靜態文章。重新整理後可再使用篩選。');
+  }
   if (catalog && main.dataset.listKind) {
     const kind = main.dataset.listKind, isArticle = kind === 'articles';
     const list = $(isArticle ? '#article-list' : '#news-page-list'); const input = $(isArticle ? '#article-search' : '#news-search'); const pager = $(isArticle ? '#article-pagination' : '#news-pagination');
@@ -145,6 +160,7 @@
         const ogTitle=$('meta[property="og:title"]'),ogUrl=$('meta[property="og:url"]');
         if(ogTitle)ogTitle.content=title;if(ogUrl)ogUrl.content=destination;
       }
+      try { sessionStorage.setItem('hlpb-last-listing-'+kind,location.pathname+location.search); } catch { /* 清單在無儲存空間時仍可使用。 */ }
     }
     input?.addEventListener('input',() => { page=1;render(true); });
     $$('[data-article-group]').forEach(a => a.onclick = e => { e.preventDefault(); group=a.dataset.articleGroup;category='';page=1;render(true); });
@@ -163,6 +179,7 @@
       $$('.ux-court',list).forEach(card => { const d=card.dataset;const matches=(!q||card.textContent.toLocaleLowerCase().includes(q))&&(!area||d.area.includes(area))&&(!kind||(kind==='indoor'?d.kind.startsWith('室內'):kind==='school'?/校園|學校/.test(d.kind):/戶外|室外/.test(d.kind)))&&(!access||(access==='school'?/校方|學校/.test(d.access):/預約/.test(d.access)))&&(!lighting||(/有.*照明|投幣.*照明/.test(d.lighting)&&!/^無/.test(d.lighting)))&&(!net||d.net.includes('固定'));card.hidden=!matches;if(matches)count++; });
       $('#court-count').textContent=`符合 ${count} 處場地`;const empty=$('#court-empty');if(empty)empty.hidden=count>0;
       if(sync){const u=new URL(location.href);u.search='';Object.entries({q,area,kind,access,light:lighting?'1':'',net:net?'1':''}).forEach(([k,v])=>{if(v)u.searchParams.set(k,v)});history.replaceState(null,'',u.pathname+u.search);}
+      try { sessionStorage.setItem('hlpb-last-listing-courts',location.pathname+location.search); } catch { /* 清單條件仍保留在網址。 */ }
     }
     search?.addEventListener('input',()=>filterCourts());controls.forEach(x=>x.addEventListener('change',()=>filterCourts()));
     $('#court-clear')?.addEventListener('click',()=>{if(search)search.value='';controls.forEach(x=>x.type==='checkbox'?x.checked=false:x.value='');filterCourts();});filterCourts(false);
