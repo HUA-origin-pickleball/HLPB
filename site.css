@@ -1,5 +1,5 @@
 /* HLPB 2026 共用介面：品牌色與舊內容樣式相容，所有互動優先考慮手機。 */
-:root{--ux-ink:#143247;--ux-green:#23634f;--ux-paper:#fffdf6;--ux-soft:#f2f5ef;--ux-line:#d6e0db;--ux-muted:#52636a;--ux-yellow:#f6c955;--ux-radius:16px;scroll-padding-top:100px}
+:root{--ux-ink:#182e43;--ux-green:#265b65;--ux-paper:#f7f9fb;--ux-soft:#edf4f6;--ux-line:#d7e1e8;--ux-muted:#4d6172;--ux-yellow:#f6c955;--ux-radius:16px;scroll-padding-top:100px}
 *,*::before,*::after{box-sizing:border-box}
 html{color-scheme:light;overflow-x:clip}body{margin:0;background:var(--ux-paper);color:var(--ux-ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.75;-webkit-text-size-adjust:100%}body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}img{max-width:100%;height:auto}button,input,select,textarea{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}a{color:var(--ux-green);text-underline-offset:4px}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b77900!important;outline-offset:4px}h1,h2,h3{color:var(--ux-ink);line-height:1.4;letter-spacing:-.02em;overflow-wrap:anywhere}h1{font-size:clamp(1.9rem,4vw,3rem)}h2{font-size:clamp(1.3rem,2.4vw,1.7rem)}p{color:inherit}small{font-size:.8rem;color:var(--ux-muted)}
@@ -52,7 +52,7 @@ html body .site-header.ux-header .brand b{flex:initial!important;width:auto!impo
 html body .site-header.ux-header .ux-header-actions{margin-left:auto!important}
 
 /* 首頁沿用 HLPB 深藍、黃球與球場線條，奶油底延續原有品牌色。 */
-body:has(main > .hero) { background: #f4efe0; }
+body:has(main > .hero) { background: var(--ux-paper); }
 main > .hero { background: #1e2f3e; }
 main > .hero .hero-copy { color: #fff9ea; }
 main > .hero .hero-copy h1,
@@ -65,11 +65,14 @@ main > .hero .hero-actions .primary {
 main > .hero .hero-actions .hero-secondary { color: #fff9ea; border-color: #fff9ea; }
 main > .hero .hero-actions .button { min-width: 104px; }
 main .ux-task-section .section-heading { border: 0; padding-bottom: 0; }
-main .quick-grid > a[href="beginners.html"]:last-child {
-  background: #326d66;
-  border-color: #326d66;
+/* 舊版新手卡的背景有較高權重，文字與背景一起覆蓋。 */
+html body main .ux-task-section .quick-grid > a[href="beginners.html"]:last-child:nth-child(odd) {
+  background: #e7f0f5;
+  border-color: #bed2df;
 }
-main .quick-grid > a[href="beginners.html"]:last-child :is(h3, p) { color: #fff; }
+html body main .ux-task-section .quick-grid > a[href="beginners.html"]:last-child :is(h3, p) {
+  color: #182e43;
+}
 
 /* 海報維持原比例，提前限制縮圖高度，避免被舊版卡片影像規則拉伸。 */
 html body main .ux-event > .ux-event-poster {
@@ -192,12 +195,13 @@ html body main dl.facts dd { min-width: 0; overflow-wrap: anywhere; }
   }
   main .ux-task-section .quick-grid h3 { font-size: .92rem; }
   main .ux-task-section .quick-grid p { font-size: .72rem; }
-  main .ux-task-section .quick-grid > a:last-child { padding: 12px; border-color: #326d66; }
+  main .ux-task-section .quick-grid > a:last-child { padding: 12px; }
 }
 
 /* 統一手機列表節奏，底部導覽保留適合拇指操作的範圍。 */
 @media (max-width: 900px) {
-  .ux-bottom-nav { padding-inline: 10px; column-gap: 4px; background: #fffdf6; }
+  .ux-bottom-nav { padding-inline: 10px; column-gap: 4px; background: #fff; }
+  .ux-bottom-nav [aria-current] { background: #e7f0f5; }
   .ux-bottom-nav > :is(a, button) { min-height: 52px; }
   html body main .ux-event { padding: 14px !important; gap: 13px; }
   html body main .ux-event > .ux-event-poster > img { height: clamp(145px, 48vw, 230px); }
@@ -219,7 +223,9 @@ html body main .ux-court:not([hidden]) {
 .ux-court-media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 8;
+  flex: 0 0 auto;
+  width: 100%;
+  height: clamp(158px, 49vw, 270px);
   margin: 0;
   overflow: hidden;
   background: #dce9e4;
@@ -244,8 +250,7 @@ html body main .ux-court-media > img {
   font-weight: 700;
 }
 .ux-court-no-photo {
-  aspect-ratio: auto;
-  min-height: 60px;
+  height: 60px;
   background: repeating-linear-gradient(145deg, #e5efe9 0 22px, #dbeae2 22px 24px);
 }
 .ux-court-no-photo > span { color: var(--ux-ink); background: #fffdf6; }
@@ -313,4 +318,17 @@ html body main .ux-story h2 { overflow-wrap: anywhere; }
   .ux-court-controls { padding: 12px; border: 1px solid var(--ux-line); border-radius: 12px; background: #fff; }
   .ux-court-controls select { font-size: 1rem; }
   .site-footer .footer-main-clean { row-gap: 16px; }
+}
+
+
+/* 首頁活動卡沿用白底，海報區及標題操作維持低彩度。 */
+html body main .ux-event { background: #fff; }
+html body main .ux-event > .ux-event-poster { background: #edf2f6; }
+html body main .section-heading > .text-link {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ux-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

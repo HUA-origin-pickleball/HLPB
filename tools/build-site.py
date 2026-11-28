@@ -46,16 +46,18 @@ def facts(x,full=False):
     fields=[('使用方式',court_access(x)),('球網',x.get('net') or '待確認'),('照明',x.get('lighting') or '待確認')]
     if full: fields += [('使用時間',x.get('hours') or '待確認'),('場地數',str(x.get('courts','待確認'))+' 面' if x.get('courts') else '待確認'),('費用',x.get('fee') or '待確認')]
     return '<dl class="facts">'+''.join(f'<div><dt>{a}</dt><dd>{esc(b)}</dd></div>' for a,b in fields)+'</dl>'
-def court_media(x, detail=False):
+def court_media(x, detail=False, eager=False):
     # 既有 SVG 是實拍照片的封裝，媒體一律清楚標示來源狀態。
     path = x.get('imageUrl') or ('assets/courts/dachen-20261012.webp' if x.get('name') == '大陳二村匹克球場' else '')
     if not path:
         return '' if detail else '<div class="ux-court-media ux-court-no-photo"><span>場地照片待補</span></div>'
     picture = image(path, x['name'] + '｜場地實拍')
+    if eager:
+        picture = picture.replace('loading="lazy"', 'loading="eager"')
     return f'<figure class="ux-court-media">{picture}<figcaption>場地實拍</figcaption></figure>'
 
-def court_card(x):
-    return f'<article class="card ux-court" data-area="{esc(x["area"])}" data-kind="{esc(x.get("indoor",""))}" data-lighting="{esc(x.get("lighting",""))}" data-net="{esc(x.get("net",""))}" data-access="{esc(court_access(x))}">{court_media(x)}<div class="card-body"><div class="tags"><span class="tag">{esc(x["area"])}</span><span class="tag">{esc(x.get("indoor",""))}</span></div><h2><a href="/{x["detailUrl"]}">{esc(x["name"])}</a></h2><p class="court-address">{esc(x.get("address",x["area"]))}</p>{facts(x)}<div class="ux-actions"><a class="button primary" href="{esc(x["mapUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">開啟地圖 ↗</a><a class="button outline" href="/{x["detailUrl"]}">使用詳情</a></div><small>原資料更新：{esc(x.get("updatedDate","待確認"))}</small></div></article>'
+def court_card(x, eager=False):
+    return f'<article class="card ux-court" data-area="{esc(x["area"])}" data-kind="{esc(x.get("indoor",""))}" data-lighting="{esc(x.get("lighting",""))}" data-net="{esc(x.get("net",""))}" data-access="{esc(court_access(x))}">{court_media(x, eager=eager)}<div class="card-body"><div class="tags"><span class="tag">{esc(x["area"])}</span><span class="tag">{esc(x.get("indoor",""))}</span></div><h2><a href="/{x["detailUrl"]}">{esc(x["name"])}</a></h2><p class="court-address">{esc(x.get("address",x["area"]))}</p>{facts(x)}<div class="ux-actions"><a class="button primary" href="{esc(x["mapUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">開啟地圖 ↗</a><a class="button outline" href="/{x["detailUrl"]}">使用詳情</a></div><small>原資料更新：{esc(x.get("updatedDate","待確認"))}</small></div></article>'
 def replace_inner(doc,selector,html):
     el=doc.select_one(selector)
     if el: el.clear();el.append(fragment(html))
@@ -221,7 +223,7 @@ for file in sorted(ROOT.rglob('*.html')):
         if answer and media:
             answer.insert_after(fragment(media))
     if path=='courts.html':
-        replace_inner(doc,'#court-list',''.join(court_card(x) for x in DATA['courts']))
+        replace_inner(doc,'#court-list',''.join(court_card(x, eager=i < 2) for i, x in enumerate(DATA['courts'])))
         old=doc.select_one('.court-filters')
         controls='<div class="ux-court-controls"><label>地區<select id="court-area"><option value="">全部地區</option><option>花蓮市</option><option>吉安鄉</option></select></label><label>環境<select id="court-kind"><option value="">全部環境</option><option value="indoor">室內</option><option value="outdoor">戶外及半戶外</option><option value="school">校園場地</option></select></label><label>進場方式<select id="court-access"><option value="">全部方式</option><option value="school">須洽學校</option><option value="booking">預約制</option></select></label><label class="ux-check"><input id="court-light" type="checkbox">有照明</label><label class="ux-check"><input id="court-net" type="checkbox">固定球網</label><button type="button" class="button outline" id="court-clear">清除條件</button></div>'
         if old:old.replace_with(fragment(controls))
