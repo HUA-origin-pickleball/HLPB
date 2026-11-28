@@ -86,6 +86,17 @@ catalog['articles']=[{k:v for k,v in x.items() if k in ['slug','title','category
 catalog['news']=[{k:v for k,v in x.items() if k in ['slug','title','category','summary','date','updatedDate','imageUrl','coverImageAlt','eventDate','detailUrl']} for x in DATA['news']]
 (ROOT/'site-catalog.js').write_text('// 已核准的公開卡片資料，由 tools/build-site.py 產生，請修改 site-data.json。\nwindow.HLPB_CATALOG='+json.dumps(catalog,ensure_ascii=False,separators=(',',':'))+';\n')
 
+# 內容指紋作為實際檔名，避免手機沿用同名 CSS/JS 的快取。
+bundles={}
+for source in ['site.css','site.js','site-catalog.js']:
+    content=(ROOT/source).read_bytes()
+    signature=hashlib.sha256(content).hexdigest()[:12]
+    name=Path(source)
+    target=f'assets/ui/{name.stem}-{signature}{name.suffix}'
+    (ROOT/target).parent.mkdir(parents=True,exist_ok=True)
+    (ROOT/target).write_bytes(content)
+    bundles[source]='/'+target
+
 # 以既有頁面骨架建立球場詳細頁，設備確認日期維持原值。
 base_doc=soup((ROOT/'about.html').read_text())
 (ROOT/'courts').mkdir(exist_ok=True)
@@ -127,7 +138,7 @@ for file in sorted(ROOT.rglob('*.html')):
     # 歷史版程式、遠端資料與 intro 全部撤出實際載入路徑，避免二次重繪或覆蓋。
     for tag in doc.select('script[src]'):
         src=tag['src']
-        if re.search(r'(?:^|/)(?:config(?:-\d+)?|script(?:-\d+)?|article-release-\d+|court-photos|card-layout[^/]*|reader-layout|features[^/]*)\.js|assets/intro\.js|/site(?:-catalog)?\.js',src):tag.decompose()
+        if src.startswith('/assets/ui/site-') or re.search(r'(?:^|/)(?:config(?:-\d+)?|script(?:-\d+)?|article-release-\d+|court-photos|card-layout[^/]*|reader-layout|features[^/]*)\.js|assets/intro\.js|/site(?:-catalog)?\.js',src):tag.decompose()
     for tag in doc.select('script:not([src]):not([type="application/ld+json"])'):
         if any(term in tag.get_text() for term in ['hlpb-intro','HLPB_LISTING_DEFAULTS','const known=','const routes=']):tag.decompose()
     for node in doc.select('.hlpb-intro, .ux-bottom-nav, .ux-skip, link[data-ux-styles]'):node.decompose()
@@ -138,7 +149,7 @@ for file in sorted(ROOT.rglob('*.html')):
     skip=doc.new_tag('a',href='#main-content');skip['class']='ux-skip';skip.string='跳至主要內容';doc.body.insert(0,skip)
     main=doc.select_one('main');main['id']='main-content';main['tabindex']='-1'
     doc.body.append(fragment(bottom_nav(path)))
-    css=doc.new_tag('link',rel='stylesheet',href='/site.css?v=20261128');css['data-ux-styles']='true';doc.head.append(css)
+    css=doc.new_tag('link',rel='stylesheet',href=bundles['site.css']);css['data-ux-styles']='true';doc.head.append(css)
     footer=doc.select_one('.site-footer')
     if footer:
         for old in footer.select('.hlpb-site-status,.hlpb-visit-footer'):old.decompose()
@@ -268,8 +279,8 @@ for file in sorted(ROOT.rglob('*.html')):
         if 'article-cover' in img.get('class',[]):img['loading']='eager';img['fetchpriority']='high'
         elif not img.get('loading'):img['loading']='lazy'
     if path in ['index.html','courts.html','events.html'] or main.get('data-list-kind'):
-        tag=doc.new_tag('script',src='/site-catalog.js?v=20261128');tag['defer']='';doc.head.append(tag)
-    tag=doc.new_tag('script',src='/site.js?v=20261128');tag['defer']='';doc.head.append(tag)
+        tag=doc.new_tag('script',src=bundles['site-catalog.js']);tag['defer']='';doc.head.append(tag)
+    tag=doc.new_tag('script',src=bundles['site.js']);tag['defer']='';doc.head.append(tag)
     # 建置時移除重複 canonical，分享圖改為 HTTPS 站內路徑。
     canonicals=doc.select('link[rel="canonical"]')
     for c in canonicals[1:]:c.decompose()

@@ -26,3 +26,5 @@ sitemap 只有內容改變的頁面更新 lastmod。每次修改 HTML 與共用�
 驗證搜尋、分類、分頁、場地條件組合、清除條件、返回列表、收藏、分享、規則測驗、影片及鍵盤操作。
 確認分享圖片 URL 為 HTTPS、回應為圖片，圖片保留原 Logo 與球拍比例。
 提交 main 後等待原 GitHub Pages workflow 成功，再檢查正式站。不得將本機測試宣稱為上線。
+
+正式 CSS/JS 由內容指紋生成到 assets/ui，HTML 使用實際版本檔名。請保留來源 site.css、site.js，不要手改指紋檔。

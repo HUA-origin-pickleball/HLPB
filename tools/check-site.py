@@ -24,7 +24,7 @@ for file in sorted(ROOT.rglob('*.html')):
         u=urlsplit(meta.get('content',''))
         if u.netloc=='hlpb.com.tw' and not (ROOT/unquote(u.path.lstrip('/'))).is_file():errors.append(f'{relative}: missing preview {u.path}')
     sources=[x.get('src','') for x in doc.select('script[src]')]
-    if len([x for x in sources if x.startswith('/site.js?')])!=1:errors.append(f'{relative}: unexpected runtime')
+    if len([x for x in sources if re.match(r'/assets/ui/site-[a-f0-9]{12}\.js$',x)])!=1:errors.append(f'{relative}: unexpected runtime')
     if any(re.search(r'(?:^|/)(script(?:-\d+)?|config(?:-\d+)?)\.js',x) for x in sources):errors.append(f'{relative}: legacy runtime loaded')
     if len(doc.select('main h1'))!=1:errors.append(f'{relative}: expected one H1')
 print(f'Checked {count} pages; {len(errors)} issues.')

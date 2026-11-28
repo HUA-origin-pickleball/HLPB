@@ -50,7 +50,7 @@
   });
   // 全文索引只在搜尋開啟時下載，失敗時可直接重試。
   let indexPromise;
-  function getIndex() { return indexPromise ||= fetch('/search-index.json?v=20261128').then(r => { if (!r.ok) throw Error('index'); return r.json(); }).catch(error => { indexPromise = null; throw error; }); }
+  function getIndex() { return indexPromise ||= fetch('/search-index.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw Error('index'); return r.json(); }).catch(error => { indexPromise = null; throw error; }); }
   $$('[data-open-search]').forEach(button => button.onclick = async () => {
     const d = dialog('搜尋 HLPB');
     const label = make('label','輸入場地、規則或技術關鍵字'); label.htmlFor = 'ux-site-search';
