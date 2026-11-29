@@ -34,12 +34,13 @@ def event_card(x):
     state='已結束' if ended else ('已截止' if re.search('額滿|截止',x.get('status','')) else '即將舉行')
     action=f'<a class="button outline" href="/{esc(x["detailUrl"])}">查看活動內容</a>' if x.get('detailUrl') else ''
     if x.get('url'): action+=f'<a class="text-link" href="{esc(x["url"],quote=True)}" target="_blank" rel="noopener noreferrer">查看原始公告 ↗</a>'
-    # 直式海報保留原始比例，點擊可查看原圖。
+    # 近期海報直接載入，已結束活動的海報等展開後再載入。
     poster = ''
     if x.get('imageUrl'):
         path = '/' + esc(x['imageUrl'].lstrip('/'), quote=True)
         name = esc(x['name'], quote=True)
-        poster = f'<a class="ux-event-poster" href="{path}"><img src="{path}" alt="開啟{name}完整海報" loading="lazy" decoding="async"></a>'
+        loading = "lazy" if ended else "eager"
+        poster = f'<a class="ux-event-poster" href="{path}"><img src="{path}" alt="開啟{name}完整海報" loading="{loading}" decoding="async"></a>'
     return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}">{poster}<div><span class="tag status-{state}">{state}</span><time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
 def court_access(x): return x.get('access') or ('須先洽校方或租借團體' if re.search('校園|學校',x.get('indoor','')) else '預約制' if x.get('bookingUrl') else '請依現場使用規範')
 def facts(x,full=False):

@@ -345,7 +345,28 @@ html body main .section-heading > .text-link {
     background: transparent;
   }
 
+  html body main > .page-hero::before,
   html body main > .page-hero::after { display: none; }
+
+  /* 入口卡整張可點，省去各裝置字型顯示不一致的裝飾箭頭。 */
+  html body main .quick-grid > a::after { content: none; }
+
+  /* 讓搜尋欄只保留一層外框，並與下方篩選器對齊。 */
+  html body main .search:has(#court-search) {
+    width: 100%;
+    max-width: none;
+    padding: 0 14px;
+    border: 1px solid var(--ux-line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  html body main #court-search {
+    padding-inline: 8px;
+    border: 0;
+    background: transparent;
+  }
 
   /* 活動頁外層包含分組，各分組先佔滿一列，再排列活動。 */
   html body main #event-list {
@@ -381,7 +402,7 @@ html body main .section-heading > .text-link {
     max-height: none;
     aspect-ratio: auto;
     padding: 0;
-    border: 0;
+    border: 0 !important;
     box-shadow: none;
     background: #edf2f6;
   }
@@ -395,11 +416,12 @@ html body main .section-heading > .text-link {
 
   html body main .ux-event > div:last-child { padding: 0; }
 
-  html body main .past-events {
+  html body main #event-list > .past-events {
     margin: 0;
-    border: 1px solid var(--ux-line);
+    border: 1px solid var(--ux-line) !important;
     border-radius: 12px;
-    background: #fff;
+    background: #fff !important;
+    box-shadow: none;
   }
 
   /* 讓場地資訊與實拍同寬，長場名或地址可自然換行。 */
@@ -414,8 +436,7 @@ html body main .section-heading > .text-link {
   }
 
   html body main #court-list .ux-court-media:not(.ux-court-no-photo) {
-    height: auto;
-    aspect-ratio: 16 / 9;
+    height: clamp(210px, 24vw, 275px);
   }
 
   /* 消息採橫式列表，保留有圖條目的縮圖，也讓純文字條目自然收合。 */
@@ -427,8 +448,10 @@ html body main .section-heading > .text-link {
   }
 
   html body main :is(#news-page-list, #article-list, .ux-home-stories) .ux-story {
-    background: #fff;
+    background: #fff !important;
   }
+
+  html body main #news-page-list .ux-story-link > div > p { max-width: 68ch; }
 
   html body main #news-page-list .ux-story > .ux-story-link {
     display: grid !important;
