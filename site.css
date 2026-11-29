@@ -332,3 +332,141 @@ html body main .section-heading > .text-link {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* 電腦版以共同頁寬對齊導覽、標題、篩選器和卡片。 */
+@media (min-width: 901px) {
+  .site-header.ux-header {
+    padding-inline: max(24px, calc((100% - 1180px) / 2));
+    background: #fff;
+  }
+
+  html body main > .page-hero {
+    padding-block: 42px 24px;
+    background: transparent;
+  }
+
+  html body main > .page-hero::after { display: none; }
+
+  /* 活動頁外層包含分組，各分組先佔滿一列，再排列活動。 */
+  html body main #event-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px;
+  }
+
+  html body main #event-list > :is(.ux-future-events, .past-events) { grid-column: 1 / -1; }
+
+  html body main :is(.ux-future-events, .ux-upcoming-home > .event-list, #event-list .past-events > div) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+  }
+
+  html body main .ux-event {
+    grid-template-columns: clamp(120px, 13vw, 174px) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 18px !important;
+  }
+
+  html body main .ux-event:not(:has(> .ux-event-poster)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body main .ux-event > .ux-event-poster {
+    align-self: start;
+    height: 220px !important;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: #edf2f6;
+  }
+
+  html body main .ux-event > .ux-event-poster > img {
+    width: 100%;
+    height: 100% !important;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  html body main .ux-event > div:last-child { padding: 0; }
+
+  html body main .past-events {
+    margin: 0;
+    border: 1px solid var(--ux-line);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  /* 讓場地資訊與實拍同寬，長場名或地址可自然換行。 */
+  html body main #court-list { gap: 22px; }
+
+  html body main #court-list .ux-court > .card-body {
+    align-self: stretch;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 22px 24px !important;
+  }
+
+  html body main #court-list .ux-court-media:not(.ux-court-no-photo) {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* 消息採橫式列表，保留有圖條目的縮圖，也讓純文字條目自然收合。 */
+  html body main #news-page-list > .ux-story { grid-column: 1 / -1; }
+
+  html body main #news-page-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+
+  html body main :is(#news-page-list, #article-list, .ux-home-stories) .ux-story {
+    background: #fff;
+  }
+
+  html body main #news-page-list .ux-story > .ux-story-link {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    height: auto !important;
+  }
+
+  html body main #news-page-list .ux-story > .ux-story-link:has(> img) {
+    grid-template-columns: clamp(180px, 23vw, 290px) minmax(0, 1fr);
+  }
+
+  html body main #news-page-list .ux-story-link > img {
+    align-self: center;
+    object-fit: contain;
+    background: #edf2f6;
+  }
+
+  html body main :is(#news-page-list, #article-list, .ux-home-stories) .ux-story-link .text-link {
+    align-self: flex-start;
+    min-height: 0;
+    padding: 0;
+    color: var(--ux-green);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  html body main #article-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1080px) {
+  html body main :is(.ux-future-events, .ux-upcoming-home > .event-list, #event-list .past-events > div, #article-list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body main .ux-event { grid-template-columns: minmax(0, 1fr); }
+  html body main .ux-event > .ux-event-poster { height: 190px !important; }
+}
