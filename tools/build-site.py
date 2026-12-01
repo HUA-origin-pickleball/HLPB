@@ -54,6 +54,8 @@ def event_card(x):
     deadline_attribute = f' data-end-at="{deadline.isoformat()}"' if deadline else ''
     ended=event_ended(x)
     state='已結束' if ended else ('已截止' if re.search('額滿|截止',x.get('status','')) else '即將舉行')
+    # 已額滿的場次保留在近期，使用截止狀態的樣式。
+    label = '已額滿' if state == '已截止' and '額滿' in x.get('status', '') else state
     action=f'<a class="button outline" href="/{esc(x["detailUrl"])}">查看活動內容</a>' if x.get('detailUrl') else ''
     if x.get('url'):
         source_label = '前往 BeClass 報名' if 'www.beclass.com/' in x['url'] and state == '即將舉行' else '查看原始公告'
@@ -64,8 +66,8 @@ def event_card(x):
         path = '/' + esc(x['imageUrl'].lstrip('/'), quote=True)
         name = esc(x['name'], quote=True)
         loading = "lazy" if ended else "eager"
-        poster = f'<a class="ux-event-poster" href="{path}"><img src="{path}" alt="開啟{name}完整海報" loading="{loading}" decoding="async"></a>'
-    return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}"{deadline_attribute}>{poster}<div><span class="tag status-{state}">{state}</span><time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
+        poster = f'<a class="ux-event-poster" href="{path}"><img src="{path}" alt="{name}活動海報" loading="{loading}" decoding="async"></a>'
+    return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}"{deadline_attribute}>{poster}<div><div class="ux-event-meta"><span class="tag status-{state}">{label}</span><time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time></div><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
 def court_access(x): return x.get('access') or ('須先洽校方或租借團體' if re.search('校園|學校',x.get('indoor','')) else '預約制' if x.get('bookingUrl') else '請依現場使用規範')
 def facts(x,full=False):
     fields=[('使用方式',court_access(x)),('球網',x.get('net') or '待確認'),('照明',x.get('lighting') or '待確認')]
@@ -254,6 +256,10 @@ for file in sorted(ROOT.rglob('*.html')):
         if old:old.replace_with(fragment(controls))
         for count in doc.select('#court-count'):count['role']='status';count['aria-live']='polite';count.string=f'顯示 {len(DATA["courts"])} 處場地'
     if path=='events.html':
+        # 活動頁專用版型獨立載入，避免改動其他頁的卡片。
+        if not doc.head.select_one('link[href="/event-cards.css?v=1"]'):
+            stylesheet = doc.new_tag('link', rel='stylesheet', href='/event-cards.css?v=1')
+            doc.head.append(stylesheet)
         future=sorted([x for x in DATA['events'] if not event_ended(x)],key=lambda x:x['date'])
         past=sorted([x for x in DATA['events'] if event_ended(x)],key=lambda x:x['date'],reverse=True)
         replace_inner(doc,'#event-list','<div class="ux-future-events">'+(''.join(event_card(x) for x in future) or '<p class="empty">目前沒有已確認的近期活動。</p>')+'</div><details class="past-events"><summary>已結束活動 · '+str(len(past))+' 場</summary><div>'+''.join(event_card(x) for x in past)+'</div></details>')
