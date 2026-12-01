@@ -12,7 +12,9 @@ import json, re, hashlib, subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-TODAY = datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()
+TAIPEI = ZoneInfo('Asia/Taipei')
+NOW = datetime.now(TAIPEI)
+TODAY = NOW.date().isoformat()
 BASE = 'https://hlpb.com.tw'
 DATA = json.loads((ROOT / 'site-data.json').read_text())
 TOPICS = ['在地推廣','場地知識','戰術觀念','找球友','技術練習','新手教學','新手規則','比賽心態','球具入門','認識匹克球','雙打配合']
@@ -29,11 +31,33 @@ def image(path, alt, cls=''):
 def article_card(x, kind='articles'):
     cover=x.get('coverImageUrl') or x.get('imageUrl'); title=x['title']; href='/'+x.get('detailUrl',f'{kind}/{x["slug"]}.html')
     return f'<article class="guide-card article-card ux-story"><a class="ux-story-link" href="{href}">{image(cover,x.get("coverImageAlt",title))}<div><div class="ux-meta"><span class="tag">{esc(x.get("category","消息"))}</span><time datetime="{esc(x.get("updatedDate") or x.get("date",""))}">{esc(x.get("updatedDate") or x.get("date",""))}</time></div><h2>{esc(title)}</h2><p>{esc(x.get("summary",""))}</p><span class="text-link">閱讀全文 <span aria-hidden="true">↗</span></span></div></a></article>'
+def event_deadline(event):
+    # 優先用明確的結束時間；舊資料有標準時段時沿用時段的終點。
+    end_date = event.get('endDate') or event['date']
+    end_time = event.get('endTime')
+    if not end_time:
+        time_range = re.fullmatch(r'\s*\d{1,2}:\d{2}\s*[-–—～~至]\s*(\d{1,2}):(\d{2})\s*', event.get('time', ''))
+        if time_range:
+            hour, minute = time_range.groups()
+            end_time = f'{int(hour):02d}:{minute}'
+    return datetime.fromisoformat(f'{end_date}T{end_time}').replace(tzinfo=TAIPEI) if end_time else None
+
+def event_ended(event):
+    deadline = event_deadline(event)
+    # 只有日期的活動保留到台灣時間當天結束。
+    if deadline is None:
+        return (event.get('endDate') or event['date']) < TODAY
+    return NOW >= deadline
+
 def event_card(x):
-    ended=(x.get('endDate') or x['date'])<TODAY
+    deadline = event_deadline(x)
+    deadline_attribute = f' data-end-at="{deadline.isoformat()}"' if deadline else ''
+    ended=event_ended(x)
     state='已結束' if ended else ('已截止' if re.search('額滿|截止',x.get('status','')) else '即將舉行')
     action=f'<a class="button outline" href="/{esc(x["detailUrl"])}">查看活動內容</a>' if x.get('detailUrl') else ''
-    if x.get('url'): action+=f'<a class="text-link" href="{esc(x["url"],quote=True)}" target="_blank" rel="noopener noreferrer">查看原始公告 ↗</a>'
+    if x.get('url'):
+        source_label = '前往 BeClass 報名' if 'www.beclass.com/' in x['url'] and state == '即將舉行' else '查看原始公告'
+        action+=f'<a class="text-link" href="{esc(x["url"],quote=True)}" target="_blank" rel="noopener noreferrer">{source_label} ↗</a>'
     # 近期海報直接載入，已結束活動的海報等展開後再載入。
     poster = ''
     if x.get('imageUrl'):
@@ -41,7 +65,7 @@ def event_card(x):
         name = esc(x['name'], quote=True)
         loading = "lazy" if ended else "eager"
         poster = f'<a class="ux-event-poster" href="{path}"><img src="{path}" alt="開啟{name}完整海報" loading="{loading}" decoding="async"></a>'
-    return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}">{poster}<div><span class="tag status-{state}">{state}</span><time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
+    return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}"{deadline_attribute}>{poster}<div><span class="tag status-{state}">{state}</span><time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
 def court_access(x): return x.get('access') or ('須先洽校方或租借團體' if re.search('校園|學校',x.get('indoor','')) else '預約制' if x.get('bookingUrl') else '請依現場使用規範')
 def facts(x,full=False):
     fields=[('使用方式',court_access(x)),('球網',x.get('net') or '待確認'),('照明',x.get('lighting') or '待確認')]
@@ -180,7 +204,7 @@ for file in sorted(ROOT.rglob('*.html')):
             stories.clear()
             stories.append(fragment(''.join(article_card(x) for x in ARTICLES[:3])))
         for old in doc.select('.ux-upcoming-home'):old.decompose()
-        upcoming=sorted([x for x in DATA['events'] if (x.get('endDate') or x['date'])>=TODAY],key=lambda x:x['date'])[:2]
+        upcoming=sorted([x for x in DATA['events'] if not event_ended(x)],key=lambda x:x['date'])[:2]
         tasks=doc.select_one('.ux-task-section')
         if tasks and upcoming:tasks.insert_after(fragment('<section class="section ux-upcoming-home"><div class="section-heading"><h2>接下來的活動</h2><a class="text-link" href="/events.html">全部活動 ↗</a></div><div class="event-list">'+''.join(event_card(x) for x in upcoming)+'</div></section>'))
     if re.fullmatch(r'articles(?:-page-\d+|-topic-\d+(?:-page-\d+)?)?\.html',path):
@@ -230,8 +254,8 @@ for file in sorted(ROOT.rglob('*.html')):
         if old:old.replace_with(fragment(controls))
         for count in doc.select('#court-count'):count['role']='status';count['aria-live']='polite';count.string=f'顯示 {len(DATA["courts"])} 處場地'
     if path=='events.html':
-        future=sorted([x for x in DATA['events'] if (x.get('endDate') or x['date'])>=TODAY],key=lambda x:x['date'])
-        past=sorted([x for x in DATA['events'] if (x.get('endDate') or x['date'])<TODAY],key=lambda x:x['date'],reverse=True)
+        future=sorted([x for x in DATA['events'] if not event_ended(x)],key=lambda x:x['date'])
+        past=sorted([x for x in DATA['events'] if event_ended(x)],key=lambda x:x['date'],reverse=True)
         replace_inner(doc,'#event-list','<div class="ux-future-events">'+(''.join(event_card(x) for x in future) or '<p class="empty">目前沒有已確認的近期活動。</p>')+'</div><details class="past-events"><summary>已結束活動 · '+str(len(past))+' 場</summary><div>'+''.join(event_card(x) for x in past)+'</div></details>')
         listing=doc.select_one('#event-list')
         if listing:listing['data-list-events']='true'

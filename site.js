@@ -235,12 +235,44 @@
     search?.addEventListener('input',()=>filterCourts());controls.forEach(x=>x.addEventListener('change',()=>filterCourts()));
     $('#court-clear')?.addEventListener('click',()=>{if(search)search.value='';controls.forEach(x=>x.type==='checkbox'?x.checked=false:x.value='');filterCourts();});filterCourts(false);
   }
-  // 跨日自動歸檔，以結束日期判斷多日賽事，不再把過期活動留在近期。
+  // 台灣時間的活動結束後立即歸檔，沒有結束時間時在隔天歸檔。
+  const eventCards = '.ux-future-events .ux-event, .ux-upcoming-home .ux-event';
+  let eventTimer;
   function refreshEvents() {
-    const date=today();$$('.ux-future-events .ux-event').forEach(card=>{if(card.dataset.endDate<date){const archive=$('.past-events>div');if(archive){$('.tag',card).textContent='已結束';archive.prepend(card);}else card.remove();}});
+    clearTimeout(eventTimer);
+    const now = Date.now(), date = today();
+    let nextDeadline = Infinity;
+    for (const card of $$(eventCards)) {
+      const endDate = card.dataset.endDate;
+      const deadline = card.dataset.endAt
+        ? Date.parse(card.dataset.endAt)
+        : Date.parse(endDate + 'T00:00:00+08:00') + 86400000;
+      if (!(Number.isFinite(deadline) ? now >= deadline : endDate < date)) {
+        if (Number.isFinite(deadline)) nextDeadline = Math.min(nextDeadline, deadline);
+        continue;
+      }
+      const archive = $('.past-events>div');
+      if (!archive || card.closest('.ux-upcoming-home')) {
+        card.remove();
+        continue;
+      }
+      const tag = $('.tag', card);
+      tag.classList.remove('status-即將舉行', 'status-已截止');
+      tag.classList.add('status-已結束');
+      tag.textContent = '已結束';
+      const registration = $('.ux-actions a[href*="beclass.com/"]', card);
+      if (registration) registration.textContent = '查看原始公告 ↗';
+      const newer = $$('.ux-event', archive).find(item =>
+        $('time', item).dateTime <= $('time', card).dateTime);
+      archive.insertBefore(card, newer || null);
+    }
     const future=$('.ux-future-events');if(future&&!$('.ux-event',future)&&!$('.empty',future))future.append(make('p','目前沒有已確認的近期活動。','empty'));
     const past=$('.past-events');if(past)$('summary',past).textContent=`已結束活動 · ${$$('.ux-event',past).length} 場`;
-    $$('.ux-upcoming-home .ux-event').forEach(card=>{if(card.dataset.endDate<date)card.remove();});
+    const home = $('.ux-upcoming-home');
+    if (home && !$('.ux-event', home)) home.remove();
+    if (Number.isFinite(nextDeadline)) {
+      eventTimer = setTimeout(refreshEvents, Math.max(1, Math.min(nextDeadline - Date.now(), 2147483647)));
+    }
   }
   refreshEvents();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshEvents();});
   // 只恢復從本站詳細頁返回的捲動位置，避免新開列表落在舊位置。
