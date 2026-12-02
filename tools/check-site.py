@@ -6,12 +6,51 @@ from urllib.parse import urlsplit, unquote
 import json, re
 ROOT=Path(__file__).resolve().parents[1]
 errors=[];count=0
+# 外部資源僅接受目前站點使用的服務。一般外部連結仍可指往任何 HTTPS 網頁。
+external_resources = {
+    'script': {'www.googletagmanager.com'},
+    'iframe': {'www.googletagmanager.com', 'www.youtube-nocookie.com'},
+    'img': {'www.facebook.com'},
+    'link': set(),
+}
+
+def public_url(value):
+    if value != value.strip() or value.startswith('//') or '\\' in value:
+        raise ValueError('unsafe URL')
+    if any(ord(char) < 32 or ord(char) == 127 for char in value):
+        raise ValueError('unsafe URL')
+    parsed = urlsplit(value)
+    if parsed.scheme or parsed.netloc:
+        if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None:
+            raise ValueError('unsafe URL')
+    return parsed
+
+# 搜尋結果使用可點擊連結，索引只允許站內根路徑。
+for number, entry in enumerate(json.loads((ROOT/'search-index.json').read_text()), 1):
+    value = entry.get('url', '')
+    try:
+        parsed = public_url(value)
+        if not re.fullmatch(r'/(?:[a-zA-Z0-9_-]+/)*(?:[a-zA-Z0-9_-]+\.html)?', value) or parsed.netloc:
+            raise ValueError('search URL outside site')
+    except ValueError:
+        errors.append(f'search-index.json: entry {number} has an unsafe URL')
+
 for file in sorted(ROOT.rglob('*.html')):
     relative=file.relative_to(ROOT);doc=BeautifulSoup(file.read_text(),'html.parser')
     if not doc.select_one('main'):continue
     count+=1
-    for node in doc.select('a[href],img[src],script[src],link[rel="stylesheet"]'):
-        value=node.get('href',node.get('src',''));u=urlsplit(value)
+    for node in doc.select('a[href],img[src],script[src],iframe[src],link[rel="stylesheet"]'):
+        value = node.get('href', node.get('src', ''))
+        try:
+            u = public_url(value)
+        except ValueError:
+            errors.append(f'{relative}: unsafe URL on {node.name}')
+            continue
+        if node.name == 'a' and node.get('target') == '_blank':
+            if not {'noopener', 'noreferrer'}.intersection(node.get('rel', [])):
+                errors.append(f'{relative}: new-window link lacks noopener')
+        if u.hostname and node.name in external_resources and u.hostname not in external_resources[node.name]:
+            errors.append(f'{relative}: unapproved external host on {node.name}')
         if u.scheme or u.netloc or not u.path:continue
         target=ROOT/unquote(u.path.lstrip('/')) if u.path.startswith('/') else file.parent/unquote(u.path)
         if not target.exists():errors.append(f'{relative}: missing {value}')

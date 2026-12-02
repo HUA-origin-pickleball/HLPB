@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 from html import escape as esc
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from urllib.parse import urlsplit
 import json, re, hashlib, subprocess
 import xml.etree.ElementTree as ET
 
@@ -17,6 +18,30 @@ NOW = datetime.now(TAIPEI)
 TODAY = NOW.date().isoformat()
 BASE = 'https://hlpb.com.tw'
 DATA = json.loads((ROOT / 'site-data.json').read_text())
+# 建置前檢查公開連結，避免資料欄位成為可執行網址或跨站資源入口。
+def safe_data_url(value, local_only=False):
+    if not isinstance(value, str) or value != value.strip():
+        return False
+    if '\\' in value or value.startswith('//') or any(ord(char) < 32 or ord(char) == 127 for char in value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme or parsed.netloc:
+            return not local_only and parsed.scheme == 'https' and bool(parsed.hostname) and parsed.username is None
+    except ValueError:
+        return False
+    return not local_only or bool(re.fullmatch(r'/?[a-zA-Z0-9_./%-]+', value)) and '..' not in parsed.path.split('/')
+
+for section, entries in DATA.items():
+    if not isinstance(entries, list):
+        continue
+    for number, entry in enumerate(entries, 1):
+        for key, value in entry.items():
+            if key.lower().endswith('url') and value and not safe_data_url(
+                value, local_only=key in {'imageUrl', 'coverImageUrl', 'detailUrl'}
+            ):
+                raise SystemExit(f'site-data.json: {section}[{number}] 的 {key} 不符合網址規則')
+
 TOPICS = ['在地推廣','場地知識','戰術觀念','找球友','技術練習','新手教學','新手規則','比賽心態','球具入門','認識匹克球','雙打配合']
 GROUPS = {'新手':['新手教學','認識匹克球'], '技術':['技術練習','戰術觀念','雙打配合','比賽心態'], '規則':['新手規則'], '球具':['球具入門'], '花蓮在地':['在地推廣','場地知識','找球友']}
 # 既有識別碼沒有覆蓋全部球場，以固定 slug 保持網址穩定。
@@ -91,7 +116,9 @@ def replace_inner(doc,selector,html):
 def jsonld(doc,value,marker):
     old=doc.select_one(f'script[data-ux-schema="{marker}"]')
     if old:old.decompose()
-    tag=doc.new_tag('script',type='application/ld+json');tag['data-ux-schema']=marker;tag.string=json.dumps(value,ensure_ascii=False,separators=(',',':'));doc.head.append(tag)
+    tag=doc.new_tag('script',type='application/ld+json');tag['data-ux-schema']=marker;# JSON-LD 使用 script 原始文字解析，避免資料中的小於符號被視為 HTML。
+    tag.string=json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<', r'\u003c')
+    doc.head.append(tag)
 def meta(doc,key,value):
     attr='property' if key.startswith('og:') else 'name';t=doc.find('meta',attrs={attr:key})
     if not t:t=doc.new_tag('meta');t[attr]=key;doc.head.append(t)
