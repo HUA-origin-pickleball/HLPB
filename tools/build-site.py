@@ -282,11 +282,12 @@ for file in sorted(ROOT.rglob('*.html')):
         controls='<div class="ux-court-controls"><label>地區<select id="court-area"><option value="">全部地區</option><option>花蓮市</option><option>吉安鄉</option></select></label><label>環境<select id="court-kind"><option value="">全部環境</option><option value="indoor">室內</option><option value="outdoor">戶外及半戶外</option><option value="school">校園場地</option></select></label><label>進場方式<select id="court-access"><option value="">全部方式</option><option value="school">須洽學校</option><option value="booking">預約制</option></select></label><label class="ux-check"><input id="court-light" type="checkbox">有照明</label><label class="ux-check"><input id="court-net" type="checkbox">固定球網</label><button type="button" class="button outline" id="court-clear">清除條件</button></div>'
         if old:old.replace_with(fragment(controls))
         for count in doc.select('#court-count'):count['role']='status';count['aria-live']='polite';count.string=f'顯示 {len(DATA["courts"])} 處場地'
+    if path in {'index.html', 'events.html'}:
+        # 首頁與活動頁共用同一組間距，重建時更新既有樣式連結。
+        for old_link in doc.head.select('link[href^="/event-cards.css"]'):
+            old_link.decompose()
+        doc.head.append(doc.new_tag('link', rel='stylesheet', href='/event-cards.css?v=2'))
     if path=='events.html':
-        # 活動頁專用版型獨立載入，避免改動其他頁的卡片。
-        if not doc.head.select_one('link[href="/event-cards.css?v=1"]'):
-            stylesheet = doc.new_tag('link', rel='stylesheet', href='/event-cards.css?v=1')
-            doc.head.append(stylesheet)
         future=sorted([x for x in DATA['events'] if not event_ended(x)],key=lambda x:x['date'])
         past=sorted([x for x in DATA['events'] if event_ended(x)],key=lambda x:x['date'],reverse=True)
         replace_inner(doc,'#event-list','<div class="ux-future-events">'+(''.join(event_card(x) for x in future) or '<p class="empty">目前沒有已確認的近期活動。</p>')+'</div><details class="past-events"><summary>已結束活動 · '+str(len(past))+' 場</summary><div>'+''.join(event_card(x) for x in past)+'</div></details>')
