@@ -227,7 +227,7 @@ for file in sorted(ROOT.rglob('*.html')):
         # 保留舊計數器的已核實快照，並明示統計日期。
         if path in {'index.html', 'updates.html'} and not footer.select_one('[data-site-views]'):
             footer.select_one('.footer-bottom').append(fragment(
-                '<small data-site-views="2026-10-23">累計瀏覽 1,231 次（2026/10/23 歷史紀錄）</small>'
+                '<small data-site-views="2026-12-05">累計瀏覽 3,936 次（統計至 2026/12/05）</small>'
             ))
         if not footer.select_one('[data-site-version]'):
             stamp=doc.new_tag('p');stamp['data-site-version']='20261128';stamp.string='HLPB 由原點匹克球整理維護 · 場地與活動依管理單位公告為準。';footer.append(stamp)
