@@ -23,6 +23,10 @@
     "sha": "5f5962179a8aebef79713f0ddcd25053ac6d379c410d45dfc3266a06b222aebf",
     "date": "2026-11-29"
   },
+  "articles/first-family-pickleball.html": {
+    "sha": "19bf26d36044f804399cf8d4dde4e77735fc96ed874e5dbb04d68b6a528d7526",
+    "date": "2026-12-05"
+  },
   "articles/first-pickleball-checklist.html": {
     "sha": "eab2050c0e7d332adfe61aa7b21786a838f30d2bbae8819a5ce8d42478730444",
     "date": "2026-11-29"
@@ -98,6 +102,10 @@
   "articles/hualien-school-pickleball-access.html": {
     "sha": "235f8cb8d30c70c4a37452223c0b6f071fa11d2ce98259c8db168c4b64e02f09",
     "date": "2026-11-29"
+  },
+  "articles/hualien-school-pickleball-promotion.html": {
+    "sha": "c965f17a273dedc077bb1e75b3f954d0350f8c55fd523ee3cf16c9e83386e612",
+    "date": "2026-12-05"
   },
   "articles/indoor-outdoor-pickleballs.html": {
     "sha": "b8decb2b7b94633a0205ea23d3d1caf521b4227988bcdd1f85aa2ed1730f575b",
@@ -440,116 +448,120 @@
     "date": "2026-11-29"
   },
   "articles-page-10.html": {
-    "sha": "969b670afed16083b1b11027dce271afb1798db5330f8a1c9aa2eb75580a5a3c",
-    "date": "2026-11-29"
+    "sha": "4b71d9a92aa35c962a0706a1eb7912b8e0dc395ce70c977f2b4bab4ba0a8f633",
+    "date": "2026-12-05"
   },
   "articles-page-11.html": {
-    "sha": "8e3953a586086570e9305df54449a117b7dfb8946fa97d8c4709ac58cba23392",
-    "date": "2026-11-29"
+    "sha": "7ebbdbcaa176cafd334607bbefb8e78b9810047b6f72751102a18836b6c98348",
+    "date": "2026-12-05"
+  },
+  "articles-page-12.html": {
+    "sha": "9544f1a4bbb94131928d5ff5fc8c07061b71355b66f6c35c7775175359092bda",
+    "date": "2026-12-05"
   },
   "articles-page-2.html": {
-    "sha": "a0be12241c21ea674bc90afe8aa6826d3de2190e6193b824a7ac6aa0c7820138",
-    "date": "2026-11-29"
+    "sha": "f93148605de059e5fa0bfe61f618603ec4a1f03f73f279c7757d5221b40f1cce",
+    "date": "2026-12-05"
   },
   "articles-page-3.html": {
-    "sha": "1bc271c8dac2885e58f9fcf70cf52b264b6c4ac1c58fce19878f6b5b4de95582",
-    "date": "2026-11-29"
+    "sha": "e683d1ba8c4ff899a3758d0cf41d84598c9f64b859e87f64439e0d4b852a3ab7",
+    "date": "2026-12-05"
   },
   "articles-page-4.html": {
-    "sha": "2ea65869d5393b4577d07ec3e27951c4053321e8046a148879728edd84a53cb1",
-    "date": "2026-11-29"
+    "sha": "1bf1d6bbcfc765c52016985da54d12deb444036375efed88c49d8cfce4a222bc",
+    "date": "2026-12-05"
   },
   "articles-page-5.html": {
-    "sha": "9cda08c8d95340f1a0666582d5a084c984303181994f92b9e7527149d0c8642b",
-    "date": "2026-11-29"
+    "sha": "fe8ebd14c12f4004da41408070d7ca3953387ead938d2ee23fd4d0f331e25024",
+    "date": "2026-12-05"
   },
   "articles-page-6.html": {
-    "sha": "43956ce66317f8d3663a3a52ddf5a74bfa5fb4ecf02a1d5c1a044ab5e7a91db3",
-    "date": "2026-11-29"
+    "sha": "8922699e11874d4acc665b5bdeaa6c3d5c8af91da11e2194273c1571f1144d92",
+    "date": "2026-12-05"
   },
   "articles-page-7.html": {
-    "sha": "244ea2a6fddecaa4d0adab1aa919404526935f33d343766b586bab417f64dd99",
-    "date": "2026-11-29"
+    "sha": "eafc79cedd5e279c42522ed5a40ae1f5bcb31fb0172b40c1676bf909390e8e1a",
+    "date": "2026-12-05"
   },
   "articles-page-8.html": {
-    "sha": "f2fd66d84107570a3c3cb1de49ecf0c4a393fadc52ddf936b2dc79b9bd7edc2f",
-    "date": "2026-11-29"
+    "sha": "85e7797af80f4ab792495b5c0489f4ea9335323a812378bc322cee009c899dd0",
+    "date": "2026-12-05"
   },
   "articles-page-9.html": {
-    "sha": "16764e54d0a69ae99ffec949e30534f9c418b402ec3496f03232d10a86999248",
-    "date": "2026-11-29"
+    "sha": "c6283f1c9c1b0741ad7b301b342d960f29c4063ef28511c7d5c0c388e66876a2",
+    "date": "2026-12-05"
   },
   "articles-topic-1.html": {
-    "sha": "d96e7e4a6f91c5f0f3ac7566c47d0f39390469f884725fa4231a06eba5f7c4c5",
-    "date": "2026-11-29"
+    "sha": "4afca7b41da67c5b6399aa4b389f25a29e3e9d7db2ae9c0d747b973f8fb6dd45",
+    "date": "2026-12-05"
   },
   "articles-topic-10-page-2.html": {
-    "sha": "d5012affd3da854b53208dbf1c3aeaf6db962a416923f70c158e035fd022bf46",
-    "date": "2026-11-29"
+    "sha": "c5589328d831b8b06994ef3411582706d3ec7fde80e09545498e62b311ffa59a",
+    "date": "2026-12-05"
   },
   "articles-topic-10.html": {
-    "sha": "d6018282ecfb588905c3d6d131718653045aaa51010f96cc850847be60ae7c8b",
-    "date": "2026-11-29"
+    "sha": "349f7dc58b832098692fd91d09f4988fdd3660a6e688d52ad4ca99e4bb429245",
+    "date": "2026-12-05"
   },
   "articles-topic-11.html": {
-    "sha": "3255f255593b902f992ace03783d5ca2c740f8af623f810318eb0eddf25693fa",
-    "date": "2026-11-29"
+    "sha": "367daafabe1db1f7e6d5996339f09091b0d5b050ab430db6b0a0563d06809292",
+    "date": "2026-12-05"
   },
   "articles-topic-2.html": {
-    "sha": "e4ec6cfacc60cb870bc44c51b87615fede92a2938b861bca25ef8cd6644f5f42",
-    "date": "2026-11-29"
+    "sha": "8fa678616dceb8db99c6a5bf88dc01db11c5956722840bc2bcbc090eafce67ea",
+    "date": "2026-12-05"
   },
   "articles-topic-3.html": {
-    "sha": "f2c23b299f756e0d70580f87afd7884eaf760ec491ae0b2df5dba333762d5903",
-    "date": "2026-11-29"
+    "sha": "09f7bcdcc08afef813919bdab9ff29ae27efe13177ba3263720ee4369f3a8e54",
+    "date": "2026-12-05"
   },
   "articles-topic-4.html": {
-    "sha": "f89deda16ac21ba5ad936697359629ef8ceea9f2e23a4276e6cd2360bd7a31b7",
-    "date": "2026-11-29"
+    "sha": "495df339be3796e6fb58845f863a5db7d50109b6016e2256534e4022608defab",
+    "date": "2026-12-05"
   },
   "articles-topic-5-page-2.html": {
-    "sha": "b653e3fdf4e53ad6612de24ce6892d0a520d32c66188476ea762b9655da11032",
-    "date": "2026-11-29"
+    "sha": "ce7dbeda284de2d5081cfcf2205e5d6ada4c549e19d2b84469992d830f0ffffa",
+    "date": "2026-12-05"
   },
   "articles-topic-5.html": {
-    "sha": "4692cff7bced9c0a67bd485dee7caeb3ffff4dc53fab6b910a281fe76a49aa8e",
-    "date": "2026-11-29"
+    "sha": "7e002db6745f19b4d99c7fcfdb14be77954f5feb93d377b5b4327eec5c53a9e3",
+    "date": "2026-12-05"
   },
   "articles-topic-6.html": {
-    "sha": "12927f8675f5a442dade83c26d27c42385159dfca707ccc67078b5ad9fedd82f",
-    "date": "2026-11-29"
+    "sha": "eea5527899893e9b2e318ce6a6236033e431fb2f8920912a18f624f8dcf99b48",
+    "date": "2026-12-05"
   },
   "articles-topic-7-page-2.html": {
-    "sha": "d2ce8f91321787c0dc1e82b198912737d1dcf146c8bd19bc250287abf715b8be",
-    "date": "2026-11-29"
+    "sha": "c6c1de446475f5e90e4a09e616bcb53d87915f416b50845d5a75037b3208e04a",
+    "date": "2026-12-05"
   },
   "articles-topic-7-page-3.html": {
-    "sha": "93dec5c8d55a6fe35c5fbd2122ec4cb4b1502a4de1e4900b9e8f77fc3ff1b62d",
-    "date": "2026-11-29"
+    "sha": "030fdd28e3b5786fe0a833fc42c1b51f96e30a02323e0b31ee3503bb1a072656",
+    "date": "2026-12-05"
   },
   "articles-topic-7.html": {
-    "sha": "85ac061bb8e772442ecc5e2c39a480379eb910d2a27651088e99cb6ccd8cfbe6",
-    "date": "2026-11-29"
+    "sha": "ccbaed9b19a1298056794860fe693dbb14d98e11ce4e929d05873711afe3b70d",
+    "date": "2026-12-05"
   },
   "articles-topic-8.html": {
-    "sha": "b5a9dde678a0ae89b3d2685e2c8cb581a32dddeeee0e6c8f2dfe9f1b7a1439be",
-    "date": "2026-11-29"
+    "sha": "889cb0b57eb0f3ed4f5cb490142ec4b4204a722770a0f1834d5776a9fb67ed4d",
+    "date": "2026-12-05"
   },
   "articles-topic-9-page-2.html": {
-    "sha": "2456c690784c7e4666c15b6d8a54e8263ca2049010ca0fe3b4603c6241a5e2a4",
-    "date": "2026-11-29"
+    "sha": "5fb9fa0450154712ca3e4e6f64017d90d6842d45bd7e0c0aaac22009ec4188a7",
+    "date": "2026-12-05"
   },
   "articles-topic-9-page-3.html": {
-    "sha": "7c005d6f00f191f5fb9fd5c3fbd45fcb470a0c44b883c699d009e1d2cbd3efa0",
-    "date": "2026-11-29"
+    "sha": "f0b613a2602bc1638ffd9ef55c73aadbe3582174910d236c8f8df841392e0897",
+    "date": "2026-12-05"
   },
   "articles-topic-9.html": {
-    "sha": "929b60e7dba9ec7cc119a71637d857c6095c4b5b5533b2194f65318336e93a51",
-    "date": "2026-11-29"
+    "sha": "396f2328f5772e7356bf48873dad7eb3bf1d667948554d7bfae701a422627a71",
+    "date": "2026-12-05"
   },
   "articles.html": {
-    "sha": "5c00d28d7746e786c32ed9a8f801dd5e0d991523793f6764e988a8ec1d50b5c8",
-    "date": "2026-11-29"
+    "sha": "89436829e5bfd21b3c8418d108aeb1d51551a2afd5e8a78853c7a21e036d2daf",
+    "date": "2026-12-05"
   },
   "beginners.html": {
     "sha": "47067041c960e53e75f51f8ccd2e970622ad9195fafe5d677e6d40da84d9da4a",
@@ -652,8 +664,8 @@
     "date": "2026-11-29"
   },
   "index.html": {
-    "sha": "b0cc76152c15f0fd7129323c2b894c68e7aef3653aba3e89f1caaec33024eedc",
-    "date": "2026-12-01"
+    "sha": "3a06f78feb9101875be87473a8a33b5246f1146fb1c5fe24ac1c6e0ef1f0e9c7",
+    "date": "2026-12-05"
   },
   "news/dachen-pickleball-court-development-2026.html": {
     "sha": "b1a5a71dad7076af1330ad267bf1bc9e9aaccb87824be40e2f4cb4a8969f1f7c",
