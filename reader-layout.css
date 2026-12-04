@@ -43,3 +43,17 @@ main .home-latest.latest-reading{display:block;max-width:1200px;margin:0 auto;pa
  .reader-compare th:first-child{width:34%}
  .hero-actions a{padding:11px 14px;font-size:16px}
 }
+
+/* 文章主分類選定後，細分類只保留同一主題的入口。沿用各主題現有網址與封面。 */
+#article-filters:has([data-article-group="新手"][aria-current]) + .ux-topic-links
+  a:not([href="/articles-topic-6.html"], [href="/articles-topic-10.html"]),
+#article-filters:has([data-article-group="技術"][aria-current]) + .ux-topic-links
+  a:not([href="/articles-topic-3.html"], [href="/articles-topic-5.html"], [href="/articles-topic-8.html"], [href="/articles-topic-11.html"]),
+#article-filters:has([data-article-group="規則"][aria-current]) + .ux-topic-links
+  a:not([href="/articles-topic-7.html"]),
+#article-filters:has([data-article-group="球具"][aria-current]) + .ux-topic-links
+  a:not([href="/articles-topic-9.html"]),
+#article-filters:has([data-article-group="花蓮在地"][aria-current]) + .ux-topic-links
+  a:not([href="/articles-topic-1.html"], [href="/articles-topic-2.html"], [href="/articles-topic-4.html"]) {
+  display: none;
+}
