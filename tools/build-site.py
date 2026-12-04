@@ -224,6 +224,11 @@ for file in sorted(ROOT.rglob('*.html')):
     footer=doc.select_one('.site-footer')
     if footer:
         for old in footer.select('.hlpb-site-status,.hlpb-visit-footer'):old.decompose()
+        # 只顯示有日期的已核實搜尋快照，避免和全站瀏覽次數混淆。
+        if path in {'index.html', 'updates.html'} and not footer.select_one('[data-search-clicks]'):
+            footer.select_one('.footer-bottom').append(fragment(
+                '<small data-search-clicks="2026-11-05">Google 搜尋點擊：600 次（截至 2026/11/05 的 28 天）</small>'
+            ))
         if not footer.select_one('[data-site-version]'):
             stamp=doc.new_tag('p');stamp['data-site-version']='20261128';stamp.string='HLPB 由原點匹克球整理維護 · 場地與活動依管理單位公告為準。';footer.append(stamp)
     if path=='index.html':
@@ -293,9 +298,6 @@ for file in sorted(ROOT.rglob('*.html')):
         replace_inner(doc,'#event-list','<div class="ux-future-events">'+(''.join(event_card(x) for x in future) or '<p class="empty">目前沒有已確認的近期活動。</p>')+'</div><details class="past-events"><summary>已結束活動 · '+str(len(past))+' 場</summary><div>'+''.join(event_card(x) for x in past)+'</div></details>')
         listing=doc.select_one('#event-list')
         if listing:listing['data-list-events']='true'
-    if path=='updates.html' and not doc.select_one('[data-update-20261128]'):
-        area=doc.select_one('main .content') or main
-        area.insert(0,fragment('<section data-update-20261128="true" class="ux-update-entry"><time datetime="2026-11-28">2026/11/28</time><h2>手機導覽與資訊查找改版</h2><p>加入手機底部功能列，整理首頁入口、文章列表與分類、場地篩選及使用詳情。活動依日期歸檔，搜尋與收藏集中在共用導覽。統一正式資料來源、分享標記與 sitemap，頁尾改為顯示各頁實際更新日期。</p></section>'))
     if path=='beginners.html':
         redundant=doc.select_one('.hlpb-reading-path')
         if redundant:redundant.decompose()
