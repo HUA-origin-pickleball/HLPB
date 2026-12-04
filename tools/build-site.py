@@ -224,10 +224,10 @@ for file in sorted(ROOT.rglob('*.html')):
     footer=doc.select_one('.site-footer')
     if footer:
         for old in footer.select('.hlpb-site-status,.hlpb-visit-footer'):old.decompose()
-        # 只顯示有日期的已核實搜尋快照，避免和全站瀏覽次數混淆。
-        if path in {'index.html', 'updates.html'} and not footer.select_one('[data-search-clicks]'):
+        # 保留舊計數器的已核實快照，並明示統計日期。
+        if path in {'index.html', 'updates.html'} and not footer.select_one('[data-site-views]'):
             footer.select_one('.footer-bottom').append(fragment(
-                '<small data-search-clicks="2026-11-05">Google 搜尋點擊：600 次（截至 2026/11/05 的 28 天）</small>'
+                '<small data-site-views="2026-10-23">累計瀏覽 1,231 次（2026/10/23 歷史紀錄）</small>'
             ))
         if not footer.select_one('[data-site-version]'):
             stamp=doc.new_tag('p');stamp['data-site-version']='20261128';stamp.string='HLPB 由原點匹克球整理維護 · 場地與活動依管理單位公告為準。';footer.append(stamp)
