@@ -1,0 +1,23 @@
+{
+  "first-family-pickleball": {
+    "faq": [
+      ["孩子打不到球，怎麼調整？", "先站近一點，把球拋慢一點，讓孩子等球彈一下再用拍面輕輕送回。"],
+      ["第一次就要打比賽嗎？", "可以先兩人合作，試著連續過網三球。孩子想繼續，再把目標增加到五球。"]
+    ],
+    "related": ["first-pickleball-checklist", "first-pickleball-class-preparation", "origin-first-shot-guangfu"]
+  },
+  "hualien-school-pickleball-promotion": {
+    "faq": [
+      ["洽詢教師研習時，要先提供什麼？", "先提供參加人數、研習時段與可用場地，原點匹克球可依教職員經驗和校方需求安排內容。"],
+      ["學校可以先請原點提供器材估價單嗎？", "可以。提供學生年級、人數、場地、現有器材與預算範圍後，可依需求列出品項、規格、數量及金額。"]
+    ],
+    "related": ["hualien-school-pickleball-access", "origin-first-shot-guangfu", "origin-pickleball-hualien-promotion"]
+  },
+  "first-pickleball-checklist": {
+    "faq": [
+      ["第一次打匹克球需要先買球拍嗎？", "可以先向帶領者確認球拍是否可借、球跟球網由誰準備，並依場次公告攜帶個人物品。"],
+      ["看到學校球場有球網，可以直接進去打嗎？", "先向學校或球局主辦者確認進場方式、開放時段和是否需要報名。"]
+    ],
+    "related": ["first-pickleball-class-preparation", "find-hualien-pickleball-friends", "first-family-pickleball"]
+  }
+}

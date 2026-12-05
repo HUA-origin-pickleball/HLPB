@@ -48,6 +48,10 @@ GROUPS = {'新手':['新手教學','認識匹克球'], '技術':['技術練習',
 COURT_SLUGS = ['taichang','linjie-park','zhongshan-park','dachen','pickjin','mingchi','zhongyuan','zhonghua','ndhu-primary','hualien-agricultural']
 for x, slug in zip(DATA['courts'], COURT_SLUGS): x['detailUrl'] = f'courts/{slug}.html'
 ARTICLES = sorted(DATA['articles'], key=lambda x:x.get('date',''), reverse=True)
+# 逐篇收錄已核對的問答與推薦閱讀，避免自動補寫正文沒有的資訊。
+EDITORIAL = json.loads((ROOT / 'article-editorial.json').read_text())
+ARTICLES_BY_SLUG = {article['slug']: article for article in ARTICLES}
+
 def soup(text): return BeautifulSoup(text, 'html.parser')
 def fragment(text): return soup(text)
 def url(path): return BASE + '/' + path.lstrip('/')
@@ -330,9 +334,40 @@ for file in sorted(ROOT.rglob('*.html')):
             jsonld(doc,{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'首頁','item':BASE+'/'},{'@type':'ListItem','position':2,'name':labels[kind],'item':url(kind+'.html')},{'@type':'ListItem','position':3,'name':title,'item':url(path)}]},'breadcrumb')
         article=next((x for x in ARTICLES if path==f'articles/{x["slug"]}.html'),None)
         if article:
-            for old in doc.select('.ux-related'):old.decompose()
-            related=[x for x in ARTICLES if x['slug']!=article['slug'] and x.get('category')==article.get('category')][:3]
-            if related:detail.append(fragment('<section class="ux-related"><h2>接著讀</h2><ul>'+''.join(f'<li><a href="/articles/{x["slug"]}.html">{esc(x["title"])}</a></li>' for x in related)+'</ul></section>'))
+            # 使用已核准的 SEO 摘要或文章摘要，同步搜尋結果與分享預覽。
+            description = article.get('seoDescription') or article['summary']
+            for key in ('description', 'og:description', 'twitter:description'):
+                meta(doc, key, description)
+            for old in detail.select('.ux-related, [data-editorial-faq]'):
+                old.decompose()
+            editorial = EDITORIAL.get(article['slug'], {})
+            if editorial.get('faq'):
+                answers = ''.join(
+                    f'<h3>{esc(question)}</h3><p>{esc(answer)}</p>'
+                    for question, answer in editorial['faq']
+                )
+                detail.append(fragment(f'<section class="prose" data-editorial-faq="true"><h2>常見問答</h2>{answers}</section>'))
+            # 推薦順序為人工指定、已有的正文引用、其他文章指定的相關閱讀，再用同類文章補足。
+            current_slug = article['slug']
+            preferred = list(editorial.get('related', []))
+            for link in detail.select('.prose a[href]'):
+                match = re.fullmatch(r'(?:/|\.\./|https://hlpb\.com\.tw/)articles/([a-z0-9-]+)\.html(?:[?#].*)?', link['href'])
+                if match and match[1] in ARTICLES_BY_SLUG:
+                    preferred.append(match[1])
+            preferred.extend(slug for slug, entry in EDITORIAL.items() if current_slug in entry.get('related', []))
+            fallback = [x['slug'] for x in ARTICLES if x.get('category') == article.get('category')]
+            related = {slug: ARTICLES_BY_SLUG[slug] for slug in [*preferred, *fallback] if slug != current_slug}
+            # 細分類只有一篇時，從同一主分類挑選可延伸閱讀的文章。
+            if not related:
+                category = article.get('category')
+                siblings = next((topics for topics in GROUPS.values() if category in topics), [])
+                related = {x['slug']: x for x in ARTICLES if x['slug'] != current_slug and x.get('category') in siblings}
+            items = ''.join(
+                f'<li><a href="/articles/{x["slug"]}.html">{esc(x["title"])}</a></li>'
+                for x in list(related.values())[:3]
+            )
+            if items:
+                detail.append(fragment(f'<section class="ux-related"><h2>推薦閱讀</h2><ul>{items}</ul></section>'))
             # 文章來源與查證日期維持原編輯紀錄，不把版型調整當成重新查證。
             if not detail.select_one('[data-editor-credit]'):
                 credit=doc.new_tag('p');credit['data-editor-credit']='true';credit['class']='ux-credit';credit.append(fragment('<a href="/about.html">HLPB 編輯整理 · 原點匹克球</a>'));detail.append(credit)
