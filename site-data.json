@@ -494,6 +494,22 @@
   ],
   "events": [
     {
+      "id": "hualien-pickleball-coach-course-2027",
+      "name": "花蓮縣116年度匹克球丙級教練講習會",
+      "date": "2027-01-08",
+      "endDate": "2027-01-10",
+      "endTime": "17:00",
+      "time": "每日 08:30 至 17:00",
+      "location": "國立東華大學",
+      "status": "開放報名",
+      "summary": "2027 年 1 月 8 日至 10 日在國立東華大學舉行，限額 72 名，每人 3,500 元。2026 年 12 月 5 日至 15 日花蓮縣民優先錄取，12 月 20 日截止，額滿即止。",
+      "url": "https://www.beclass.com/m/showregist.php?regist_id=MzE1MjhmZjZhZmU2Njk5NzQ0OTk6U2hvd0Zvcm0=",
+      "detailUrl": "events/hualien-pickleball-coach-course-2027.html",
+      "imageUrl": "assets/events/hualien-coach-course-2027.jpg",
+      "lastVerifiedDate": "2026-12-05",
+      "source": "承辦單位招生公告與 BeClass 報名表"
+    },
+    {
       "id": "event-zhongyuan-experience-20261203",
       "name": "中原國小匹克球推廣體驗班｜12/3 場次",
       "date": "2026-12-03",
