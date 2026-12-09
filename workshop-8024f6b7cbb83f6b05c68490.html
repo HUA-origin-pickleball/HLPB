@@ -34,15 +34,27 @@ footer{padding:1.5rem 0 3rem}
 .projecting .controls{position:fixed;bottom:0;left:0;right:0;margin:0;background:#f4f7f3;padding:.6rem 1rem;z-index:1;border-top:1px solid #d3ded8}
 @media(max-width:650px){.flow{grid-template-columns:1fr}}
 @media print{body{background:#fff}#handout{width:100%}nav,.controls{display:none!important}section[hidden]{display:block!important}section{break-inside:avoid;border:0;border-top:1px solid #aaa}.projecting section{min-height:0;font-size:1rem}}
+/* 編號目錄與流程時間軸使用獨立樣式，手機可直接垂直閱讀。 */
+.reading-order{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:0}
+.reading-order a{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none}
+.sequence{font-weight:700;color:#155c54;font-variant-numeric:tabular-nums}
+.court-figure{margin:1rem 0}.court-figure svg{display:block;width:100%;max-width:42rem;height:auto}
+.rule-video{display:block;width:100%;max-width:44rem;aspect-ratio:16/9;border:0;border-radius:.6rem;background:#162c32}
+.flow{display:block;border-left:2px solid #92b2a4;margin-left:.55rem}
+.flow li{position:relative;border:0;margin:0 0 .8rem 1rem}
+.flow li::before{content:"";position:absolute;left:-1.43rem;top:1rem;border-radius:50%;width:.72rem;height:.72rem;background:#477f70}
+.back-top{position:fixed;right:1rem;bottom:1rem;background:#183f36;color:white;padding:.6rem .85rem;border-radius:.5rem;z-index:2;text-decoration:none}
+.projecting .back-top{bottom:4.5rem}
+@media print{.back-top,.rule-video{display:none}}
 </style>
 </head>
 <body>
 <div id="handout" role="main">
-<header>
+<header id="top">
 <strong>原點匹克球｜教師研習講義</strong>
 <h1>教師研習可以如何安排？</h1>
 <p>讓教職員先體驗匹克球，再練習用一句指令帶動作、用一個調整降低難度。以下以一面場地、約 10 人為例，可依人數、器材及運動經驗調整。</p>
-<nav aria-label="講義目錄"><a href="#purpose">目的與目標</a><a href="#flow">課程流程</a><a href="#practice">教學重點</a><a href="#adapt">器材替代</a><a href="#games">變化遊戲</a><a href="#reflection">觀察與延伸</a></nav>
+<nav aria-label="講義閱讀順序"><ol class="reading-order"><li><a href="#purpose"><span class="sequence">01</span>目的與目標</a></li><li><a href="#rules"><span class="sequence">02</span>規則影片與場地圖</a></li><li><a href="#flow"><span class="sequence">03</span>課程流程</a></li><li><a href="#practice"><span class="sequence">04</span>教學重點</a></li><li><a href="#adapt"><span class="sequence">05</span>器材替代</a></li><li><a href="#games"><span class="sequence">06</span>變化遊戲</a></li><li><a href="#reflection"><span class="sequence">07</span>觀察與延伸</a></li></ol></nav>
 <div class="controls" aria-label="投影控制"><button type="button" id="mode">開啟投影模式</button><button type="button" id="previous" hidden>上一節</button><button type="button" id="next" hidden>下一節</button><span id="status" role="status"></span></div>
 </header>
 
@@ -55,6 +67,34 @@ footer{padding:1.5rem 0 3rem}
 <li><strong>帶領：</strong>能安排輪替，並在同伴連續打不到球時調整距離、餵球速度或器材。</li>
 </ul>
 <p class="callout">入門觀察指標：5 次可接近的餵球能擊中 3 次，或比第一輪更容易控制落點。指標供現場調整難度使用。</p>
+</section>
+
+<section id="rules">
+<h2>台灣規則介紹與場地圖</h2>
+<p>先看場地圖找出底線、左右發球區和非截擊區，再用影片對照發球、落地回擊和計分。</p>
+<figure class="court-figure">
+<!-- 場地按 44 × 20 英尺比例繪製，網兩側各 7 英尺為非截擊區。 -->
+<svg viewBox="0 0 560 324" role="img" aria-labelledby="court-title court-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="court-title">匹克球標準場地俯視圖</title><desc id="court-desc">長44英尺、寬20英尺。球網置中，兩側各有7英尺非截擊區。兩端為底線，發球區由中線分隔。</desc>
+<rect x="60" y="66" width="440" height="200" rx="2" fill="#e1efe5"/>
+<rect x="210" y="66" width="140" height="200" fill="#f4e1aa"/>
+<path d="M60 66H500V266H60Z M210 66V266 M350 66V266 M60 166H210 M350 166H500" fill="none" stroke="#23463d" stroke-width="3"/>
+<path d="M280 55V277" stroke="#23463d" stroke-width="4" stroke-dasharray="6 4"/>
+<path d="M60 42H500 M60 36V48 M500 36V48 M42 66V266 M36 66H48 M36 266H48" stroke="#315c50" stroke-width="2"/>
+<g fill="#173e34" font-family="sans-serif" text-anchor="middle">
+<text x="280" y="29" font-size="19">44 呎／約 13.41 公尺</text>
+<text x="22" y="166" font-size="15" transform="rotate(-90 22 166)">20 呎／約 6.10 公尺</text>
+<text x="135" y="124" font-size="18">發球區</text><text x="135" y="217" font-size="18">發球區</text>
+<text x="425" y="124" font-size="18">發球區</text><text x="425" y="217" font-size="18">發球區</text>
+<text x="245" y="151" font-size="14" textLength="62" lengthAdjust="spacingAndGlyphs">非截擊區</text><text x="315" y="151" font-size="14" textLength="62" lengthAdjust="spacingAndGlyphs">非截擊區</text>
+<text x="245" y="184" font-size="15">7 呎</text><text x="315" y="184" font-size="15">7 呎</text>
+<text x="60" y="294" font-size="16">底線</text><text x="280" y="302" font-size="16">球網</text><text x="500" y="294" font-size="16">底線</text>
+</g></svg>
+<figcaption>單打與雙打共用場地尺寸。每側非截擊區從球網延伸 7 呎，約 2.13 公尺。</figcaption>
+</figure>
+<h3>匹克球規則教學｜中華民國匹克球協會</h3>
+<iframe class="rule-video" src="https://www.youtube-nocookie.com/embed/7fGphNsYACY" title="中華民國匹克球協會｜匹克球規則教學" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p><a href="https://www.youtube.com/watch?v=7fGphNsYACY">前往 YouTube 觀看</a> · <a href="https://pickleball.org.tw/rule/">查閱協會規則資料</a></p>
 </section>
 
 <section id="flow">
@@ -117,6 +157,7 @@ footer{padding:1.5rem 0 3rem}
 <p class="callout"><strong>講師使用方式：</strong>投影先帶「目的與目標」、「課程流程」和規則示範，轉到球場後用「教學重點」逐項帶練。學員則可用手機自行打開講義與複習。</p>
 <p>延伸閱讀與規則依據｜<a href="https://hlpb.com.tw/beginners.html#basic-rules">HLPB 規則速查</a> · <a href="https://hlpb.com.tw/articles/doubles-score-guide.html">HLPB 雙打計分</a> · <a href="https://usapickleball.org/docs/rules/USAP-Official-Rulebook.pdf">USA Pickleball 官方規則</a></p>
 </section>
+<a class="back-top" href="#top">回到頂端</a>
 <footer>原點匹克球｜研習用通用講義</footer>
 </div>
 <script>
