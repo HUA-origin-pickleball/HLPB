@@ -45,7 +45,7 @@ for section, entries in DATA.items():
 TOPICS = ['在地推廣','場地知識','戰術觀念','找球友','技術練習','新手教學','新手規則','比賽心態','球具入門','認識匹克球','雙打配合']
 GROUPS = {'新手':['新手教學','認識匹克球'], '技術':['技術練習','戰術觀念','雙打配合','比賽心態'], '規則':['新手規則'], '球具':['球具入門'], '花蓮在地':['在地推廣','場地知識','找球友']}
 # 既有識別碼沒有覆蓋全部球場，以固定 slug 保持網址穩定。
-COURT_SLUGS = ['taichang','linjie-park','zhongshan-park','dachen','pickjin','mingchi','zhongyuan','zhonghua','ndhu-primary','hualien-agricultural']
+COURT_SLUGS = ['taichang','linjie-park','zhongshan-park','dachen','pickjin','mingchi','zhongyuan','zhonghua','ndhu-primary','hualien-agricultural','zhuoxi-community']
 for x, slug in zip(DATA['courts'], COURT_SLUGS): x['detailUrl'] = f'courts/{slug}.html'
 ARTICLES = sorted(DATA['articles'], key=lambda x:x.get('date',''), reverse=True)
 # 逐篇收錄已核對的問答與推薦閱讀，避免自動補寫正文沒有的資訊。
@@ -182,10 +182,12 @@ for x in DATA['courts']:
     note=re.sub(r'【[^】]+】','',x.get('note','')).replace('｜',' ')
     source=f'<a href="{esc(x["sourceUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">{esc(x.get("sourceLabel","資料來源"))} ↗</a>' if x.get('sourceUrl') else 'HLPB 既有場地資料，設備與開放狀況請向管理單位確認。'
     booking=f'<a class="button primary" href="{esc(x["bookingUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">前往場館預約 ↗</a>' if x.get('bookingUrl') else ''
+    if x.get('communityUrl'):
+        booking += f'<a class="button outline" href="{esc(x["communityUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">詢問卓溪球友群組 ↗</a>'
     main.append(fragment(f'<section class="page-hero"><div class="page-title"><a class="detail-back" href="/courts.html">← 全部花蓮球場</a><span class="tag">{esc(x["area"])}</span><h1>{esc(x["name"])}</h1><p>{esc(x.get("address",x["area"]))} · {esc(x.get("indoor",""))}</p></div></section><article class="content ux-venue-detail"><h2>到場前先確認</h2><p class="ux-answer">{esc(court_access(x))}。{esc(x.get("net") or "球網設備待確認")}。</p>{image(x.get("imageUrl"),x["name"]+"場地示意或照片","ux-venue-photo")}{facts(x,True)}<h2>使用提醒</h2><p>{esc(note) if note else "請尊重場地優先使用方式，出發前確認開放時間、費用與器材。"}</p><div class="ux-actions"><a class="button primary" href="{esc(x["mapUrl"],quote=True)}" target="_blank" rel="noopener noreferrer">開啟地圖 ↗</a>{booking}</div><h2>資料來源與日期</h2><p>{source}</p><p>原資料更新：{esc(x.get("updatedDate","待確認"))}。頁面整理：{TODAY}。未確認的欄位保留「待確認」，出發前請以管理單位公告為準。</p><p><a href="/articles/hualien-pickleball-courts-guide.html">花蓮球場使用指南</a> · <a href="/groups.html">找球友與球局入口</a></p></article>'))
     set_metadata(doc,x['detailUrl'],x['name']+'｜使用方式、設備與地圖｜HLPB',x['name']+'位於'+x['area']+'，整理球網、照明、使用限制與地圖。'+court_access(x), 'assets/share/courts-20261013.jpg')
     for node in doc.select('script[type="application/ld+json"]'):node.decompose()
-    entity={'@type':'Place','@id':url(x['detailUrl'])+'#place','name':x['name'],'url':url(x['detailUrl']),'hasMap':x['mapUrl'],'address':{'@type':'PostalAddress','addressCountry':'TW','addressRegion':'花蓮縣','addressLocality':'吉安鄉' if '吉安' in x['area'] else '花蓮市'}}
+    entity={'@type':'Place','@id':url(x['detailUrl'])+'#place','name':x['name'],'url':url(x['detailUrl']),'hasMap':x['mapUrl'],'address':{'@type':'PostalAddress','addressCountry':'TW','addressRegion':'花蓮縣','addressLocality': x['area'][:3] if x['area'].startswith(('吉安鄉','卓溪鄉')) else '花蓮市'}}
     if x.get('address'):entity['address']['streetAddress']=x['address']
     jsonld(doc,{'@context':'https://schema.org','@graph':[entity]},'venue')
     target.write_text(str(doc))
@@ -242,7 +244,13 @@ for file in sorted(ROOT.rglob('*.html')):
             stories.clear()
             stories.append(fragment(''.join(article_card(x) for x in ARTICLES[:3])))
         for old in doc.select('.ux-upcoming-home'):old.decompose()
-        upcoming=sorted([x for x in DATA['events'] if not event_ended(x)],key=lambda x:x['date'])[:2]
+        # 首頁保留兩場近期活動，並顯示仍在招生期限內的教練講習。
+        future = sorted([x for x in DATA['events'] if not event_ended(x)], key=lambda x: x['date'])
+        upcoming = future[:2]
+        if TODAY <= '2026-12-20':
+            workshop = next((x for x in future if x.get('id') == 'hualien-pickleball-coach-course-2027'), None)
+            if workshop and workshop not in upcoming:
+                upcoming.append(workshop)
         tasks=doc.select_one('.ux-task-section')
         if tasks and upcoming:tasks.insert_after(fragment('<section class="section ux-upcoming-home"><div class="section-heading"><h2>接下來的活動</h2><a class="text-link" href="/events.html">全部活動 ↗</a></div><div class="event-list">'+''.join(event_card(x) for x in upcoming)+'</div></section>'))
     if re.fullmatch(r'articles(?:-page-\d+|-topic-\d+(?:-page-\d+)?)?\.html',path):
@@ -287,8 +295,8 @@ for file in sorted(ROOT.rglob('*.html')):
             answer.insert_after(fragment(media))
     if path=='courts.html':
         replace_inner(doc,'#court-list',''.join(court_card(x, eager=i < 2) for i, x in enumerate(DATA['courts'])))
-        old=doc.select_one('.court-filters')
-        controls='<div class="ux-court-controls"><label>地區<select id="court-area"><option value="">全部地區</option><option>花蓮市</option><option>吉安鄉</option></select></label><label>環境<select id="court-kind"><option value="">全部環境</option><option value="indoor">室內</option><option value="outdoor">戶外及半戶外</option><option value="school">校園場地</option></select></label><label>進場方式<select id="court-access"><option value="">全部方式</option><option value="school">須洽學校</option><option value="booking">預約制</option></select></label><label class="ux-check"><input id="court-light" type="checkbox">有照明</label><label class="ux-check"><input id="court-net" type="checkbox">固定球網</label><button type="button" class="button outline" id="court-clear">清除條件</button></div>'
+        old=doc.select_one('.ux-court-controls, .court-filters')
+        controls='<div class="ux-court-controls"><label>地區<select id="court-area"><option value="">全部地區</option><option>花蓮市</option><option>吉安鄉</option><option>卓溪鄉</option></select></label><label>環境<select id="court-kind"><option value="">全部環境</option><option value="indoor">室內</option><option value="outdoor">戶外及半戶外</option><option value="school">校園場地</option></select></label><label>進場方式<select id="court-access"><option value="">全部方式</option><option value="school">須洽學校</option><option value="booking">預約制</option></select></label><label class="ux-check"><input id="court-light" type="checkbox">有照明</label><label class="ux-check"><input id="court-net" type="checkbox">固定球網</label><button type="button" class="button outline" id="court-clear">清除條件</button></div>'
         if old:old.replace_with(fragment(controls))
         for count in doc.select('#court-count'):count['role']='status';count['aria-live']='polite';count.string=f'顯示 {len(DATA["courts"])} 處場地'
     if path in {'index.html', 'events.html'}:

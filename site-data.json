@@ -490,6 +490,24 @@
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=花蓮高農風雨球場",
       "imageUrl": "",
       "updatedDate": "2026-10-03"
+    },
+    {
+      "id": "court-zhuoxi-community",
+      "area": "卓溪鄉",
+      "name": "卓溪聚會所匹克球場",
+      "indoor": "半戶外・戶外共用",
+      "courts": "6",
+      "net": "無固定網，建議自備",
+      "lighting": "風雨球場部分時段有照明",
+      "access": "共用場地，出發前先向球友群組確認",
+      "fee": "場地名錄列為免費",
+      "hours": "風雨球場：週一及週五 17:30 至 22:00，週六全天。戶外球場：每日開放，無夜間照明。",
+      "note": "風雨球場與戶外球場各 3 面。若有其他活動，以現場安排為準。球友有時會提供球網，建議出發前先問當天能否使用及是否須自備球網。",
+      "sourceUrl": "https://pickletown.app/court/c7042a3f-d0ff-4d6c-853e-6da9e3f4e30e",
+      "sourceLabel": "PickleTown 卓溪聚會所場地資料",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=花蓮縣卓溪鄉卓溪聚會所",
+      "communityUrl": "https://line.me/ti/g/jZuYBfnunA",
+      "updatedDate": "2026-12-09"
     }
   ],
   "events": [
