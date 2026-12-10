@@ -4,60 +4,60 @@
     "date": "2026-11-29"
   },
   "articles-page-10.html": {
-    "sha": "498625bcf56041f27259ae2df8138338d3706d416adb81f318ccd445fcd05722",
+    "sha": "c1fc8da0c71e3716ec3eae10336ef641ccd4f3e12b5448cdf0eadf3a9de116bc",
     "date": "2026-12-11"
   },
   "articles-page-11.html": {
-    "sha": "8c04fcbdd914276ace836064011d832d6f11ceeb566e3c5eaad0f79585ae5c1e",
+    "sha": "b9d8fd8bbe6fb782db9ac2b516fafe3618fb946c388453e2b0c8e2acc10fee10",
     "date": "2026-12-11"
   },
   "articles-page-12.html": {
-    "sha": "f19d5526b98d0340d60f3772242fdf808ca5604cda168054da2342ce541261c0",
+    "sha": "58d06e30589b8906b03793316ccfb94044385f736040809da10c4d31b007aa23",
     "date": "2026-12-11"
   },
   "articles-page-2.html": {
-    "sha": "af33a64d5122168fd4a396496f061f6861742d508d2174358dd2cdd91e531f28",
+    "sha": "f2237b0c6c9a24e36cfbdb8794c012c4571a04df68c42d5644155e116d3c5abc",
     "date": "2026-12-11"
   },
   "articles-page-3.html": {
-    "sha": "e5a2331f2acfa3ad0b5851c4822345582a08668d861aaf32a1fa7b201f629da8",
+    "sha": "3d84d9f535588de9216d1f5e5cbcbf02fcb6c43c1973f37ee9a4361993a0ec0c",
     "date": "2026-12-11"
   },
   "articles-page-4.html": {
-    "sha": "3d155a2f8fe13b3e187caad7e31d1bf6140c3625305ef49349739ded1ef65c54",
+    "sha": "7631dbdf74d529386e6c9d3cce06480ef2fe3439689c41a7875ee473192f9a08",
     "date": "2026-12-11"
   },
   "articles-page-5.html": {
-    "sha": "ef74e3a5c9a608e59eb964fd0dc361d22fb566ab855b2eb25cf298ee00b2772a",
+    "sha": "71361a7ed5ebbffff68d8b3340f4ac88315f143b4db611a50265aed13756d8dc",
     "date": "2026-12-11"
   },
   "articles-page-6.html": {
-    "sha": "4e63129a69891639c956062d56b842d1d9044e4f515a198fac70d70590a00b34",
+    "sha": "05f37f9c8064659c38ea29051fe3f2e30aec60671746cfc362ab69f7d4014cdb",
     "date": "2026-12-11"
   },
   "articles-page-7.html": {
-    "sha": "693d12c7f0c9114152c61050361a7e05b46877a097056dfdc59cf784981a2b21",
+    "sha": "ada68347701c800a38397822a2085b799b970df2bbf6cff754e15e70509f1af3",
     "date": "2026-12-11"
   },
   "articles-page-8.html": {
-    "sha": "80a87f5b498100877a27384f7bccd992df507a4e400d5782dd7a9493dd74e82e",
+    "sha": "44198b2663f65455e8d6f9526df787369e4195e3d5f9a606db21dfa29362a304",
     "date": "2026-12-11"
   },
   "articles-page-9.html": {
-    "sha": "0f6b6dd2d7dfcb2ab5ceb97a84976aad8d32d726e335a7a41816ed76bff2ba81",
+    "sha": "01abbd858f77642d8058f6b488b2f5a9ceeef05f6785074486deeb8c84011728",
     "date": "2026-12-11"
   },
   "articles-topic-1.html": {
-    "sha": "4afca7b41da67c5b6399aa4b389f25a29e3e9d7db2ae9c0d747b973f8fb6dd45",
-    "date": "2026-12-05"
+    "sha": "3838b86b7185ffeffa9e1621b222f7fd9790932ce1825ec56e54b80dfedba312",
+    "date": "2026-12-11"
   },
   "articles-topic-10-page-2.html": {
-    "sha": "c5589328d831b8b06994ef3411582706d3ec7fde80e09545498e62b311ffa59a",
-    "date": "2026-12-05"
+    "sha": "4fc1e57108f302ac62d04e4f101f93453b5e2de3c1e4f3a80d6d4e94032c673a",
+    "date": "2026-12-11"
   },
   "articles-topic-10.html": {
-    "sha": "349f7dc58b832098692fd91d09f4988fdd3660a6e688d52ad4ca99e4bb429245",
-    "date": "2026-12-05"
+    "sha": "fa40ee72df112bd85617bda171ba581625aaee89d4143e6cd3d54caa0824297a",
+    "date": "2026-12-11"
   },
   "articles-topic-11.html": {
     "sha": "f3bb47fe1b29a1d4f13131a9f6f59f51441e67f984dba5aff30fbfa068de46d7",
@@ -116,7 +116,11 @@
     "date": "2026-12-11"
   },
   "articles.html": {
-    "sha": "ecb2a4329a0344648dfcc2a83ca7db3edbe2e60c5773310369d4a0c2757adb05",
+    "sha": "daf9af681ace46ab794d81821484f50fb272f8600e716aff3fbb8463e1121f4b",
+    "date": "2026-12-11"
+  },
+  "articles/community-older-adult-pickleball.html": {
+    "sha": "73427768dec48d572b52b828491c67f404457fcef98edf4fa856e53e72e0ff29",
     "date": "2026-12-11"
   },
   "articles/dachen-pickleball-court-etiquette.html": {
@@ -150,6 +154,10 @@
   "articles/first-pickleball-class-preparation.html": {
     "sha": "7d4ca6d8aeeb4b3ab447d16010d181c109ad20cdbfa72d75a5468fb2492d8348",
     "date": "2026-11-29"
+  },
+  "articles/hualien-community-college-pickleball.html": {
+    "sha": "3bfa41b567a4f5bb538a4b539be20f9366343724aa24b1ea37681553d5823535",
+    "date": "2026-12-11"
   },
   "articles/hualien-covered-outdoor-courts.html": {
     "sha": "7259cc2e67fdaf558d701df2c2daeb7e8e7ee92b1d34f16f1bea3ac587844328",
@@ -354,6 +362,10 @@
   "articles/pickleball-kotc-format.html": {
     "sha": "29c485bed9a80af657ef798cb121a8964df11f62039eca4452a4ac28a11780d0",
     "date": "2026-11-29"
+  },
+  "articles/pickleball-level-c-coach-course-guide.html": {
+    "sha": "342f792bed0c30e605912c3356ba666b8913db221a109a7665f5d99be429beac",
+    "date": "2026-12-11"
   },
   "articles/pickleball-line-calls.html": {
     "sha": "946269b2820f2c71ab95d894c6a61133a82aec8429701bde247ea4cb24dcd4e5",
@@ -688,7 +700,7 @@
     "date": "2026-11-29"
   },
   "index.html": {
-    "sha": "2e5fde602821da31bde63e65a69da5bad37c04992f536c3396b38b51e0e1f5ed",
+    "sha": "8d3caf8eb1e6aed1068bbed4eb6d3ee2700c3b4ce3ca20f697362788e56a5627",
     "date": "2026-12-11"
   },
   "news-page-2.html": {
@@ -772,7 +784,7 @@
     "date": "2026-11-29"
   },
   "updates.html": {
-    "sha": "09ebd7304db85dfc6555d4c750c2ce29ff765a12047e8513b4b5b30fce575045",
+    "sha": "bedfce03c27a34b3f7fd835cd5d8890eae9d029c15a9fb6c7ff637cdfdc4dd3c",
     "date": "2026-12-11"
   }
 }

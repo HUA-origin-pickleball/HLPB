@@ -58,5 +58,41 @@
       "pickleball-same-weight-paddle-balance",
       "pickleball-volley-guide"
     ]
+  },
+  "hualien-community-college-pickleball": {
+    "faq": [
+      [
+        "完全沒打過，要先會計分才能上課嗎？",
+        "初階班的課綱本身就包含發球、規則和計分，可以從初階班開始。"
+      ]
+    ],
+    "related": [
+      "first-pickleball-checklist",
+      "hualien-pickleball-course-types"
+    ]
+  },
+  "community-older-adult-pickleball": {
+    "faq": [
+      [
+        "場地小，還能辦體驗嗎？",
+        "可以先規劃分站輪流，讓一組練習、另一組休息，確保每站都有足夠的揮拍空間。第一次能讓大家在舒服的節奏下參與，就有了接續活動的基礎。"
+      ]
+    ],
+    "related": [
+      "pickleball-warm-up-cool-down",
+      "hualien-pickleball-courts-guide"
+    ]
+  },
+  "pickleball-level-c-coach-course-guide": {
+    "faq": [
+      [
+        "上完講習就有證書嗎？",
+        "以花蓮縣 116 年度場次來說，丙級教練證須通過學科與術科考核。中華民國匹克球協會也在官網公開歷屆丙級合格名單，供查詢。"
+      ]
+    ],
+    "related": [
+      "doubles-score-guide",
+      "first-pickleball-checklist"
+    ]
   }
 }
