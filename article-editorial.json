@@ -22,5 +22,41 @@
       ["看到學校球場有球網，可以直接進去打嗎？", "先向學校或球局主辦者確認進場方式、開放時段和是否需要報名。"]
     ],
     "related": ["first-pickleball-class-preparation", "find-hualien-pickleball-friends", "first-family-pickleball"]
+  },
+  "pickleball-first-paddle-when-to-buy": {
+    "faq": [
+      [
+        "預算有限，第一支拍要優先看什麼？",
+        "先看握起來舒不舒服、揮拍能不能自然回到準備位置、用平常的力道能不能穩定過網。幾支拍都符合時，再用預算和外型挑自己喜歡的。"
+      ]
+    ],
+    "related": [
+      "pickleball-same-weight-paddle-balance",
+      "pickleball-first-paddle-tryout"
+    ]
+  },
+  "pickleball-same-weight-paddle-balance": {
+    "faq": [
+      [
+        "平衡點越靠近握把就越適合新手嗎？",
+        "要看你最常打的球。網前連續交換時，容易回拍很實用。從底線回球時，也要看自己用舒服的力道能不能把球送到想要的深度。平衡點能幫你解釋手感，最後還是要用這兩種情境來選。"
+      ]
+    ],
+    "related": [
+      "pickleball-when-to-replace-your-paddle",
+      "pickleball-first-paddle-when-to-buy"
+    ]
+  },
+  "pickleball-when-to-replace-your-paddle": {
+    "faq": [
+      [
+        "打了十次就要換拍嗎？",
+        "十次只是回顧打球習慣的時機。現有球拍能打得舒服、沒有反覆出現的困擾，就繼續用。有明確想改善的問題，再拿另一支拍做對照。"
+      ]
+    ],
+    "related": [
+      "pickleball-same-weight-paddle-balance",
+      "pickleball-volley-guide"
+    ]
   }
 }
