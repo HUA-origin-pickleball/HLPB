@@ -94,5 +94,35 @@
       "doubles-score-guide",
       "first-pickleball-checklist"
     ]
+  },
+  "pickleball-paddle-weight-placement": {
+    "faq": [
+      [
+        "配重後能直接帶去比賽嗎？",
+        "先看賽事採用的器材規定。以 USA Pickleball 2026 規則為例，配重貼屬可允許的改裝項目，但貼到拍面時有範圍限制。報名前可一併核對球拍型號和主辦單位的要求。"
+      ]
+    ],
+    "related": [
+      "pickleball-paddle-weight-guide",
+      "pickleball-paddle-approval-check",
+      "pickleball-paddle-added-weight-guide"
+    ]
+  },
+  "hualien-badminton-pickleball-court-lines": {
+    "faq": [
+      [
+        "場地不能貼線，還能練嗎？",
+        "可以先練對打或落點，不急著用標準場地計分。若需要清楚判斷發球落點或非截擊區踩線，就先借有匹克球線的場，或用場地方同意的暫時標線方式。"
+      ],
+      [
+        "剛好壓到新標的非截擊區線，怎麼算？",
+        "這條線屬於非截擊區。發球落在這條線上算發球失誤。截擊時腳踩著這條線，也算非截擊區犯規。"
+      ]
+    ],
+    "related": [
+      "kitchen-zone-rule",
+      "pickleball-court-dimensions",
+      "hualien-pickleball-courts-guide"
+    ]
   }
 }
