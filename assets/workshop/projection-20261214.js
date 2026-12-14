@@ -35,6 +35,8 @@
   const body=node('div','landscape-content'+(photo?' has-photo':'')),list=node('ul','landscape-points');bullets.forEach(text=>list.append(node('li','',text)));body.append(list);
   if(photo){const figure=node('figure','landscape-photo'),image=node('img');image.src='/assets/workshop/'+photo;image.alt=photo.includes('link-')?'研習教材 QR Code':title+'情境照片';figure.append(image);const credit=creditFor(photo);if(credit)figure.append(credit.cloneNode(true));else if(!photo.includes('link-'))figure.append(node('figcaption','','照片來源與授權詳見本教材「資料與照片出處」；情境照片非本次研習紀錄。'));body.append(figure);}
   stage.append(body);
+  // 開場就提供掃碼入口，老師不用等到最後一頁才拿到手機教材。
+  if(i===0){const qr=node('figure','landscape-opening-qr'),image=node('img');image.src='/assets/workshop/workshop-link-20261214.png';image.alt='掃描開啟手機版研習教材';qr.append(image,node('figcaption','','掃描看手機教材'));stage.append(qr);}
   // 投影按鈕代理原頁互動，沿用相同計分與逐拍狀態，不另建一套規則。
   if(i===8){const output=node('p','landscape-live');output.dataset.mirror='shot-output';stage.append(output);const b=node('button','primary','看下一拍');b.onclick=()=>document.getElementById('shot-next').click();stage.append(b);}
   if(i===10){const numbers=node('div','landscape-score');['serve-score','receive-score','server-number'].forEach(id=>{const n=node('strong');n.dataset.mirror=id;numbers.append(n);});stage.append(numbers);const actions=node('div','landscape-actions');[['發球方得分','score-point'],['發球方失誤','score-fault'],['重新開始','score-reset']].forEach(([label,id])=>{const b=node('button','primary',label);b.onclick=()=>document.getElementById(id).click();actions.append(b);});stage.append(actions);const output=node('p','landscape-live');output.dataset.mirror='score-status';stage.append(output);}

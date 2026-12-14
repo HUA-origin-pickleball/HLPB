@@ -13,6 +13,7 @@
 .landscape-photo img[src*="workshop-link"]{background:white;width:400px;margin:auto;image-rendering:auto}
 .landscape-photo figcaption{font-size:15px;line-height:1.45;max-height:66px;margin-top:12px}
 .landscape-footer{position:absolute;bottom:26px;left:76px;right:76px;border-top:1px solid #cbd6df;padding-top:14px;font-size:18px;color:#4d6172}
+.landscape-opening-qr{position:absolute;right:76px;top:48px;width:190px;margin:0;text-align:center}.landscape-opening-qr img{width:160px;height:160px;margin:auto;background:white}.landscape-opening-qr figcaption{font-size:19px;color:#182e43;margin-top:6px}
 .landscape-live{font-size:27px;line-height:1.45;margin:14px 0;max-width:1400px}
 .landscape-score{display:flex;gap:24px;margin:6px 0}.landscape-score strong{font-size:68px;line-height:1.2;background:#e7f0f5;border-radius:12px;min-width:160px;text-align:center}.landscape-score strong:last-child{background:#fff1ce}
 .landscape-actions{display:flex;gap:16px;margin:10px 0}.landscape-stage button{font-size:25px;min-height:54px;padding:8px 22px}
