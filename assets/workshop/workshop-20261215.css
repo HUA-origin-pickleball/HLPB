@@ -68,3 +68,8 @@ body.projecting .story-list{gap:14px}body.projecting .story-row{grid-template-co
 @media(max-width:1023px){body:not(.projecting) .story-list{gap:16px}body:not(.projecting) .story-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding-top:12px;align-items:start}body:not(.projecting) .story-row img{height:auto;max-height:210px}body:not(.projecting) .story-copy{font-size:14px}body:not(.projecting) .story-copy h2{font-size:16px;line-height:1.5}body:not(.projecting) .story-date{font-size:12px}body:not(.projecting) .story-copy p{margin:6px 0 10px}.story-copy .ig-button{margin-top:2px}}
 /* 歷程照片保留完整構圖，避免裁切人物；手機同樣顯示完整照片。 */
 @media(min-width:1024px){.story-row img{object-fit:contain;background:transparent}body.projecting .story-topic:has(.story-row:nth-child(3)) .story-row img{height:175px}}
+
+/* 所有教材圖片保留完整比例與構圖，不裁切、不拉伸。 */
+.topic img{object-fit:contain!important;object-position:center!important}
+/* 投影畫布只呈現教材；IG 與延伸閱讀按鈕保留於手機及閱讀版。 */
+body.projecting .topic .ig-button,body.projecting .topic .home-button,body.projecting .topic figcaption:has(.ig-button){display:none}
