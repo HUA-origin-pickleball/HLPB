@@ -1,0 +1,24 @@
+/* 橫式投影使用固定比例畫布；手機原教材仍沿用原本直式版面。 */
+.landscape-shell{position:fixed;inset:0 0 74px;background:#0e1925;z-index:9;overflow:hidden}
+.landscape-stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:#f7f9fb;color:#182e43;padding:54px 76px;overflow:hidden;border-top:12px solid #f6c955;font-size:32px;line-height:1.6}
+.landscape-brand{font-size:20px;letter-spacing:.12em;color:#265b65;font-weight:800;margin-bottom:24px}
+.landscape-title{font-size:62px!important;line-height:1.3;margin:0 0 12px;letter-spacing:-.02em}
+.landscape-subtitle{font-size:30px;color:#4d6172;margin:0 0 28px;max-width:none}
+.landscape-content{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
+.landscape-content.has-photo{grid-template-columns:1.15fr 1fr}
+.landscape-points{padding-left:36px;margin:8px 0;font-size:35px;line-height:1.6}
+.landscape-points li{margin:0 0 22px;padding-left:8px}
+.landscape-points li::marker{color:#b27f0e}
+.landscape-photo{margin:0}.landscape-photo img{width:100%;height:400px;object-fit:contain;border-radius:16px;background:#e7eef2}
+.landscape-photo img[src*="workshop-link"]{background:white;width:400px;margin:auto;image-rendering:auto}
+.landscape-photo figcaption{font-size:15px;line-height:1.45;max-height:66px;margin-top:12px}
+.landscape-footer{position:absolute;bottom:26px;left:76px;right:76px;border-top:1px solid #cbd6df;padding-top:14px;font-size:18px;color:#4d6172}
+.landscape-live{font-size:27px;line-height:1.45;margin:14px 0;max-width:1400px}
+.landscape-score{display:flex;gap:24px;margin:6px 0}.landscape-score strong{font-size:68px;line-height:1.2;background:#e7f0f5;border-radius:12px;min-width:160px;text-align:center}.landscape-score strong:last-child{background:#fff1ce}
+.landscape-actions{display:flex;gap:16px;margin:10px 0}.landscape-stage button{font-size:25px;min-height:54px;padding:8px 22px}
+.landscape-timer{display:block;font-size:70px;line-height:1.2;color:#265b65;font-variant-numeric:tabular-nums}
+body.projecting main{visibility:hidden;pointer-events:none;height:0;overflow:hidden;margin:0;padding:0}
+body.projecting{background:#0e1925;overflow:hidden;padding:0}
+body.projecting .project-controls{height:74px;flex-wrap:nowrap}
+@media(max-width:760px){body.projecting .project-controls{height:74px;gap:4px;padding:8px 5px}body.projecting .project-controls button{font-size:12px;padding:7px}body.projecting .project-controls output{font-size:12px;min-width:40px}}
+@media print{.landscape-shell{display:none!important}body.projecting{overflow:visible}body.projecting main{visibility:visible;pointer-events:auto;height:auto;overflow:visible}}
