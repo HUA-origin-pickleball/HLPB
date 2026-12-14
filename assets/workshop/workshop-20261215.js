@@ -17,7 +17,7 @@
  document.addEventListener('click',event=>{const anchor=event.target.closest('a[href^="#"]');if(!anchor)return;const wanted=topics.findIndex(t=>'#'+t.id===anchor.hash);if(wanted<0)return;index=wanted;if(projecting){event.preventDefault();move(wanted);}});
  window.addEventListener('hashchange',()=>{const wanted=topics.findIndex(t=>'#'+t.id===location.hash);if(wanted>=0){index=wanted;show();}});window.addEventListener('resize',fit);
  document.getElementById('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{document.getElementById('fullscreen').textContent='請用瀏覽器全螢幕';}};
- document.getElementById('share-link').onclick=async()=>{try{await navigator.clipboard.writeText(new URL(location.pathname,location.origin).href);document.getElementById('share-status').textContent='已複製教材連結。';}catch{document.getElementById('share-status').textContent='請複製網址列中的教材網址。';}};
+
  // 桌機橫式預設投影，手機預設直式閱讀；各裝置的閱讀進度完全獨立。
  projecting=matchMedia('(min-width:1024px) and (orientation:landscape)').matches&&new URLSearchParams(location.search).get('view')!=='read';show();
 })();
