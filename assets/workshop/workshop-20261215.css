@@ -121,3 +121,10 @@ body:not(.projecting) .topic .source{clear:both;position:static}
  body:not(.projecting) .score-notes{grid-template-columns:1fr;gap:12px}
  body:not(.projecting) #scoring .score-read span{font-size:12px}
 }
+
+/* 站頭與各頁左上角使用正式標誌；固定預留空間，不覆蓋標題與照片。 */
+.site-head .brand{display:flex;align-items:center;gap:10px}.site-head .brand>img{width:52px;height:44px;object-fit:contain}.site-head .brand span{margin-left:0}
+.slide-brand{display:none}
+body.projecting .topic>.slide-brand{display:block;position:absolute;left:70px;top:22px;width:75px;height:64px;object-fit:contain}
+body.projecting .topic>.kicker{padding-left:96px;min-height:38px;display:flex;align-items:center}
+@media(max-width:760px){.site-head .brand>img{width:45px;height:40px}.site-head .brand{gap:0}}
