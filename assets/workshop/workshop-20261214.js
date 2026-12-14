@@ -29,3 +29,26 @@
  document.getElementById('score-reset').onclick=()=>{scores=[0,0];team=0;server=2;side='右';historyItems=[];renderScore('開局只有一位發球員機會。');};renderScore('開局只有一位發球員機會。');
  show(false);
 })();
+
+/* 新增互動採固定內容與原生按鈕，不將外部字串當成 HTML 執行。 */
+(()=>{
+ const photoData={gear:{src:'/assets/workshop/gear-20261214.jpg',alt:'兩支匹克球拍與三顆有孔塑膠球',author:'E is for Ian',url:'https://commons.wikimedia.org/wiki/File:Pickleball_balls_and_paddles.jpg',tip:'實心球拍搭配有孔塑膠球；先感受拿拍與球的反彈。'},balls:{src:'/assets/workshop/balls-20261214.jpg',alt:'五顆有孔塑膠匹克球的實際近照',author:'E is for Ian',url:'https://commons.wikimedia.org/wiki/File:Pickleball_balls.jpg',tip:'看看球身的孔洞。今天先熟悉球落地後的反彈，不急著打快。'},paddle:{src:'/assets/workshop/paddle-20261214.jpg',alt:'一支實心匹克球拍與藍黃兩顆球的近照',author:'OvertAnalyzer；Ras67 裁切版',url:'https://commons.wikimedia.org/wiki/File:A_pickleball_paddle_with_two_pickleballs.jpg',tip:'看看拍面與握把。先握得舒服，拍面穩住，再嘗試把球輕送出去。'}};
+ const image=document.getElementById('gear-gallery-image'),credit=document.getElementById('gear-gallery-credit');
+ document.querySelectorAll('[data-gear-photo]').forEach(button=>button.onclick=()=>{const item=photoData[button.dataset.gearPhoto];if(!item)return;image.src=item.src;image.alt=item.alt;image.removeAttribute('width');image.removeAttribute('height');const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.author+'／Wikimedia Commons';credit.replaceChildren(document.createTextNode('照片：'),a,document.createTextNode(' · CC BY-SA 4.0。'));document.getElementById('gear-gallery-tip').textContent=item.tip;document.querySelectorAll('[data-gear-photo]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});
+ const zones={serve:'發球要送到斜對角的正確發球區，並越過非截擊區及其界線。圖上僅標示其中一個發球區。',nvz:'非截擊區包含區線，從球網往兩側各 2.13 公尺。可以進區打落地球；截擊時不能觸區，也要留意慣性。',baseline:'發球擊球時，腳不能踩到底線或場內，至少一腳在底線後接地，也不能超出中線與邊線的延伸範圍。'};
+ document.querySelectorAll('[data-court-zone]').forEach(button=>button.onclick=()=>{const key=button.dataset.courtZone;if(!zones[key])return;document.querySelectorAll('[id^="court-highlight-"]').forEach(el=>el.toggleAttribute('hidden',el.id!=='court-highlight-'+key));document.querySelectorAll('[data-court-zone]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.getElementById('court-zone-tip').textContent=zones[key];});
+ const activities=[...document.querySelectorAll('[data-game-kind]')];
+ document.querySelectorAll('[data-game-filter]').forEach(button=>button.onclick=()=>{const filter=button.dataset.gameFilter;let count=0;activities.forEach(a=>{a.hidden=filter!=='all'&&!a.dataset.gameKind.split(' ').includes(filter);if(!a.hidden)count++});document.querySelectorAll('[data-game-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.getElementById('game-filter-status').textContent='符合「'+button.textContent+'」的活動共 '+count+' 項。';});
+ // 倒數使用時間差，切到其他分頁再回來也不會把背景延遲算成額外活動時間。
+ let duration=180000,remaining=duration,deadline=0,running=false,interval=null;
+ const display=document.getElementById('timer-display'),toggle=document.getElementById('timer-toggle'),message=document.getElementById('timer-message');
+ function paint(){const seconds=Math.max(0,Math.ceil(remaining/1000));display.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');toggle.textContent=running?'暫停':remaining===duration?'開始計時':remaining===0?'再玩一輪':'繼續計時';}
+ function stop(){if(interval!==null){clearInterval(interval);interval=null}if(running)remaining=Math.max(0,deadline-Date.now());running=false;}
+ function tick(){remaining=Math.max(0,deadline-Date.now());if(remaining===0){stop();message.textContent='時間到，請先停拍，再交換角色或確認安全後撿球。'}paint();}
+ function start(){if(remaining===0)remaining=duration;running=true;deadline=Date.now()+remaining;interval=setInterval(tick,250);message.textContent='挑戰進行中，依自己的速度操作，不需要搶快。';paint();}
+ toggle.onclick=()=>{if(running){stop();message.textContent='已暫停，準備好再繼續。';paint()}else start()};
+ document.getElementById('timer-reset').onclick=()=>{stop();remaining=duration;message.textContent='已重設，準備好再開始。';paint()};
+ document.querySelectorAll('[data-timer-minutes]').forEach(button=>button.onclick=()=>{stop();duration=Number(button.dataset.timerMinutes)*60000;remaining=duration;document.querySelectorAll('[data-timer-minutes]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));message.textContent='已選擇 '+button.dataset.timerMinutes+' 分鐘，準備好再開始。';paint()});
+ document.querySelectorAll('[data-start-game]').forEach(button=>button.onclick=()=>{stop();remaining=duration;document.getElementById('timer-title').textContent=button.dataset.startGame;start();document.getElementById('activity-timer').scrollIntoView({block:'center',behavior:'smooth'});});
+ window.addEventListener('pagehide',()=>{stop()});paint();
+})();

@@ -65,7 +65,7 @@ for file in sorted(ROOT.rglob('*.html')):
     sources=[x.get('src','') for x in doc.select('script[src]')]
     # 研習頁有獨立的投影與報分程式，不載入一般入口的搜尋／導覽程式。
     # 僅允許這個既有 noindex 頁及固定資產；其他頁面仍驗證共用單一版本。
-    workshop_runtime = str(relative) == 'workshop-8024f6b7cbb83f6b05c68490.html' and doc.select_one('meta[name=robots][content*=noindex]') and sources == ['/assets/workshop/workshop-20261214.js']
+    workshop_runtime = str(relative) == 'workshop-8024f6b7cbb83f6b05c68490.html' and doc.select_one('meta[name=robots][content*=noindex]') and [urlsplit(value).path for value in sources] == ['/assets/workshop/workshop-20261214.js']
     if not workshop_runtime and len([x for x in sources if re.match(r'/assets/ui/site-[a-f0-9]{12}\.js$',x)])!=1:errors.append(f'{relative}: unexpected runtime')
     if any(re.search(r'(?:^|/)(script(?:-\d+)?|config(?:-\d+)?)\.js',x) for x in sources):errors.append(f'{relative}: legacy runtime loaded')
     if len(doc.select('main h1'))!=1:errors.append(f'{relative}: expected one H1')
