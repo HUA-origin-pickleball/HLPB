@@ -87,3 +87,37 @@ body.projecting #ball-games .three-col{grid-template-columns:1fr;width:610px;gap
 
 /* 球感練習以三個短任務呈現，保留投影底部留白。 */
 body.projecting #ball-games .three-col .panel{padding:10px 18px;font-size:25px;line-height:1.4}body.projecting #ball-games .three-col .panel h2{font-size:29px;margin-bottom:5px}body.projecting #ball-games .three-col .panel p{margin:5px 0}
+
+/* 講義與投影共用色塊，避免行動版遺失視覺層次。 */
+.simple-rule-cards .panel,.score-notes .panel{border:0;border-top:6px solid var(--teal);background:#f5f8ee}
+.simple-rule-cards .panel:nth-child(2),.score-notes .panel:nth-child(2){background:#fff4d5;border-color:var(--yellow)}
+.simple-rule-cards .panel:nth-child(3),.score-notes .panel:nth-child(3){background:#e9f1f5;border-color:#5d8196}
+.inspiration-grid,.game-title-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.idea-tile{padding:14px 12px;border-radius:10px;background:#e9f1f5;border-left:5px solid var(--teal);font-weight:800;line-height:1.5}
+.idea-tile:nth-child(3n+2){background:#fff4d5;border-color:var(--yellow)}
+.idea-tile:nth-child(3n){background:#f0f5e6;border-color:#8ba268}
+.score-notes{margin-top:24px}.score-notes h2{margin-bottom:8px}
+body.projecting #scoring .score-read strong{font-size:96px}
+body.projecting #scoring .score-read>div{padding:12px}
+body.projecting #scoring .score-notes .panel{padding:22px;font-size:26px;line-height:1.5}
+body.projecting #scoring .score-notes h2{font-size:30px}
+body.projecting #scoring .score-notes p{margin:10px 0}
+body.projecting #ball-games .inspiration-grid{width:640px;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.projecting #ball-games .idea-tile{font-size:27px;padding:14px}
+body.projecting .game-title-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:42px}
+body.projecting .game-title-grid .idea-tile{font-size:32px;padding:30px 18px;text-align:center}
+/* 閱讀版取消照片浮動跟隨，來源文字另佔完整一列，避免滑動時互相覆蓋。 */
+body:not(.projecting) .topic figure,body:not(.projecting) .court-layout>.court-box{position:static!important;transform:none}
+body:not(.projecting) .topic .source{clear:both;position:static}
+@media(max-width:1023px){
+ body:not(.projecting) #ball-games{grid-template-rows:auto auto auto auto;align-items:start}
+ body:not(.projecting) #ball-games>.inspiration-grid{grid-column:1;grid-row:3;grid-template-columns:1fr;gap:8px;min-width:0}
+ body:not(.projecting) #ball-games>.paired-photos{grid-column:2;grid-row:3;position:static!important;align-self:start;min-width:0;margin:0}
+ body:not(.projecting) #ball-games>.source{grid-column:1/-1;grid-row:4;margin-top:12px}
+ body:not(.projecting) #ball-games .idea-tile{font-size:14px;padding:10px 8px}
+ body:not(.projecting) #ball-games figcaption{overflow-wrap:anywhere;margin-bottom:10px}
+ body:not(.projecting) .game-title-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body:not(.projecting) .game-title-grid .idea-tile{font-size:15px;padding:16px 10px}
+ body:not(.projecting) .score-notes{grid-template-columns:1fr;gap:12px}
+ body:not(.projecting) #scoring .score-read span{font-size:12px}
+}
