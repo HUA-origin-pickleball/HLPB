@@ -85,3 +85,24 @@ body.projecting .origin-impact-cards .panel{padding:26px;min-height:440px}
 body.projecting .origin-impact-cards h2{font-size:32px;margin:14px 0 16px}
 body.projecting .origin-impact-cards p{font-size:28px;line-height:1.6}
 @media(max-width:1023px){body:not(.projecting) .origin-impact-cards{grid-template-columns:1fr;gap:12px}body:not(.projecting) .origin-impact-cards .panel{padding:16px}body:not(.projecting) #origin-impact>.lead{font-size:15px}body:not(.projecting) .origin-impact-cards h2{font-size:19px}}
+
+/* 開幕與資源支持分頁呈現；完整照片左文右圖，來源與按鈕保留於講義。 */
+.impact-photo-layout{grid-template-columns:1fr 1.15fr;align-items:center}
+.impact-photo-layout h2{margin-top:20px}
+.impact-photo-layout figure>img{width:100%;height:480px;object-fit:contain}
+body.projecting .impact-photo-layout{grid-template-columns:1fr 1.2fr;gap:44px}
+body.projecting .impact-photo-layout>div{font-size:28px;line-height:1.55}
+body.projecting .impact-photo-layout h2{font-size:33px;margin:20px 0 12px}
+body.projecting .impact-photo-layout p{margin:10px 0 20px}
+body.projecting .impact-photo-layout figure>img{height:570px}
+body.projecting #origin-support .impact-photo-layout figure>img{height:620px}
+@media(max-width:1023px){body:not(.projecting) .impact-photo-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}body:not(.projecting) .impact-photo-layout>div{font-size:14px}body:not(.projecting) .impact-photo-layout h2{font-size:17px;margin-top:18px}body:not(.projecting) .impact-photo-layout figure>img{height:auto;max-height:none;width:100%}body:not(.projecting) .impact-photo-layout figure{position:static}}
+
+/* 教學影片直接嵌入教材；手機依閱讀順序上下排列，投影保留兩欄。 */
+.workshop-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.workshop-video-grid article{min-width:0}
+.workshop-video-grid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#0e1925}
+.workshop-video-grid .ig-button{margin-top:12px}
+body.projecting #beginner-learning>.lead{font-size:29px;margin-bottom:32px}
+body.projecting .workshop-video-grid h2{font-size:31px}
+@media(max-width:1023px){body:not(.projecting) .workshop-video-grid{grid-template-columns:1fr;gap:24px}body:not(.projecting) .workshop-video-grid h2{font-size:18px}body:not(.projecting) #beginner-learning>.lead{font-size:15px}}
