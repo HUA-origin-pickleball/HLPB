@@ -75,3 +75,13 @@ body:not(.projecting) .topic .source{clear:both;position:static}
 body.projecting .topic>.slide-brand{display:block;position:absolute;left:70px;top:22px;width:75px;height:64px;object-fit:contain}
 body.projecting .topic>.kicker{padding-left:96px;min-height:38px;display:flex;align-items:center}
 @media(max-width:760px){body:not(.projecting) .site-head .brand>img{width:45px;height:40px}body:not(.projecting) .site-head .brand{gap:0}}
+
+/* 原點在地投入：沿用講義與投影的三色卡片，日期明確標示為實體店面成立。 */
+.origin-impact-cards .panel{background:#f5f8ee;border:0;border-top:6px solid var(--teal)}
+.origin-impact-cards .panel:nth-child(2){background:#fff4d5;border-color:var(--yellow)}
+.origin-impact-cards .panel:nth-child(3){background:#e9f1f5;border-color:#5d8196}
+body.projecting #origin-impact>.lead{font-size:29px;line-height:1.5;margin:0 0 24px}
+body.projecting .origin-impact-cards .panel{padding:26px;min-height:440px}
+body.projecting .origin-impact-cards h2{font-size:32px;margin:14px 0 16px}
+body.projecting .origin-impact-cards p{font-size:28px;line-height:1.6}
+@media(max-width:1023px){body:not(.projecting) .origin-impact-cards{grid-template-columns:1fr;gap:12px}body:not(.projecting) .origin-impact-cards .panel{padding:16px}body:not(.projecting) #origin-impact>.lead{font-size:15px}body:not(.projecting) .origin-impact-cards h2{font-size:19px}}
