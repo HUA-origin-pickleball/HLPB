@@ -1,27 +1,94 @@
 {
-  "pickleball-doubles-team-balance": {"faq":[["兩位新手想同隊，可以嗎？","可以。先讓兩位有經驗的球友把球送到對方容易接的位置，讓新手練習互相喊聲和補位。想打比分接近的對戰時，再回到每隊各配一位較熟練球友的組合。"]],"related":["pickleball-middle-ball-partner-drill","pickleball-doubles-coordination-guide"]},
-  "hualien-station-pickleball-courts": {"faq":[["一個人搭火車來，也能到場一起打嗎？","建議先找有對外招募的球局，確認是否接受單人報名、程度是否合適，再安排交通。"],["只帶球拍和球，能去中山公園打嗎？","如果要自己架場，還需要帶匹克球網。可以先問同行球友誰負責帶網。"]],"related":["hualien-pickleball-courts-guide","find-hualien-pickleball-friends"]},
-  "pickleball-solo-wall-practice": {"faq":[["在家用靜音球練完，上場要重新適應嗎？","到球場後，先用當天要打的球跟球友輕對幾球，熟悉實際的彈跳和來球速度。靠牆時練到的擊球位置和收拍動作，可以接著用在對打裡。"]],"related":["pickleball-forehand-guide","pickleball-backhand-guide"]},
+  "pickleball-doubles-team-balance": {
+    "faq": [
+      [
+        "兩位新手想同隊，可以嗎？",
+        "可以。先讓兩位有經驗的球友把球送到對方容易接的位置，讓新手練習互相喊聲和補位。想打比分接近的對戰時，再回到每隊各配一位較熟練球友的組合。"
+      ]
+    ],
+    "related": [
+      "pickleball-middle-ball-partner-drill",
+      "pickleball-doubles-coordination-guide"
+    ]
+  },
+  "hualien-station-pickleball-courts": {
+    "faq": [
+      [
+        "一個人搭火車來，也能到場一起打嗎？",
+        "建議先找有對外招募的球局，確認是否接受單人報名、程度是否合適，再安排交通。"
+      ],
+      [
+        "只帶球拍和球，能去中山公園打嗎？",
+        "如果要自己架場，還需要帶匹克球網。可以先問同行球友誰負責帶網。"
+      ]
+    ],
+    "related": [
+      "hualien-pickleball-courts-guide",
+      "find-hualien-pickleball-friends"
+    ]
+  },
+  "pickleball-solo-wall-practice": {
+    "faq": [
+      [
+        "在家用靜音球練完，上場要重新適應嗎？",
+        "到球場後，先用當天要打的球跟球友輕對幾球，熟悉實際的彈跳和來球速度。靠牆時練到的擊球位置和收拍動作，可以接著用在對打裡。"
+      ]
+    ],
+    "related": [
+      "pickleball-forehand-guide",
+      "pickleball-backhand-guide"
+    ]
+  },
   "first-family-pickleball": {
     "faq": [
-      ["孩子打不到球，怎麼調整？", "先站近一點，把球拋慢一點，讓孩子等球彈一下再用拍面輕輕送回。"],
-      ["第一次就要打比賽嗎？", "可以先兩人合作，試著連續過網三球。孩子想繼續，再把目標增加到五球。"]
+      [
+        "孩子打不到球，怎麼調整？",
+        "先站近一點，把球拋慢一點，讓孩子等球彈一下再用拍面輕輕送回。"
+      ],
+      [
+        "第一次就要打比賽嗎？",
+        "可以先兩人合作，試著連續過網三球。孩子想繼續，再把目標增加到五球。"
+      ]
     ],
-    "related": ["first-pickleball-checklist", "first-pickleball-class-preparation", "origin-first-shot-guangfu"]
+    "related": [
+      "first-pickleball-checklist",
+      "first-pickleball-class-preparation",
+      "origin-first-shot-guangfu"
+    ]
   },
   "hualien-school-pickleball-promotion": {
     "faq": [
-      ["洽詢教師研習時，要先提供什麼？", "先提供參加人數、研習時段與可用場地，原點匹克球可依教職員經驗和校方需求安排內容。"],
-      ["學校可以先請原點提供器材估價單嗎？", "可以。提供學生年級、人數、場地、現有器材與預算範圍後，可依需求列出品項、規格、數量及金額。"]
+      [
+        "洽詢教師研習時，要先提供什麼？",
+        "先提供參加人數、研習時段與可用場地，原點匹克球可依教職員經驗和校方需求安排內容。"
+      ],
+      [
+        "學校可以先請原點提供器材估價單嗎？",
+        "可以。提供學生年級、人數、場地、現有器材與預算範圍後，可依需求列出品項、規格、數量及金額。"
+      ]
     ],
-    "related": ["hualien-school-pickleball-access", "origin-first-shot-guangfu", "origin-pickleball-hualien-promotion"]
+    "related": [
+      "hualien-school-pickleball-access",
+      "origin-first-shot-guangfu",
+      "origin-pickleball-hualien-promotion"
+    ]
   },
   "first-pickleball-checklist": {
     "faq": [
-      ["第一次打匹克球需要先買球拍嗎？", "可以先向帶領者確認球拍是否可借、球跟球網由誰準備，並依場次公告攜帶個人物品。"],
-      ["看到學校球場有球網，可以直接進去打嗎？", "先向學校或球局主辦者確認進場方式、開放時段和是否需要報名。"]
+      [
+        "第一次打匹克球需要先買球拍嗎？",
+        "可以先向帶領者確認球拍是否可借、球跟球網由誰準備，並依場次公告攜帶個人物品。"
+      ],
+      [
+        "看到學校球場有球網，可以直接進去打嗎？",
+        "先向學校或球局主辦者確認進場方式、開放時段和是否需要報名。"
+      ]
     ],
-    "related": ["first-pickleball-class-preparation", "find-hualien-pickleball-friends", "first-family-pickleball"]
+    "related": [
+      "first-pickleball-class-preparation",
+      "find-hualien-pickleball-friends",
+      "first-family-pickleball"
+    ]
   },
   "pickleball-first-paddle-when-to-buy": {
     "faq": [
@@ -123,6 +190,18 @@
       "kitchen-zone-rule",
       "pickleball-court-dimensions",
       "hualien-pickleball-courts-guide"
+    ]
+  },
+  "pickleball-paddle-price-vs-fit": {
+    "faq": [
+      [
+        "兩支打起來差不多，怎麼決定？",
+        "先核對必要配件和售後條件。若都符合需求，價差也足夠支付幾次平常的場地費，就想想自己更想把這筆錢花在哪裡。選了便宜那支，也不用急著把剩下的預算花完。"
+      ]
+    ],
+    "related": [
+      "pickleball-first-paddle-tryout",
+      "pickleball-when-to-replace-your-paddle"
     ]
   }
 }
