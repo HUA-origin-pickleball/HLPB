@@ -727,6 +727,19 @@
   ],
   "articles": [
     {
+      "id": "pickleball-paddle-generations-gen-1-to-5",
+      "slug": "pickleball-paddle-generations-gen-1-to-5",
+      "title": "匹克球拍 Gen 1 到 Gen 5，各世代的製程與結構有什麼差別？",
+      "category": "球具入門",
+      "date": "2026-12-20",
+      "summary": "市面上已經有 Gen 5 的說法。麻煩的是，有人拿它指多種泡棉組合的拍芯，也有廠商用它表示自家聚丙烯蜂巢芯的改版。兩支拍都寫第五代，打開來可能連基本材料都不同。",
+      "content": "# 匹克球拍 Gen 1 到 Gen 5，各世代的製程與結構有什麼差別？\n資料核對　2026 年 12 月 18 日\n\n市面上已經有 Gen 5 的說法。麻煩的是，有人拿它指多種泡棉組合的拍芯，也有廠商用它表示自家聚丙烯蜂巢芯的改版。兩支拍都寫第五代，打開來可能連基本材料都不同。\n\n## 為什麼數字越看越亂？\n\n早期常用製作方式來分代，後來又把內芯材料和排列方式算進去。同一支拍可以經過熱壓成型，也可以在內部配置不同泡棉。只問「第幾代」，很容易漏掉其中一半的資訊。\n\n|常見稱呼|市面上常指的做法|追問哪個細節|\n|---|---|---|\n|Gen 1|拍面與蜂巢芯冷壓貼合|拍面用什麼材料？|\n|Gen 2|熱壓成型，常見包覆拍框的設計|拍框周圍有沒有填入泡棉？|\n|Gen 3|蜂巢芯搭配泡棉或懸浮結構|泡棉在哪裡？中心還有蜂巢嗎？|\n|Gen 4|全泡棉芯|用了哪些泡棉？不同位置是否有差別？|\n|Gen 5|部分資料指多種泡棉組合，也有品牌自行編代|原廠怎麼定義？有沒有剖面圖？|\n\n## 兩張規格表放在一起怎麼讀？\n\n假設一張規格表寫 Gen 3，旁邊標明蜂巢芯搭配泡棉。另一張寫 Gen 5，材料欄仍然標示 PP 蜂巢。兩張規格表都提到蜂巢，卻還看不出泡棉的位置、蜂巢的厚度和拍面的做法。要比較這兩支拍，下一步是找剖面圖。\n\n買拍時把「拍面、中心、外圈、成型方式」分四欄記。規格只寫 Foam Edge，就先填外圈，中心那欄留待確認。看到 Full Foam Core，才有依據把全泡棉填進內芯欄。\n\n### 手上的 Gen 2 需要直接升到 Gen 5 嗎？\n\n先選一個想改善的問題，例如接快球總是回太深。帶舊拍一起試相同的球路，再決定換拍的差異值不值得那筆預算。\n資料來源　[Pickleball Union 製程與世代用語](https://pickleballunion.com/how-pickleball-paddles-are-made/)  \n資料來源　[供應商內芯版本定義](https://pickracket.com/guides/pickleball-paddle-core/)  \n延伸閱讀　[評估換拍時機](https://hlpb.com.tw/articles/pickleball-when-to-replace-your-paddle.html)  \n延伸閱讀　[球具指南](https://hlpb.com.tw/gear.html)",
+      "coverImageUrl": "assets/articles/hlpb-pickleball-paddle-generations-gen-1-to-5.webp",
+      "coverImageAlt": "匹克球拍 Gen 1 到 Gen 5，各世代製程與內芯結構比較",
+      "lastVerifiedDate": "2026-12-18",
+      "sources": "Pickleball Union 製程與世代用語；供應商內芯版本定義"
+    },
+    {
       "id": "pickleball-paddle-price-vs-fit",
       "slug": "pickleball-paddle-price-vs-fit",
       "title": "匹克球拍越貴越好嗎？試完反而喜歡便宜那支，該怎麼選？",

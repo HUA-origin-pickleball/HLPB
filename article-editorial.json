@@ -203,5 +203,16 @@
       "pickleball-first-paddle-tryout",
       "pickleball-when-to-replace-your-paddle"
     ]
+  },
+  "pickleball-paddle-generations-gen-1-to-5": {
+    "faq": [
+      [
+        "手上的 Gen 2 需要直接升到 Gen 5 嗎？",
+        "先選一個想改善的問題，例如接快球總是回太深。帶舊拍一起試相同的球路，再決定換拍的差異值不值得那筆預算。"
+      ]
+    ],
+    "related": [
+      "pickleball-when-to-replace-your-paddle"
+    ]
   }
 }
