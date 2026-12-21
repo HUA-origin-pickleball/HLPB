@@ -727,6 +727,19 @@
   ],
   "articles": [
     {
+      "id": "pickleball-paddle-surface-grit-raw-carbon-fiber",
+      "slug": "pickleball-paddle-surface-grit-raw-carbon-fiber",
+      "title": "匹克球拍的金剛砂、磨砂與原生碳纖維拍面有什麼不同？",
+      "category": "球具入門",
+      "date": "2026-12-21",
+      "summary": "「磨砂」常在描述摸起來的感覺，「金剛砂」常是商品對顆粒表面的稱呼，「原生碳纖維」則是 Raw Carbon Fiber 常見的中文譯法。想比較兩支球拍，先弄清楚粗糙的那一層是怎麼做出來的。",
+      "content": "# 匹克球拍的金剛砂、磨砂與原生碳纖維拍面有什麼不同？\n資料核對　2026 年 12 月 18 日\n\n「磨砂」常在描述摸起來的感覺，「金剛砂」常是商品對顆粒表面的稱呼，「原生碳纖維」則是 Raw Carbon Fiber 常見的中文譯法。想比較兩支球拍，先弄清楚粗糙的那一層是怎麼做出來的。\n\n## 原生碳纖維拍面的紋路從哪裡來？\n\n有一種常見工法會在碳纖維複合材料的樹脂固化時，讓一層有織紋的離型布貼住表面。固化後把布撕掉，樹脂上就留下細小的凹凸。英文規格裡的 Peel Ply，說的就是這層製造時用到的布。\n\n這也說明了為什麼寫著原生碳纖維的拍面，手指摸起來仍可能像細砂。接觸到球的表層可以有樹脂紋理，光看下面的碳布編織圖案，很難判斷最外層做了什麼處理。\n\n|商品寫法|可以先知道什麼|還需要確認什麼|\n|---|---|---|\n|金剛砂|品牌用顆粒來形容表面|顆粒材質、噴塗或嵌入方式|\n|磨砂|表面有細微粗糙感或霧面外觀|紋理來自塗層、壓紋或其他製程|\n|原生碳纖維|品牌標示碳纖維複合拍面|是否採離型布成紋，有無追加表層處理|\n\n## 兩支都寫 T700，該怎麼比較？\n\n先翻規格頁找 Surface 或 Texture。假設甲拍只寫 T700，乙拍另列 Peel Ply，能確認的是乙拍多交代了成紋工法。甲拍的處理方式仍待查，兩者的耐用度和旋轉表現都還得另找資料。\n\n試打時用同一顆球，從底線往同一區域打上旋球。留意球過網的高度、落點和自己要做多大動作。只用指腹來回摸，無法把這些差別摸出來。\n\n### 摸起來比較粗就比較耐用嗎？\n\n初始粗糙度只能說明當下的觸感。要比較耐用度，得看相同使用條件下的磨耗紀錄，或原廠有說明測試方法的長期資料。\n資料來源　[Joysent 拍面紋理製程說明](https://www.joysentsport.com/blogs/all/how-is-pickleball-paddle-surface-texture-created-a-guide-to-texturing-technologies)  \n資料來源　[PickleTip 拍面顆粒與旋轉](https://www.pickletip.com/pickleball-paddle-grit/)  \n資料來源　[離型布製程專利公開文件](https://patents.google.com/patent/US20260346104A1/en)  \n延伸閱讀　[如何試打](https://hlpb.com.tw/articles/pickleball-first-paddle-tryout.html)  \n延伸閱讀　[何時換拍](https://hlpb.com.tw/articles/pickleball-when-to-replace-your-paddle.html)  ",
+      "coverImageUrl": "assets/articles/hlpb-pickleball-paddle-surface-grit-raw-carbon-fiber.webp",
+      "coverImageAlt": "匹克球拍金剛砂、磨砂與原生碳纖維拍面結構比較",
+      "lastVerifiedDate": "2026-12-18",
+      "sources": "Joysent 拍面紋理製程說明；PickleTip 拍面顆粒與旋轉；離型布製程專利公開文件"
+    },
+    {
       "id": "pickleball-paddle-generations-gen-1-to-5",
       "slug": "pickleball-paddle-generations-gen-1-to-5",
       "title": "匹克球拍 Gen 1 到 Gen 5，各世代的製程與結構有什麼差別？",
