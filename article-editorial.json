@@ -238,5 +238,17 @@
       "hualien-community-college-pickleball",
       "origin-first-shot-guangfu"
     ]
+  },
+  "school-pickleball-teacher-workshop": {
+    "faq": [
+      [
+        "老師需要先會打完整比賽嗎？",
+        "初次帶球感活動，可以先熟悉拋接與短距離對傳。進到正式對打前，再把發球、雙彈規則、非截擊區和計分方式逐項確認。"
+      ]
+    ],
+    "related": [
+      "hualien-school-pickleball-promotion",
+      "hualien-badminton-pickleball-court-lines"
+    ]
   }
 }
