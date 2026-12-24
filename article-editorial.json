@@ -250,5 +250,17 @@
       "hualien-school-pickleball-promotion",
       "hualien-badminton-pickleball-court-lines"
     ]
+  },
+  "pickleball-six-beginner-lessons": {
+    "faq": [
+      [
+        "結業後要繼續上課，還是直接跟球友打？",
+        "已經能自行輪轉和計分，可以先找歡迎新手的球局。若常在同一個環節卡住，找同伴把那一球單獨練幾輪，再回到對打確認。"
+      ]
+    ],
+    "related": [
+      "hualien-community-college-pickleball",
+      "first-pickleball-class-preparation"
+    ]
   }
 }
