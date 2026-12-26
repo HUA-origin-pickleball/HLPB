@@ -262,5 +262,17 @@
       "community-older-adult-pickleball",
       "hualien-badminton-pickleball-court-lines"
     ]
+  },
+  "company-pickleball-team-activity": {
+    "faq": [
+      [
+        "場邊只有走道，還能分三站嗎？",
+        "走道留給通行。可以改成分梯次進場，或把另外兩組移到獨立空間。若只剩一面場地，先算每個人實際能上場幾分鐘，再決定人數上限。"
+      ]
+    ],
+    "related": [
+      "origin-first-shot-guangfu",
+      "pickleball-doubles-team-balance"
+    ]
   }
 }
