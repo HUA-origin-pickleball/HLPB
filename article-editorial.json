@@ -274,5 +274,17 @@
       "origin-first-shot-guangfu",
       "pickleball-doubles-team-balance"
     ]
+  },
+  "pickleball-paddle-recommendation-questions": {
+    "faq": [
+      [
+        "附近借不到同款球拍怎麼辦？",
+        "先找握柄長度、拍型和重量分布接近的拍子，確認哪些尺寸用不慣。這能縮小候選範圍，至於出球手感，仍要等實際打過那支拍才知道。"
+      ]
+    ],
+    "related": [
+      "pickleball-first-paddle-tryout",
+      "pickleball-replace-overgrip"
+    ]
   }
 }
