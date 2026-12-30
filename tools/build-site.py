@@ -14,7 +14,9 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 TAIPEI = ZoneInfo('Asia/Taipei')
-NOW = datetime.now(TAIPEI)
+# 可指定時間重現活動狀態；正式建置預設使用台灣當下時間。
+import os
+NOW = datetime.fromisoformat(os.environ['HLPB_BUILD_AT']).astimezone(TAIPEI) if os.environ.get('HLPB_BUILD_AT') else datetime.now(TAIPEI)
 TODAY = NOW.date().isoformat()
 BASE = 'https://hlpb.com.tw'
 DATA = json.loads((ROOT / 'site-data.json').read_text())
@@ -82,12 +84,21 @@ def event_card(x):
     deadline = event_deadline(x)
     deadline_attribute = f' data-end-at="{deadline.isoformat()}"' if deadline else ''
     ended=event_ended(x)
-    state='已結束' if ended else ('已截止' if re.search('額滿|截止',x.get('status','')) else '即將舉行')
+    registration_end = x.get('registrationEndDate')
+    registration_at = f'{registration_end}T00:00:00+08:00' if registration_end else ''
+    # 截止日期包含當天；隔天起停用招生用語，與活動舉行狀態分開。
+    if registration_end:
+        from datetime import timedelta
+        registration_at = (datetime.fromisoformat(registration_at) + timedelta(days=1)).isoformat()
+    closed = bool(re.search('額滿|截止',x.get('status',''))) or bool(registration_end and TODAY > registration_end)
+    state='已結束' if ended else '即將舉行'
     # 已額滿的場次保留在近期，使用截止狀態的樣式。
-    label = '已額滿' if state == '已截止' and '額滿' in x.get('status', '') else state
+    label = state
+    registration_tag = '<span class="tag status-已截止 ux-registration-status">'+('已額滿' if '額滿' in x.get('status','') else '報名已截止')+'</span>' if closed and not ended else ''
+    if registration_at: deadline_attribute += f' data-registration-end="{registration_at}"'
     action=f'<a class="button outline" href="/{esc(x["detailUrl"])}">查看活動內容</a>' if x.get('detailUrl') else ''
     if x.get('url'):
-        source_label = '前往 BeClass 報名' if 'www.beclass.com/' in x['url'] and state == '即將舉行' else '查看原始公告'
+        source_label = ('查看報名資訊' if closed else '前往 BeClass 報名') if 'www.beclass.com/' in x['url'] and not ended else '查看原始公告'
         action+=f'<a class="text-link" href="{esc(x["url"],quote=True)}" target="_blank" rel="noopener noreferrer">{source_label} ↗</a>'
     # 近期海報直接載入，已結束活動的海報等展開後再載入。
     poster = ''
@@ -96,7 +107,7 @@ def event_card(x):
         name = esc(x['name'], quote=True)
         loading = "lazy" if ended else "eager"
         poster = f'<a class="ux-event-poster" href="{path}"><img src="{path}" alt="{name}活動海報" loading="{loading}" decoding="async"></a>'
-    return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}"{deadline_attribute}>{poster}<div><div class="ux-event-meta"><span class="tag status-{state}">{label}</span><time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time></div><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
+    return f'<article class="event ux-event" data-end-date="{esc(x.get("endDate") or x["date"])}"{deadline_attribute}>{poster}<div><div class="ux-event-meta"><span class="tag status-{state}">{label}</span>{registration_tag}<time datetime="{x["date"]}">{x["date"]}{" 至 "+x["endDate"] if x.get("endDate") and x["endDate"]!=x["date"] else ""}</time></div><h2>{esc(x["name"])}</h2><p>{esc(x.get("time", ""))} · {esc(x.get("location", ""))}</p><p>{esc(x.get("summary", ""))}</p><div class="ux-actions">{action}</div><small>資料確認：{esc(x.get("lastVerifiedDate","待確認"))} · {esc(x.get("source","依原始公告"))}</small></div></article>'
 def court_access(x): return x.get('access') or ('須先洽校方或租借團體' if re.search('校園|學校',x.get('indoor','')) else '預約制' if x.get('bookingUrl') else '請依現場使用規範')
 def facts(x,full=False):
     fields=[('使用方式',court_access(x)),('球網',x.get('net') or '待確認'),('照明',x.get('lighting') or '待確認')]
@@ -211,6 +222,8 @@ resource_hash=hashlib.sha256(((ROOT/'site.css').read_text()+(ROOT/'site.js').rea
 for file in sorted(ROOT.rglob('*.html')):
     if any(part.startswith('.') for part in file.relative_to(ROOT).parts):continue
     path=file.relative_to(ROOT).as_posix();original=file.read_text();doc=soup(original)
+    # 獨立研習教材沿用自己的導覽與程式，入口改版不套用至教材。
+    if path.startswith('workshop-') and doc.select_one('meta[name="robots"][content*="noindex"]'):continue
     if not doc.head or not doc.select_one('main'):continue
     # 歷史版程式、遠端資料與 intro 全部撤出實際載入路徑，避免二次重繪或覆蓋。
     for tag in doc.select('script[src]'):
@@ -230,11 +243,12 @@ for file in sorted(ROOT.rglob('*.html')):
     footer=doc.select_one('.site-footer')
     if footer:
         for old in footer.select('.hlpb-site-status,.hlpb-visit-footer'):old.decompose()
-        # 保留舊計數器的已核實快照，並明示統計日期。
-        if path in {'index.html', 'updates.html'} and not footer.select_one('[data-site-views]'):
-            footer.select_one('.footer-bottom').append(fragment(
-                '<small data-site-views="2026-12-05">累計瀏覽 3,936 次（統計至 2026/12/05）</small>'
-            ))
+        # 歷史瀏覽快照不再放在頁尾，避免被誤認為即時統計。
+        for old in footer.select('[data-site-views]'):old.decompose()
+        for link in footer.select('a[href]'):
+            destination=urlsplit(link['href']).path
+            if destination == '/groups.html':link.string='找球友'
+            elif destination == '/events.html':link.string='活動賽事'
         if not footer.select_one('[data-site-version]'):
             stamp=doc.new_tag('p');stamp['data-site-version']='20261128';stamp.string='HLPB 由原點匹克球整理維護 · 場地與活動依管理單位公告為準。';footer.append(stamp)
     if path=='index.html':
@@ -310,6 +324,17 @@ for file in sorted(ROOT.rglob('*.html')):
         replace_inner(doc,'#event-list','<div class="ux-future-events">'+(''.join(event_card(x) for x in future) or '<p class="empty">目前沒有已確認的近期活動。</p>')+'</div><details class="past-events"><summary>已結束活動 · '+str(len(past))+' 場</summary><div>'+''.join(event_card(x) for x in past)+'</div></details>')
         listing=doc.select_one('#event-list')
         if listing:listing['data-list-events']='true'
+    # 活動內頁同樣顯示截止狀態，保留原始報名頁供查閱。
+    event=next((entry for entry in DATA['events'] if entry.get('detailUrl')==path),None)
+    if event and event.get('registrationEndDate'):
+        closed=TODAY > event['registrationEndDate']
+        for old in main.select('[data-registration-notice]'):old.decompose()
+        if closed:
+            notice=fragment('<p class="ux-answer" data-registration-notice="true">報名已截止｜原公告截止日期為 '+esc(event['registrationEndDate'])+'，活動資訊仍保留供學員查閱。</p>')
+            title=main.select_one('.page-title')
+            if title:title.append(notice)
+            for link in main.select('a[href]'):
+                if link['href']==event.get('url'):link.string='查看報名資訊'
     if path=='beginners.html':
         redundant=doc.select_one('.hlpb-reading-path')
         if redundant:redundant.decompose()
@@ -440,7 +465,10 @@ for file in sorted(ROOT.rglob('*.html')):
     for node in main.select('nav,script,style,.ux-related'):node.decompose()
     kind={'articles':'文章','news':'消息','events':'賽事','courts':'場地'}.get(path.split('/')[0],'頁面')
     description=doc.select_one('meta[name="description"]')
-    rows.append({'title':title.get_text(' ',strip=True),'summary':description.get('content','') if description else '', 'text':main.get_text(' ',strip=True),'url':'/' if path=='index.html' else '/'+path,'type':kind})
+    row={'title':title.get_text(' ',strip=True),'summary':description.get('content','') if description else '', 'text':main.get_text(' ',strip=True),'url':'/' if path=='index.html' else '/'+path,'type':kind}
+    event=next((event for event in DATA['events'] if event.get('detailUrl')==path),None)
+    if event:row['endDate']=event.get('endDate') or event['date']
+    rows.append(row)
 (ROOT/'search-index.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':'))+'\n')
 # sitemap 全部收錄可索引的自我 canonical 頁，保留未改頁面的原修改日期。
 entries=[]
@@ -453,3 +481,4 @@ for file in sorted(ROOT.rglob('*.html')):
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(entries)+'\n</urlset>\n')
 manifest_path.write_text(json.dumps(next_manifest,ensure_ascii=False,indent=2)+'\n')
 print(f'Built {len(modified)} pages; indexed {len(rows)} documents; sitemap {len(entries)} URLs.')
+

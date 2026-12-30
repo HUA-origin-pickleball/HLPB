@@ -493,3 +493,9 @@ html body main .section-heading > .text-link {
   html body main .ux-event { grid-template-columns: minmax(0, 1fr); }
   html body main .ux-event > .ux-event-poster { height: 190px !important; }
 }
+
+/* 查找與目錄的操作範圍至少 44px，文字與同組資訊保持相鄰。 */
+.ux-search-results a { min-height: 44px; display: flex; align-items: center; }
+.ux-search-results .tag + .tag { margin-inline-start: 8px; }
+.ux-court-controls .ux-check { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding-inline: 8px; }
+.ux-toc a { min-height: 44px; display: inline-flex; align-items: center; }

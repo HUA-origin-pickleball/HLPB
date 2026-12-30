@@ -115,10 +115,12 @@
         function update() {
           const terms = field.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean); list.replaceChildren();
           if (!terms.length) { status.textContent = '輸入關鍵字即可搜尋，支援同時輸入多個關鍵字。'; return; }
+          // 名稱符合全部關鍵字的球場優先，其他結果依標題符合程度排序。
+          const score = x => { const title = x.title.toLocaleLowerCase(); const match = terms.every(t => title.includes(t)); return (match && x.type === '場地' ? 100 : 0) + (title === terms.join(' ') ? 50 : 0) + terms.filter(t => title.includes(t)).length; };
           const found = rows.filter(x => (types.value === '全部' || x.type === types.value) && terms.every(t => `${x.title} ${x.summary} ${x.text}`.toLocaleLowerCase().includes(t)))
-            .sort((a,b) => Number(b.title.includes(terms[0])) - Number(a.title.includes(terms[0])));
+            .sort((a,b) => score(b) - score(a));
           status.textContent = found.length ? `找到 ${found.length} 筆資料${found.length > 30 ? '，先顯示前 30 筆，請縮小關鍵字。' : ''}` : '沒有符合的資料，試試較短的關鍵字或其他內容類型。';
-          found.slice(0,30).forEach(x => { const li = make('li'); const tag = make('span',x.type,'tag'); const a = make('a',x.title); a.href = x.url; li.append(tag,a,make('p',x.summary)); list.append(li); });
+          found.slice(0,30).forEach(x => { const li = make('li'); const tag = make('span',x.type,'tag'); const a = make('a',x.title); a.href = x.url; li.append(tag); if (x.endDate && x.endDate < today()) li.append(make('span','已結束','tag status-已結束')); li.append(a,make('p',x.summary)); list.append(li); });
         }
         field.oninput = update; types.onchange = update; update();
       } catch {
@@ -129,7 +131,7 @@
   });
   // 詳頁共用收藏、分享、收合目錄；文章內文不由 JavaScript 重新覆寫。
   let saveButton;
-  function refreshSave() { if (saveButton) { const active = saved.some(x => x.url === location.pathname); saveButton.textContent = active ? '已收藏 ★' : '收藏這篇 ☆'; saveButton.setAttribute('aria-pressed',String(active)); } }
+  function refreshSave() { if (saveButton) { const active = saved.some(x => x.url === location.pathname); const label = location.pathname.startsWith('/courts/') ? '場地' : location.pathname.startsWith('/events/') ? '活動' : '這篇'; saveButton.textContent = active ? '已收藏 ★' : `收藏${label} ☆`; saveButton.setAttribute('aria-pressed',String(active)); } }
   const detail = $('main .article-detail, main .ux-venue-detail');
   // 詳頁的返回連結也保留上一份清單條件，手機不必重新篩選。
   if(detail) {
@@ -154,7 +156,7 @@
     }; toolbar.append(saveButton,share); detail.prepend(toolbar);
     const headings = $$('h2,h3', $('.prose',detail) || detail).filter(x => !x.closest('.ux-related'));
     if (headings.length > 2) {
-      const toc = make('details',null,'ux-toc'); const summary = make('summary','這篇會讀到什麼？'); const list = make('ol');
+      const toc = make('details',null,'ux-toc'); const summary = make('summary',detail.classList.contains('ux-venue-detail') ? '場地資訊' : location.pathname.startsWith('/events/') ? '活動資訊' : '這篇會讀到什麼？'); const list = make('ol');
       headings.forEach((h,i) => { h.id ||= 'section-'+(i+1); const li = make('li'); const a = make('a',h.textContent.trim()); a.href = '#'+h.id; li.append(a); list.append(li); }); toc.append(summary,list);
       const prose = $('.prose',detail); if (prose) prose.before(toc); else toolbar.after(toc);
     }
@@ -247,6 +249,13 @@
       const deadline = card.dataset.endAt
         ? Date.parse(card.dataset.endAt)
         : Date.parse(endDate + 'T00:00:00+08:00') + 86400000;
+      const registrationDeadline = Date.parse(card.dataset.registrationEnd || '');
+      if (Number.isFinite(registrationDeadline) && now >= registrationDeadline) {
+        let registrationTag = $('.ux-registration-status',card);
+        if (!registrationTag) { registrationTag = make('span','報名已截止','tag status-已截止 ux-registration-status'); $('.ux-event-meta',card)?.append(registrationTag); }
+        const link = $('.ux-actions a[href*="beclass.com/"]',card);
+        if (link) link.textContent = '查看報名資訊';
+      } else if (Number.isFinite(registrationDeadline)) nextDeadline = Math.min(nextDeadline,registrationDeadline);
       if (!(Number.isFinite(deadline) ? now >= deadline : endDate < date)) {
         if (Number.isFinite(deadline)) nextDeadline = Math.min(nextDeadline, deadline);
         continue;
@@ -280,3 +289,4 @@
   document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.origin===location.origin){try{sessionStorage.setItem('hlpb-scroll:'+location.pathname+location.search,String(scrollY));}catch{}}});
   if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){try{const y=Number(sessionStorage.getItem(scrollKey)||0);if(y)requestAnimationFrame(()=>scrollTo(0,y));}catch{}}
 })();
+
